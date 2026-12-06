@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T09:22:40.381Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `8c50a3c` · **2 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T09:36:00.502Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `8c50a3c` · **3 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,6 +14,7 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
+- `5b27fc2` feat(web): tighten Warm Editorial to 4 beats with Bio, mobile spoke strip, Projects drawer & diagram-first flow
 - `d64063b` feat(web): 3-ring Bezier Record of Truth diagram, Quick-Inspect modal, Projects menu & docs/QUOTES.md
 - `189eff5` feat(web): render animated radial Hub-and-Spoke Record of Truth diagram on mobile and desktop
 - `8c50a3c` feat(web): add interactive Record of Truth Hub-and-Spoke, AI methodology & dedicated project pages
@@ -21,4 +22,3 @@
 - `fe9d829` feat(web): make Warm Editorial ultra-succinct and turn 60-sec modal into recruiter sales pitch
 - `b004974` feat(web): align Warm Editorial mobile layout to mockup and rewrite all copy in concise human voice
 - `549145a` feat(web): 10x Warm Editorial with portrait hero, 8 project mockups, case study drawer & page-aware SiteChat
-- `05f17c0` feat(web): add reusable hideable SiteChat to Warm Editorial lab
