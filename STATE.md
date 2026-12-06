@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T09:44:32.888Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `8c50a3c` · **5 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T09:59:58.484Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `8c50a3c` · **6 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,6 +14,7 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
+- `a85e97f` feat(web): apply all 5 Warm Editorial review comments (hero copy, quote separators, compact diagram bar, cut 4 methodology cards)
 - `788c5d9` docs: add Sam Altman high-agency quote to docs/QUOTES.md
 - `9b3cacd` feat(web): revamp diagram into architectural S-curve constellation with compact Truth core and named project cards
 - `5b27fc2` feat(web): tighten Warm Editorial to 4 beats with Bio, mobile spoke strip, Projects drawer & diagram-first flow
@@ -21,4 +22,3 @@
 - `189eff5` feat(web): render animated radial Hub-and-Spoke Record of Truth diagram on mobile and desktop
 - `8c50a3c` feat(web): add interactive Record of Truth Hub-and-Spoke, AI methodology & dedicated project pages
 - `9c09f76` feat(web): fill 60-sec pitch with realistic sample copy and remove duplicate pitch links
-- `fe9d829` feat(web): make Warm Editorial ultra-succinct and turn 60-sec modal into recruiter sales pitch
