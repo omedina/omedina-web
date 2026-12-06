@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PROJECTS, type ProjectItem } from "./projects-data";
 import styles from "./warm-editorial.module.css";
 
@@ -12,111 +12,221 @@ interface SpokeCoord {
   topPct: string;
 }
 
-const CENTER_X = 220;
-const CENTER_Y = 220;
-const ORBIT_RADIUS = 162;
+const VIEW_SIZE = 440;
+const CENTER = 220;
+const ORBIT_RADIUS = 160;
 
 function getSpokeCoords(index: number, total: number): SpokeCoord {
   const angleDeg = -90 + (360 / total) * index;
   const rad = (angleDeg * Math.PI) / 180;
-  const x = CENTER_X + ORBIT_RADIUS * Math.cos(rad);
-  const y = CENTER_Y + ORBIT_RADIUS * Math.sin(rad);
+  const x = CENTER + ORBIT_RADIUS * Math.cos(rad);
+  const y = CENTER + ORBIT_RADIUS * Math.sin(rad);
   return {
     x,
     y,
-    leftPct: `${((x / 440) * 100).toFixed(2)}%`,
-    topPct: `${((y / 440) * 100).toFixed(2)}%`,
+    leftPct: `${((x / VIEW_SIZE) * 100).toFixed(2)}%`,
+    topPct: `${((y / VIEW_SIZE) * 100).toFixed(2)}%`,
   };
 }
 
 export function SystemHubDiagram() {
-  const [activeId, setActiveId] = useState<string>(PROJECTS[0]?.id ?? "");
-  const activeProject: ProjectItem =
-    PROJECTS.find((p) => p.id === activeId) ?? PROJECTS[0]!;
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isAutoCycling, setIsAutoCycling] = useState(true);
+
+  useEffect(() => {
+    if (!isAutoCycling) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % PROJECTS.length);
+    }, 3600);
+    return () => clearInterval(timer);
+  }, [isAutoCycling]);
+
+  const activeProject: ProjectItem = PROJECTS[activeIdx] ?? PROJECTS[0]!;
+
+  const selectSpoke = (idx: number) => {
+    setIsAutoCycling(false);
+    setActiveIdx(idx);
+  };
 
   return (
     <div className={styles.hubShell}>
-      {/* Interactive Radial Diagram (Desktop & Tablet) + Clean Mobile Hub */}
+      {/* World-Class Radial Hub & Spoke Stage (Renders on BOTH mobile & desktop) */}
       <div className={styles.hubVisualPane}>
-        <div className={styles.radialWrap} aria-label="Record of truth hub and project spokes">
+        <div className={styles.hubStageHeader}>
+          <span className={styles.hubLiveBadge}>
+            <span className={styles.hubLiveDot} aria-hidden="true" />
+            Living Context Loop
+          </span>
+          <button
+            type="button"
+            className={styles.hubCycleBtn}
+            onClick={() => setIsAutoCycling((prev) => !prev)}
+          >
+            {isAutoCycling ? "Pause flow" : "Auto flow"}
+          </button>
+        </div>
+
+        <div
+          className={styles.radialWrap}
+          aria-label="Interactive hub and spoke diagram: Living Record of Truth at center with 8 project spokes"
+        >
           <svg
             className={styles.radialSvg}
-            viewBox="0 0 440 440"
+            viewBox={`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`}
             role="presentation"
             aria-hidden="true"
           >
-            {/* Outer guide ring */}
+            <defs>
+              <radialGradient id="hubAmbientGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#a85a3a" stopOpacity="0.16" />
+                <stop offset="65%" stopColor="#a85a3a" stopOpacity="0.03" />
+                <stop offset="100%" stopColor="#a85a3a" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Warm radial glow behind center */}
+            <circle cx={CENTER} cy={CENTER} r="135" fill="url(#hubAmbientGlow)" />
+
+            {/* Architectural concentric orbit rings */}
             <circle
-              cx={CENTER_X}
-              cy={CENTER_Y}
+              cx={CENTER}
+              cy={CENTER}
               r={ORBIT_RADIUS}
               fill="none"
-              stroke="var(--rule)"
+              stroke="#d5cbbd"
               strokeWidth="1"
-              strokeDasharray="3 5"
+              strokeDasharray="2 5"
             />
-            {/* Inner subtle ring */}
             <circle
-              cx={CENTER_X}
-              cy={CENTER_Y}
-              r={74}
+              cx={CENTER}
+              cy={CENTER}
+              r="112"
               fill="none"
-              stroke="var(--rule)"
+              stroke="#e1d9cc"
               strokeWidth="1"
             />
-            {/* Spokes */}
+            <circle
+              cx={CENTER}
+              cy={CENTER}
+              r="76"
+              fill="none"
+              stroke="#d5cbbd"
+              strokeWidth="1"
+            />
+
+            {/* Subtle compass ticks */}
+            {[0, 90, 180, 270].map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              const x1 = CENTER + 178 * Math.cos(rad);
+              const y1 = CENTER + 178 * Math.sin(rad);
+              const x2 = CENTER + 188 * Math.cos(rad);
+              const y2 = CENTER + 188 * Math.sin(rad);
+              return (
+                <line
+                  key={deg}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke="#c8bfb0"
+                  strokeWidth="1"
+                />
+              );
+            })}
+
+            {/* Spokes + Animated Bidirectional Data Packets */}
             {PROJECTS.map((project, idx) => {
               const coord = getSpokeCoords(idx, PROJECTS.length);
-              const isActive = project.id === activeProject.id;
+              const isActive = idx === activeIdx;
+              const outPathId = `spoke-out-${project.id}`;
+              const inPathId = `spoke-in-${project.id}`;
+
               return (
                 <g key={project.id}>
-                  <line
-                    x1={CENTER_X}
-                    y1={CENTER_Y}
-                    x2={coord.x}
-                    y2={coord.y}
-                    stroke={isActive ? "var(--accent)" : "#d8cfc2"}
+                  <path
+                    id={outPathId}
+                    d={`M ${CENTER} ${CENTER} L ${coord.x} ${coord.y}`}
+                    fill="none"
+                    stroke={isActive ? "#a85a3a" : "#d8cfc2"}
                     strokeWidth={isActive ? "2" : "1"}
-                    className={isActive ? styles.spokeLineActive : styles.spokeLine}
+                    className={styles.spokeLine}
                   />
+                  <path
+                    id={inPathId}
+                    d={`M ${coord.x} ${coord.y} L ${CENTER} ${CENTER}`}
+                    fill="none"
+                    stroke="none"
+                  />
+
+                  {/* Subtle ambient pulse on inactive spokes so the system feels alive */}
+                  {!isActive && (
+                    <circle r="2.2" fill="#b7aa98" opacity="0.55">
+                      <animateMotion
+                        dur={`${4.5 + (idx % 3) * 1.1}s`}
+                        begin={`${idx * 0.45}s`}
+                        repeatCount="indefinite"
+                      >
+                        <mpath href={`#${outPathId}`} />
+                      </animateMotion>
+                    </circle>
+                  )}
+
+                  {/* Active spoke: dashed stream + bright outward (context) & inward (learnings) pulses */}
                   {isActive && (
-                    <line
-                      x1={CENTER_X}
-                      y1={CENTER_Y}
-                      x2={coord.x}
-                      y2={coord.y}
-                      stroke="var(--accent)"
-                      strokeWidth="2.5"
-                      strokeDasharray="5 7"
-                      className={styles.spokeFlow}
-                    />
+                    <>
+                      <line
+                        x1={CENTER}
+                        y1={CENTER}
+                        x2={coord.x}
+                        y2={coord.y}
+                        stroke="#a85a3a"
+                        strokeWidth="2.5"
+                        strokeDasharray="4 7"
+                        className={styles.spokeFlow}
+                      />
+                      <circle r="4.5" fill="#a85a3a">
+                        <animateMotion dur="1.7s" repeatCount="indefinite">
+                          <mpath href={`#${outPathId}`} />
+                        </animateMotion>
+                      </circle>
+                      <circle r="3.5" fill="#1f1d1a">
+                        <animateMotion
+                          dur="1.7s"
+                          begin="0.85s"
+                          repeatCount="indefinite"
+                        >
+                          <mpath href={`#${inPathId}`} />
+                        </animateMotion>
+                      </circle>
+                    </>
                   )}
                 </g>
               );
             })}
           </svg>
 
-          {/* Center Hub Node */}
+          {/* Center Hub Medallion */}
           <div className={styles.centerHub}>
             <span className={styles.centerHubPulse} aria-hidden="true" />
-            <span className={styles.centerHubEyebrow}>CENTER</span>
+            <span className={styles.centerHubEyebrow}>WIKI · TRUTH</span>
             <strong className={styles.centerHubTitle}>Record of Truth</strong>
-            <span className={styles.centerHubSub}>Living wiki &middot; AI memory</span>
+            <span className={styles.centerHubSub}>Always-current context</span>
           </div>
 
-          {/* Interactive Project Spoke Nodes */}
+          {/* 8 Interactive Spoke Nodes */}
           {PROJECTS.map((project, idx) => {
             const coord = getSpokeCoords(idx, PROJECTS.length);
-            const isActive = project.id === activeProject.id;
+            const isActive = idx === activeIdx;
             return (
               <button
                 key={project.id}
                 type="button"
                 className={`${styles.spokeNode} ${isActive ? styles.spokeNodeActive : ""}`}
                 style={{ left: coord.leftPct, top: coord.topPct }}
-                onClick={() => setActiveId(project.id)}
-                onMouseEnter={() => setActiveId(project.id)}
+                onClick={() => selectSpoke(idx)}
+                onMouseEnter={() => selectSpoke(idx)}
                 aria-pressed={isActive}
+                aria-label={`Project ${project.index}: ${project.title}`}
               >
                 <span className={styles.spokeIdx}>{project.index}</span>
                 <span className={styles.spokeLabel}>{project.shortLabel}</span>
@@ -125,37 +235,16 @@ export function SystemHubDiagram() {
           })}
         </div>
 
-        {/* Mobile Compact Hub + Spoke Selector */}
-        <div className={styles.mobileHubWrap}>
-          <div className={styles.mobileHubCenter}>
-            <span className={styles.centerHubEyebrow}>CENTER</span>
-            <strong className={styles.mobileHubTitle}>Record of Truth</strong>
-            <span className={styles.centerHubSub}>
-              Always-current wiki &middot; AI thought partner
-            </span>
-          </div>
-          <div className={styles.mobileHubConnector} aria-hidden="true">
-            <span className={styles.mobileConnectorLine} />
-            <span className={styles.mobileConnectorTag}>Context &harr; Learnings</span>
-          </div>
-          <div className={styles.mobileSpokeGrid} role="tablist" aria-label="Projects">
-            {PROJECTS.map((project) => {
-              const isActive = project.id === activeProject.id;
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`${styles.mobileSpokeBtn} ${isActive ? styles.mobileSpokeBtnActive : ""}`}
-                  onClick={() => setActiveId(project.id)}
-                >
-                  <span className={styles.spokeIdx}>{project.index}</span>
-                  <span>{project.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className={styles.hubLegend} aria-hidden="true">
+          <span className={styles.legendItem}>
+            <span className={styles.legendDotOut} />
+            Context out
+          </span>
+          <span className={styles.legendItem}>
+            <span className={styles.legendDotIn} />
+            Learnings back
+          </span>
+          <span className={styles.legendHint}>Tap any spoke</span>
         </div>
       </div>
 

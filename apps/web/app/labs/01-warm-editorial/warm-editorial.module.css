@@ -1594,22 +1594,62 @@
 
 .hubVisualPane {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-/* Desktop & Tablet Radial Hub */
+.hubStageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hubLiveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hubLiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(168, 90, 58, 0.2);
+}
+
+.hubCycleBtn {
+  background: var(--paper-bright);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.hubCycleBtn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Universal Radial Hub & Spoke Diagram (Mobile + Desktop) */
 .radialWrap {
-  display: none;
+  display: block;
   position: relative;
   width: 100%;
   max-width: 440px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
-}
-
-@media (min-width: 640px) {
-  .radialWrap {
-    display: block;
-  }
 }
 
 .radialSvg {
@@ -1620,20 +1660,16 @@
 }
 
 .spokeLine {
-  transition: stroke 180ms ease;
-}
-
-.spokeLineActive {
-  transition: stroke 180ms ease;
+  transition: stroke 220ms ease, stroke-width 220ms ease;
 }
 
 .spokeFlow {
-  animation: spokeFlowAnim 1.4s linear infinite;
+  animation: spokeFlowAnim 1.3s linear infinite;
 }
 
 @keyframes spokeFlowAnim {
   from {
-    stroke-dashoffset: 24;
+    stroke-dashoffset: 22;
   }
   to {
     stroke-dashoffset: 0;
@@ -1641,9 +1677,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spokeFlow {
-    animation: none;
-  }
+  .spokeFlow,
   .centerHubPulse {
     animation: none;
   }
@@ -1654,8 +1688,8 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 138px;
-  height: 138px;
+  width: 112px;
+  height: 112px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
@@ -1664,18 +1698,28 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.75rem;
-  box-shadow: 0 14px 36px rgba(31, 29, 26, 0.18);
+  padding: 0.6rem;
+  box-shadow:
+    0 16px 38px rgba(31, 29, 26, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   z-index: 2;
+}
+
+@media (min-width: 520px) {
+  .centerHub {
+    width: 136px;
+    height: 136px;
+    padding: 0.75rem;
+  }
 }
 
 .centerHubPulse {
   position: absolute;
-  inset: -8px;
+  inset: -9px;
   border-radius: 999px;
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
   opacity: 0.45;
-  animation: hubBreath 3s ease-in-out infinite;
+  animation: hubBreath 2.8s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -1683,171 +1727,163 @@
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.45;
+    opacity: 0.5;
   }
   50% {
-    transform: scale(1.06);
-    opacity: 0.15;
+    transform: scale(1.08);
+    opacity: 0.12;
   }
 }
 
 .centerHubEyebrow {
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.54rem;
   letter-spacing: 0.14em;
   color: #e3a78c;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .centerHubTitle {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.08;
   color: var(--bg);
 }
 
-.centerHubSub {
-  font-size: 0.64rem;
-  color: #cfc7bc;
-  margin-top: 0.25rem;
+@media (min-width: 520px) {
+  .centerHubEyebrow {
+    font-size: 0.6rem;
+  }
+  .centerHubTitle {
+    font-size: 1.24rem;
+  }
 }
 
+.centerHubSub {
+  font-size: 0.58rem;
+  color: #cfc7bc;
+  margin-top: 0.2rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 520px) {
+  .centerHubSub {
+    font-size: 0.64rem;
+  }
+}
+
+/* Circular numbered spoke nodes on mobile; full editorial pills on >= 520px */
 .spokeNode {
   position: absolute;
   transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  padding: 0.38rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid #d5ccc0;
+  border: 1px solid #cfc5b6;
   background: var(--paper-bright);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   z-index: 3;
-  box-shadow: 0 4px 12px rgba(31, 29, 26, 0.05);
+  box-shadow: 0 5px 14px rgba(31, 29, 26, 0.08);
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (min-width: 520px) {
+  .spokeNode {
+    width: auto;
+    height: auto;
+    padding: 0.4rem 0.78rem;
+  }
 }
 
 .spokeNode:hover {
   border-color: var(--accent);
-  transform: translate(-50%, -50%) scale(1.04);
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .spokeNodeActive {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow:
+    0 8px 22px rgba(168, 90, 58, 0.32),
+    0 0 0 4px rgba(168, 90, 58, 0.16);
 }
 
 .spokeNodeActive .spokeIdx {
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
 }
 
 .spokeIdx {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
+  font-weight: 500;
   color: var(--accent);
 }
 
 .spokeLabel {
+  display: none;
   line-height: 1;
 }
 
-/* Mobile Compact Hub */
-.mobileHubWrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-@media (min-width: 640px) {
-  .mobileHubWrap {
-    display: none;
+@media (min-width: 520px) {
+  .spokeLabel {
+    display: inline;
   }
 }
 
-.mobileHubCenter {
-  width: 100%;
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 16px;
-  padding: 1.15rem 1.25rem;
-  text-align: center;
+.hubLegend {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
 }
 
-.mobileHubTitle {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.mobileHubConnector {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.55rem 0;
-  gap: 0.2rem;
-}
-
-.mobileConnectorLine {
-  width: 2px;
-  height: 18px;
-  background: var(--accent);
-}
-
-.mobileConnectorTag {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  color: var(--accent);
-  letter-spacing: 0.06em;
-}
-
-.mobileSpokeGrid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.45rem;
-}
-
-.mobileSpokeBtn {
+.legendItem {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.52rem 0.72rem;
-  border-radius: 10px;
-  border: 1px solid #d5ccc0;
-  background: var(--paper-bright);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 0.76rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-align: left;
 }
 
-.mobileSpokeBtnActive {
+.legendDotOut {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
   background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
 }
 
-.mobileSpokeBtnActive .spokeIdx {
-  color: rgba(255, 255, 255, 0.85);
+.legendDotIn {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.legendHint {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
 /* Active Spoke Readout Card */
