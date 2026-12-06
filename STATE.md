@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T10:09:29.084Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `8c50a3c` · **7 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T10:35:49.499Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `8c50a3c` · **8 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,6 +14,7 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
+- `aee3055` feat(web): 10x Warm Editorial flow with in-place orbit expansion, Record of Truth AI center & live closing prompt
 - `be4754e` feat(web): redesign diagram into serene warm editorial orbit (zero grid, no toolbar, modal on tap)
 - `a85e97f` feat(web): apply all 5 Warm Editorial review comments (hero copy, quote separators, compact diagram bar, cut 4 methodology cards)
 - `788c5d9` docs: add Sam Altman high-agency quote to docs/QUOTES.md
@@ -21,4 +22,3 @@
 - `5b27fc2` feat(web): tighten Warm Editorial to 4 beats with Bio, mobile spoke strip, Projects drawer & diagram-first flow
 - `d64063b` feat(web): 3-ring Bezier Record of Truth diagram, Quick-Inspect modal, Projects menu & docs/QUOTES.md
 - `189eff5` feat(web): render animated radial Hub-and-Spoke Record of Truth diagram on mobile and desktop
-- `8c50a3c` feat(web): add interactive Record of Truth Hub-and-Spoke, AI methodology & dedicated project pages
