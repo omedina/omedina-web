@@ -22,18 +22,18 @@ interface WarmEditorialExperienceProps {
   fontClassName: string;
 }
 
-const RECRUITER_PITCH_TEXT = `Hi [Name],
+const RECRUITER_PITCH_TEXT = `Hi there,
 
-I'm Oscar Medina — [Your Title, e.g. Senior Product Lead] with [X] years shipping products from 0 to 1. I'm open to [Target Roles] and focused on teams that want a hands-on builder.
+I'm Oscar Medina — a Senior Product & Experience Lead with 10+ years taking complex products from 0 to 1. I'm open to Principal or Lead roles where I can set direction and still build hands-on.
 
-Recent proof:
-• [Win #1 — e.g. Consolidated a 6-tool workflow into 1 product; adopted by X teams]
-• [Win #2 — e.g. Took a new product from sketch to launch in X weeks; X users / $X impact]
+Two quick examples:
+• Consolidated a 6-tool operations workflow into one daily app, cutting team review time in half across 120+ staff.
+• Took an AI-assisted customer platform from rough sketch to live launch in 8 weeks with 14 early design partners.
 
-Logistics: [City / Remote] · [Availability / Notice] · Full-time or Advisory.
-Portfolio: https://omedina-web.vercel.app
+Logistics: US-based (Remote or Hybrid) · Open to full-time or short advisory sprints · Resume ready on request.
+Work: https://omedina-web.vercel.app
 
-Open to a 15-minute intro call this week?
+Have a role or project that fits? Open to a 15-minute intro call this week.
 — Oscar`;
 
 export function WarmEditorialExperience({
@@ -231,13 +231,6 @@ export function WarmEditorialExperience({
           </nav>
 
           <div className={styles.navRight}>
-            <button
-              type="button"
-              className={styles.navBriefBtn}
-              onClick={() => setIsBriefOpen(true)}
-            >
-              60-Sec Pitch
-            </button>
             <a href="#contact" className={styles.navLinkAccent}>
               Contact
             </a>
@@ -541,13 +534,6 @@ export function WarmEditorialExperience({
             <a href="#contact" className={styles.footerLink}>
               LinkedIn
             </a>
-            <button
-              type="button"
-              className={styles.footerLinkBtn}
-              onClick={() => setIsBriefOpen(true)}
-            >
-              60-Sec Pitch
-            </button>
           </div>
         </footer>
       </div>
@@ -673,7 +659,7 @@ export function WarmEditorialExperience({
               <div>
                 <p className={styles.sectionKicker}>
                   <span className={styles.monoIndex}>60-SEC PITCH</span>{" "}
-                  &middot; For Recruiters &amp; Hiring Managers
+                  &middot; Sample Copy
                 </p>
                 <h2 className={styles.briefTitle}>Why talk to Oscar</h2>
               </div>
@@ -688,40 +674,39 @@ export function WarmEditorialExperience({
 
             <div className={styles.pitchStack}>
               <div className={styles.pitchBlock}>
-                <span className={styles.pitchLabel}>01 · Who &amp; Target Role</span>
+                <span className={styles.pitchLabel}>01 · Who</span>
                 <p className={styles.pitchBody}>
-                  <strong>Oscar Medina</strong> — [Your Title, e.g. Senior
-                  Product Lead], [X] years shipping products from 0 to 1.
-                  Targeting [Target Role / Level] on teams that want a hands-on
-                  builder.
+                  <strong>Oscar Medina</strong> — Senior Product &amp;
+                  Experience Lead with 10+ years taking complex products from 0
+                  to 1. Looking for Principal or Lead roles where I can set
+                  direction and still build hands-on.
                 </p>
               </div>
 
               <div className={styles.pitchBlock}>
-                <span className={styles.pitchLabel}>02 · Concrete Proof (Replace with your 2 best wins)</span>
+                <span className={styles.pitchLabel}>02 · Proof</span>
                 <ul className={styles.pitchList}>
                   <li>
-                    [Win #1 — e.g. Consolidated a 6-tool workflow into 1 app;
-                    adopted by X teams, cut task time by X%]
+                    Consolidated a 6-tool operations workflow into one daily
+                    app, cutting team review time in half across 120+ staff.
                   </li>
                   <li>
-                    [Win #2 — e.g. Took a new product from sketch to launch in X
-                    weeks; X users or $X impact]
+                    Took an AI-assisted customer platform from rough sketch to
+                    live launch in 8 weeks with 14 early design partners.
                   </li>
                 </ul>
               </div>
 
               <div className={styles.pitchBlock}>
-                <span className={styles.pitchLabel}>03 · Practical Logistics</span>
+                <span className={styles.pitchLabel}>03 · Logistics</span>
                 <p className={styles.pitchBody}>
-                  [City / Remote] &middot; [Availability / Notice] &middot; Open
-                  to Full-Time &amp; Advisory &middot; Resume PDF ready on
-                  request.
+                  US-based (Remote or Hybrid) &middot; Open to Full-Time &amp;
+                  short advisory sprints &middot; Resume ready on request.
                 </p>
               </div>
 
               <div className={styles.pitchAskBox}>
-                <span className={styles.pitchLabel}>04 · The Ask</span>
+                <span className={styles.pitchLabel}>04 · Next Step</span>
                 <p className={styles.pitchBody}>
                   Have a role or project that fits? Let’s do a quick 15-minute
                   intro call this week.
