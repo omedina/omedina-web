@@ -3,14 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   SiteChat,
   type ExternalChatPrompt,
   type ResolvedChatReply,
 } from "../../../components/SiteChat";
 import type { ChatAction } from "../../../components/site-chat-replies";
-import { ProjectMockup } from "./ProjectMockup";
 import { SystemHubDiagram } from "./SystemHubDiagram";
 import {
   AI_METHODOLOGY,
@@ -38,6 +37,27 @@ Work: https://omedina-web.vercel.app
 Have a role or project that fits? Open to a 15-minute intro call this week.
 — Oscar`;
 
+const CAREER_TIMELINE = [
+  {
+    period: "Now",
+    role: "Product Lead & Independent Advisor",
+    detail:
+      "Helping teams simplify messy products, prototype fast, and build practical AI workflows.",
+  },
+  {
+    period: "Previously",
+    role: "Principal Product & Experience Lead (Sample)",
+    detail:
+      "Led 0-to-1 launches and unified multi-tool internal platforms across product and engineering.",
+  },
+  {
+    period: "Earlier",
+    role: "Senior Product Builder (Sample)",
+    detail:
+      "Wore multiple hats across strategy, UX, and hands-on shipping on small, high-output teams.",
+  },
+];
+
 export function WarmEditorialExperience({
   fontClassName,
 }: WarmEditorialExperienceProps) {
@@ -45,11 +65,10 @@ export function WarmEditorialExperience({
   const [selectedCapability, setSelectedCapability] =
     useState<CapabilityId | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [copiedPitch, setCopiedPitch] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [externalPrompt, setExternalPrompt] =
-    useState<ExternalChatPrompt | null>(null);
+  const [externalPrompt] = useState<ExternalChatPrompt | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -67,44 +86,16 @@ export function WarmEditorialExperience({
   }, []);
 
   useEffect(() => {
-    if (!isBriefOpen && !isMenuOpen) return;
+    if (!isBriefOpen && !isProjectsOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsBriefOpen(false);
-        setIsMenuOpen(false);
+        setIsProjectsOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isBriefOpen, isMenuOpen]);
-
-  const filteredProjects = useMemo(() => {
-    if (!selectedCapability) return PROJECTS;
-    return PROJECTS.filter((p) => p.capabilities.includes(selectedCapability));
-  }, [selectedCapability]);
-
-  const flagshipProjects = useMemo(
-    () => filteredProjects.filter((p) => p.tier === "flagship"),
-    [filteredProjects],
-  );
-
-  const archiveProjects = useMemo(
-    () => filteredProjects.filter((p) => p.tier === "archive"),
-    [filteredProjects],
-  );
-
-  const activeCapabilityObj = useMemo(
-    () => CAPABILITIES.find((c) => c.id === selectedCapability) ?? null,
-    [selectedCapability],
-  );
-
-  const askGuide = useCallback((prompt: string, contextLabel?: string) => {
-    setExternalPrompt({
-      id: Date.now() + Math.floor(Math.random() * 1000),
-      prompt,
-      ...(contextLabel ? { contextLabel } : {}),
-    });
-  }, []);
+  }, [isBriefOpen, isProjectsOpen]);
 
   const handleCopyPitch = async () => {
     try {
@@ -151,22 +142,22 @@ export function WarmEditorialExperience({
         };
       }
 
-      if (/\b(brief|pitch|summary|recruiter|60|quick|overview)\b/.test(input)) {
+      if (/\b(bio|about|who|background|experience|history)\b/.test(input)) {
         return {
-          text: "Oscar builds products from 0 to 1: product direction, working prototypes, and practical AI systems. Open to full-time roles and short sprints.",
+          text: "Oscar is a hands-on product generalist who moves easily between strategy, prototyping, and practical AI systems. See his short bio and career snapshot on the page.",
           action: {
-            label: "Jump to Work",
-            sectionId: "work",
+            label: "Jump to About",
+            sectionId: "about",
           },
         };
       }
 
-      if (/\b(skill|skills|capabilit|strength|good at|do)\b/.test(input)) {
+      if (/\b(looking|role|roles|hire|hiring|advisory|sprint)\b/.test(input)) {
         return {
-          text: "Four things: Product direction, Prototyping, AI workflows, and 0 to 1 shipping. Tap any card to filter projects.",
+          text: "Oscar is open to Senior/Lead full-time roles on high-trust teams, plus short advisory sprints for 0-to-1 builds, redesigns, or AI workflows.",
           action: {
-            label: "See What I Do",
-            sectionId: "capabilities",
+            label: "See What I’m Looking For",
+            sectionId: "looking-for",
           },
         };
       }
@@ -221,14 +212,14 @@ export function WarmEditorialExperience({
             <a href="#system" className={styles.navLink}>
               The system
             </a>
-            <a href="#work" className={styles.navLink}>
-              Work
+            <a href="#about" className={styles.navLink}>
+              About
             </a>
             <a href="#capabilities" className={styles.navLink}>
               What I do
             </a>
-            <a href="#working-together" className={styles.navLink}>
-              Availability
+            <a href="#looking-for" className={styles.navLink}>
+              Looking for
             </a>
           </nav>
 
@@ -239,15 +230,12 @@ export function WarmEditorialExperience({
             <button
               type="button"
               className={styles.menuBtn}
-              onClick={() => setIsMenuOpen(true)}
-              aria-label="Open projects and sections menu"
-              aria-expanded={isMenuOpen}
+              onClick={() => setIsProjectsOpen(true)}
+              aria-label="Open projects list"
+              aria-expanded={isProjectsOpen}
             >
-              <span className={styles.menuIcon} aria-hidden="true">
-                <span />
-                <span />
-              </span>
-              <span>Menu</span>
+              <span>Projects</span>
+              <span className={styles.monoIndex}>{PROJECTS.length}</span>
             </button>
           </div>
         </div>
@@ -255,7 +243,7 @@ export function WarmEditorialExperience({
 
       <div className={styles.container}>
         <main id="top">
-          {/* Editorial Hero */}
+          {/* Beat 1: Editorial Hero */}
           <section className={styles.heroSplit}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>
@@ -271,8 +259,8 @@ export function WarmEditorialExperience({
               </p>
 
               <div className={styles.heroActions}>
-                <a href="#work" className={styles.primaryBtn}>
-                  See projects ({PROJECTS.length})
+                <a href="#system" className={styles.primaryBtn}>
+                  See the system &darr;
                 </a>
                 <button
                   type="button"
@@ -303,7 +291,7 @@ export function WarmEditorialExperience({
             </figure>
           </section>
 
-          {/* 01: The System (Abstraction Thesis + Hub & Spoke + AI Methodology) */}
+          {/* Beat 2: The System (Centerpiece — Abstraction Thesis + 3-Ring Diagram + Epstein Quote + 4 AI Rules) */}
           <section id="system" className={styles.section}>
             <div className={styles.systemIntro}>
               <p className={styles.sectionKicker}>
@@ -314,19 +302,31 @@ export function WarmEditorialExperience({
                 <span className={styles.heroItalic}>AI is the next level.</span>
               </h2>
               <p className={styles.systemSub}>
-                It lets you zoom out and think in systems. Everything I build
-                connects to one living record of truth, so AI handles the
-                monotony and every project starts ahead.
+                It lets you zoom out and think in systems. Every project below
+                connects to one living record of truth—so AI handles the
+                monotony and every build starts ahead.
               </p>
             </div>
 
-            <SystemHubDiagram />
+            <SystemHubDiagram
+              highlightedCapability={selectedCapability}
+              onClearCapability={() => setSelectedCapability(null)}
+            />
 
             <div className={styles.methodBlock}>
               <div className={styles.methodHeader}>
                 <p className={styles.sectionKicker}>Methodology</p>
                 <h3 className={styles.methodTitle}>How I work with AI</h3>
               </div>
+
+              <blockquote className={styles.sectionQuote}>
+                “AI systems are like savants. They need stable structures and
+                narrow worlds.”
+                <cite className={styles.sectionQuoteCite}>
+                  — David Epstein, Range
+                </cite>
+              </blockquote>
+
               <div className={styles.methodGrid}>
                 {AI_METHODOLOGY.map((rule) => (
                   <div key={rule.index} className={styles.methodCard}>
@@ -339,163 +339,74 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* 02: Flagship Projects */}
-          <section id="work" className={styles.section}>
+          {/* Beat 3: Bio & Career Snapshot */}
+          <section id="about" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>02</span> &middot; Projects
+                  <span className={styles.monoIndex}>02</span> &middot; About
                 </p>
-                <h2 className={styles.sectionTitle}>Selected work</h2>
+                <h2 className={styles.sectionTitle}>A bit about me</h2>
               </div>
-
-              {activeCapabilityObj ? (
-                <div className={styles.filterBanner}>
-                  <span>
-                    Filtered: <strong>{activeCapabilityObj.title}</strong>
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.filterClearBtn}
-                    onClick={() => setSelectedCapability(null)}
-                  >
-                    All {PROJECTS.length}
-                  </button>
-                </div>
-              ) : (
-                <span className={styles.sectionNote}>
-                  Each project has its own page
-                </span>
-              )}
+              <span className={styles.sectionNote}>
+                Sample bio — swap with your real story
+              </span>
             </div>
 
-            {flagshipProjects.length > 0 ? (
-              <div className={styles.spreadList}>
-                {flagshipProjects.map((project, idx) => (
-                  <article
-                    key={project.id}
-                    className={`${styles.spreadCard} ${idx % 2 === 1 ? styles.spreadCardReverse : ""}`}
-                  >
-                    <div className={styles.spreadMedia}>
-                      <ProjectMockup
-                        kind={project.mockupKind}
-                        projectTitle={project.title}
-                      />
+            <div className={styles.bioGrid}>
+              <div className={styles.bioCopy}>
+                <p className={styles.bioLead}>
+                  I’m Oscar Medina. I’ve spent the last decade helping teams
+                  turn messy, open-ended problems into simple software people
+                  actually like using.
+                </p>
+                <p className={styles.bioBody}>
+                  I like working close to the product—talking to users,
+                  prototyping early, and building clean systems that make hard
+                  work feel easy. Most of my best work happens in the space
+                  between product direction, design, and engineering.
+                </p>
+                <p className={styles.bioBody}>
+                  Outside of work, you’ll usually find me tinkering with new
+                  tools, spending time with family, or over-optimizing a good
+                  cup of coffee.
+                </p>
+              </div>
+
+              <div className={styles.timelineList} aria-label="Career snapshot">
+                {CAREER_TIMELINE.map((item) => (
+                  <div key={item.period} className={styles.timelineRow}>
+                    <span className={styles.timelinePeriod}>{item.period}</span>
+                    <div>
+                      <h3 className={styles.timelineRole}>{item.role}</h3>
+                      <p className={styles.timelineDetail}>{item.detail}</p>
                     </div>
-
-                    <div className={styles.spreadContent}>
-                      <div className={styles.spreadMetaRow}>
-                        <span className={styles.monoIndex}>
-                          {project.index}
-                        </span>
-                        <span className={styles.spreadCategory}>
-                          {project.category}
-                        </span>
-                        <span className={styles.monoYear}>{project.year}</span>
-                      </div>
-
-                      <h3 className={styles.spreadTitle}>{project.title}</h3>
-                      <p className={styles.spreadSummary}>{project.summary}</p>
-
-                      <div className={styles.spreadActions}>
-                        <Link
-                          href={`/labs/01-warm-editorial/projects/${project.id}`}
-                          className={styles.primaryBtn}
-                        >
-                          Open project &rarr;
-                        </Link>
-                        <button
-                          type="button"
-                          className={styles.inlineGuideBtn}
-                          onClick={() =>
-                            askGuide(project.guidePrompt, project.title)
-                          }
-                        >
-                          Ask guide
-                        </button>
-                      </div>
-                    </div>
-                  </article>
+                  </div>
                 ))}
               </div>
-            ) : (
-              <p className={styles.emptyFilter}>
-                No flagship matches.{" "}
-                <button
-                  type="button"
-                  className={styles.inlineLinkBtn}
-                  onClick={() => setSelectedCapability(null)}
-                >
-                  Show all
-                </button>
-              </p>
-            )}
-
-            {/* 03: Archive Ledger */}
-            <div className={styles.archiveBlock}>
-              <div className={styles.archiveHeader}>
-                <div>
-                  <p className={styles.sectionKicker}>
-                    <span className={styles.monoIndex}>03</span> &middot; More
-                  </p>
-                  <h3 className={styles.archiveTitle}>Archive</h3>
-                </div>
-              </div>
-
-              {archiveProjects.length > 0 ? (
-                <div className={styles.archiveList} role="list">
-                  {archiveProjects.map((project) => (
-                    <Link
-                      key={project.id}
-                      href={`/labs/01-warm-editorial/projects/${project.id}`}
-                      role="listitem"
-                      className={styles.archiveRow}
-                    >
-                      <span className={styles.monoIndex}>{project.index}</span>
-                      <span className={styles.archiveRowTitle}>
-                        {project.title}
-                      </span>
-                      <span className={styles.archiveCategory}>
-                        {project.category}
-                      </span>
-                      <span className={styles.monoYear}>{project.year}</span>
-                      <span className={styles.archiveArrow}>&rarr;</span>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <p className={styles.emptyFilter}>
-                  No archive matches.{" "}
-                  <button
-                    type="button"
-                    className={styles.inlineLinkBtn}
-                    onClick={() => setSelectedCapability(null)}
-                  >
-                    Reset
-                  </button>
-                </p>
-              )}
             </div>
           </section>
 
-          {/* 04: What I Can Do */}
+          {/* Beat 4: What I Do (Generalist Quote + 4 Capabilities wired to the Diagram) */}
           <section id="capabilities" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>04</span> &middot; Skills
+                  <span className={styles.monoIndex}>03</span> &middot; Skills
                 </p>
                 <h2 className={styles.sectionTitle}>What I do</h2>
               </div>
               <span className={styles.sectionNote}>
-                Tap to filter projects
+                Tap to highlight spokes on the diagram
               </span>
             </div>
 
             <blockquote className={styles.sectionQuote}>
               “In a future where AI handles going deep, the humans who are best
               equipped to go wide—the generalists—will win.”
-              <cite className={styles.sectionQuoteCite}>— Teddy Schoenfeld</cite>
+              <cite className={styles.sectionQuoteCite}>
+                — Teddy Schoenfeld
+              </cite>
             </blockquote>
 
             <div className={styles.capGrid}>
@@ -516,14 +427,16 @@ export function WarmEditorialExperience({
                       setSelectedCapability(next);
                       if (next) {
                         document
-                          .getElementById("work")
+                          .getElementById("system")
                           ?.scrollIntoView({ behavior: "smooth" });
                       }
                     }}
                   >
                     <div className={styles.capTop}>
                       <span className={styles.monoIndex}>{cap.index}</span>
-                      <span className={styles.capCount}>{matchCount}</span>
+                      <span className={styles.capCount}>
+                        {matchCount} spokes
+                      </span>
                     </div>
                     <h3 className={styles.capTitle}>{cap.title}</h3>
                     <p className={styles.capSummary}>{cap.summary}</p>
@@ -533,15 +446,15 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* 05: Availability */}
-          <section id="working-together" className={styles.section}>
+          {/* Beat 5: What I'm Looking For & Contact */}
+          <section id="looking-for" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>05</span> &middot;
-                  Availability
+                  <span className={styles.monoIndex}>04</span> &middot; Next
+                  Chapter
                 </p>
-                <h2 className={styles.sectionTitle}>Work with me</h2>
+                <h2 className={styles.sectionTitle}>What I’m looking for</h2>
               </div>
             </div>
 
@@ -550,15 +463,17 @@ export function WarmEditorialExperience({
                 <p className={styles.laneTag}>Full-time</p>
                 <h3 className={styles.laneTitle}>Senior / Lead Roles</h3>
                 <p className={styles.laneText}>
-                  Hands-on product direction, prototyping, and shipping.
+                  Small, high-trust teams where I can set product direction,
+                  prototype hands-on, and ship without layers of politics.
                 </p>
               </div>
 
               <div className={styles.laneCard}>
                 <p className={styles.laneTag}>Advisory</p>
-                <h3 className={styles.laneTitle}>Sprints &amp; Consulting</h3>
+                <h3 className={styles.laneTitle}>Focused Sprints</h3>
                 <p className={styles.laneText}>
-                  Short sprints for 0-to-1 builds, redesigns, or AI workflows.
+                  Short engagements for 0-to-1 builds, workflow redesigns, or
+                  setting up practical AI systems for your team.
                 </p>
               </div>
             </div>
@@ -570,7 +485,7 @@ export function WarmEditorialExperience({
               <div>
                 <h2 className={styles.contactTitle}>Let’s talk.</h2>
                 <p className={styles.contactSub}>
-                  Hiring or need help on a project? Send a quick email.
+                  Hiring or need a hand on a project? Send a quick email.
                 </p>
               </div>
               <a href="mailto:hello@example.com" className={styles.contactBtn}>
@@ -684,25 +599,27 @@ export function WarmEditorialExperience({
         </div>
       )}
 
-      {/* Slide-Out Projects & Sections Menu Drawer */}
-      {isMenuOpen && (
+      {/* Slide-Out Projects Drawer */}
+      {isProjectsOpen && (
         <div
           className={styles.drawerBackdrop}
-          onClick={() => setIsMenuOpen(false)}
+          onClick={() => setIsProjectsOpen(false)}
         >
           <nav
             className={styles.menuDrawer}
             role="dialog"
             aria-modal="true"
-            aria-label="Projects and navigation"
+            aria-label="Projects"
             onClick={(event) => event.stopPropagation()}
           >
             <header className={styles.drawerHeader}>
-              <span className={styles.monoIndex}>INDEX · {PROJECTS.length} PROJECTS</span>
+              <span className={styles.monoIndex}>
+                PROJECTS &middot; {PROJECTS.length} PAGES
+              </span>
               <button
                 type="button"
                 className={styles.drawerCloseBtn}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={() => setIsProjectsOpen(false)}
               >
                 Close
               </button>
@@ -710,48 +627,18 @@ export function WarmEditorialExperience({
 
             <div className={styles.menuDrawerBody}>
               <div className={styles.menuGroup}>
-                <span className={styles.menuGroupLabel}>Sections</span>
-                <a
-                  href="#system"
-                  className={styles.menuLink}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  01 · The System (Record of Truth)
-                </a>
-                <a
-                  href="#work"
-                  className={styles.menuLink}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  02 · Selected Work
-                </a>
-                <a
-                  href="#capabilities"
-                  className={styles.menuLink}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  04 · What I Do
-                </a>
-                <a
-                  href="#working-together"
-                  className={styles.menuLink}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  05 · Work With Me
-                </a>
-              </div>
-
-              <div className={styles.menuGroup}>
-                <span className={styles.menuGroupLabel}>All Project Pages</span>
+                <span className={styles.menuGroupLabel}>All Projects</span>
                 {PROJECTS.map((project) => (
                   <Link
                     key={project.id}
                     href={`/labs/01-warm-editorial/projects/${project.id}`}
                     className={styles.menuProjectLink}
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={() => setIsProjectsOpen(false)}
                   >
                     <span className={styles.monoIndex}>{project.index}</span>
-                    <span className={styles.menuProjectTitle}>{project.title}</span>
+                    <span className={styles.menuProjectTitle}>
+                      {project.title}
+                    </span>
                     <span className={styles.monoYear}>{project.year}</span>
                   </Link>
                 ))}
