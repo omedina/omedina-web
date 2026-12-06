@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T08:10:03.574Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `5fc3d2f` · **3 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T08:25:00.566Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `5fc3d2f` · **4 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,6 +14,7 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
+- `fe9d829` feat(web): make Warm Editorial ultra-succinct and turn 60-sec modal into recruiter sales pitch
 - `b004974` feat(web): align Warm Editorial mobile layout to mockup and rewrite all copy in concise human voice
 - `549145a` feat(web): 10x Warm Editorial with portrait hero, 8 project mockups, case study drawer & page-aware SiteChat
 - `05f17c0` feat(web): add reusable hideable SiteChat to Warm Editorial lab
