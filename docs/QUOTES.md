@@ -13,6 +13,11 @@
    > “AI systems are like savants. They need stable structures and narrow worlds.”
    - *Best use:* Paired with the "Record of Truth" / living context architecture.
 
+3. **Sam Altman**
+   > “Become high agency, get good at generating ideas, be very resilient, be very adaptable to a rapidly changing world. These are the skills that may matter the most.”
+   - *Context:* “Learn to program was so obviously the right thing over recent period of time, and now it’s not.”
+   - *Best use:* About / Bio, Leadership & Advisory, or "What I'm looking for" — reinforces high agency and human judgment over pure technical specialization.
+
 ## Oscar's Original Thesis Lines
 
 - **Abstraction & AI:**
