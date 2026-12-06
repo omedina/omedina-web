@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   SiteChat,
   type ExternalChatPrompt,
@@ -62,8 +62,10 @@ export function WarmEditorialExperience({
   const [isBriefOpen, setIsBriefOpen] = useState(false);
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [copiedPitch, setCopiedPitch] = useState(false);
+  const [closingPrompt, setClosingPrompt] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [externalPrompt] = useState<ExternalChatPrompt | null>(null);
+  const [externalPrompt, setExternalPrompt] =
+    useState<ExternalChatPrompt | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -91,6 +93,22 @@ export function WarmEditorialExperience({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isBriefOpen, isProjectsOpen]);
+
+  const askGuide = useCallback((prompt: string, contextLabel?: string) => {
+    setExternalPrompt({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      prompt,
+      ...(contextLabel ? { contextLabel } : {}),
+    });
+  }, []);
+
+  const handleClosingSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = closingPrompt.trim();
+    if (!trimmed) return;
+    setClosingPrompt("");
+    askGuide(trimmed, "Record of Truth");
+  };
 
   const handleCopyPitch = async () => {
     try {
@@ -127,32 +145,12 @@ export function WarmEditorialExperience({
         }
       }
 
-      if (/\b(system|wiki|context|truth|ai|method|abstraction)\b/.test(input)) {
-        return {
-          text: "Oscar keeps one living record of truth at the center of his work. AI maintains the docs and handles the monotony, so every project starts with clean context and compounds.",
-          action: {
-            label: "Jump to How I Work With AI",
-            sectionId: "system",
-          },
-        };
-      }
-
       if (/\b(bio|about|who|background|experience|history)\b/.test(input)) {
         return {
           text: "Oscar is a hands-on product generalist who moves easily between strategy, prototyping, and practical AI systems.",
           action: {
             label: "Jump to About",
             sectionId: "about",
-          },
-        };
-      }
-
-      if (/\b(looking|role|roles|hire|hiring|advisory|sprint)\b/.test(input)) {
-        return {
-          text: "Oscar is open to Senior/Lead full-time roles on high-trust teams, plus short advisory sprints for 0-to-1 builds, redesigns, or AI workflows.",
-          action: {
-            label: "See What I’m Looking For",
-            sectionId: "looking-for",
           },
         };
       }
@@ -205,13 +203,13 @@ export function WarmEditorialExperience({
 
           <nav className={styles.navDesktopLinks} aria-label="Primary">
             <a href="#system" className={styles.navLink}>
-              How I work
-            </a>
-            <a href="#about" className={styles.navLink}>
-              About
+              The system
             </a>
             <a href="#capabilities" className={styles.navLink}>
               What I do
+            </a>
+            <a href="#about" className={styles.navLink}>
+              About
             </a>
             <a href="#looking-for" className={styles.navLink}>
               Looking for
@@ -256,7 +254,7 @@ export function WarmEditorialExperience({
 
               <div className={styles.heroActions}>
                 <a href="#system" className={styles.primaryBtn}>
-                  See how I work &darr;
+                  Explore the system &darr;
                 </a>
                 <button
                   type="button"
@@ -287,7 +285,32 @@ export function WarmEditorialExperience({
             </figure>
           </section>
 
-          {/* Quote Separator 1: Before How I Work With AI */}
+          {/* 01: Straight Into The Living System (No quote wall before it) */}
+          <section id="system" className={styles.section}>
+            <div className={styles.systemIntro}>
+              <p className={styles.sectionKicker}>
+                <span className={styles.monoIndex}>01</span> &middot; The System
+              </p>
+              <h2 className={styles.systemThesis}>
+                One living record of truth.{" "}
+                <span className={styles.heroItalic}>
+                  Every project builds off it.
+                </span>
+              </h2>
+              <p className={styles.systemSub}>
+                Tap any project to expand it—or tap the center to talk directly
+                to the AI guide I built on top of my knowledge base.
+              </p>
+            </div>
+
+            <SystemHubDiagram
+              highlightedCapability={selectedCapability}
+              onClearCapability={() => setSelectedCapability(null)}
+              onAskRecordOfTruth={askGuide}
+            />
+          </section>
+
+          {/* Quote Separator 1: Lands right AFTER playing with the diagram */}
           <figure className={styles.quoteSeparator}>
             <blockquote className={styles.quoteSeparatorText}>
               “AI systems are like savants. They need stable structures and
@@ -298,36 +321,76 @@ export function WarmEditorialExperience({
             </figcaption>
           </figure>
 
-          {/* 01: How I Work With AI + Full-Width Constellation Diagram */}
-          <section id="system" className={styles.sectionNoBorder}>
+          {/* 02: What I Do — Abstraction Thesis + Clean 2x2 Hairline Editorial Ledger */}
+          <section id="capabilities" className={styles.sectionNoBorder}>
             <div className={styles.systemIntro}>
               <p className={styles.sectionKicker}>
-                <span className={styles.monoIndex}>01</span> &middot; How I Work
-                With AI
+                <span className={styles.monoIndex}>02</span> &middot; What I Do
               </p>
               <h2 className={styles.systemThesis}>
                 The history of computing has been one of abstraction.{" "}
                 <span className={styles.heroItalic}>AI is the next level.</span>
               </h2>
               <p className={styles.systemSub}>
-                It lets you zoom out and think in systems. Every project below
-                connects to one living record of truth—AI handles the upkeep and
-                monotony so every build starts ahead.
+                It lets you zoom out and go wide. Tap any area below to
+                highlight the projects that prove it.
               </p>
             </div>
 
-            <SystemHubDiagram
-              highlightedCapability={selectedCapability}
-              onClearCapability={() => setSelectedCapability(null)}
-            />
+            <div className={styles.ledgerGrid}>
+              {CAPABILITIES.map((cap) => {
+                const isActive = selectedCapability === cap.id;
+                const matchCount = PROJECTS.filter((p) =>
+                  p.capabilities.includes(cap.id),
+                ).length;
+
+                return (
+                  <button
+                    key={cap.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    className={`${styles.ledgerItem} ${isActive ? styles.ledgerItemActive : ""}`}
+                    onClick={() => {
+                      const next = isActive ? null : cap.id;
+                      setSelectedCapability(next);
+                      if (next) {
+                        document
+                          .getElementById("system")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
+                  >
+                    <div className={styles.capTop}>
+                      <span className={styles.monoIndex}>{cap.index}</span>
+                      <span className={styles.capCount}>
+                        {matchCount} projects
+                      </span>
+                    </div>
+                    <h3 className={styles.ledgerTitle}>{cap.title}</h3>
+                    <p className={styles.ledgerSummary}>{cap.summary}</p>
+                  </button>
+                );
+              })}
+            </div>
           </section>
 
-          {/* 02: Bio & Career Snapshot */}
-          <section id="about" className={styles.section}>
+          {/* Quote Separator 2: Teddy Schoenfeld */}
+          <figure className={styles.quoteSeparator}>
+            <blockquote className={styles.quoteSeparatorText}>
+              “In a future where AI handles going deep, the humans who are best
+              equipped to go wide—the generalists—will win.”
+            </blockquote>
+            <figcaption className={styles.quoteSeparatorCite}>
+              &mdash; Teddy Schoenfeld
+            </figcaption>
+          </figure>
+
+          {/* 03: Bio & Career Snapshot */}
+          <section id="about" className={styles.sectionNoBorder}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>02</span> &middot; About
+                  <span className={styles.monoIndex}>03</span> &middot; About
                 </p>
                 <h2 className={styles.sectionTitle}>A bit about me</h2>
               </div>
@@ -370,69 +433,7 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* Quote Separator 2: Before What I Do */}
-          <figure className={styles.quoteSeparator}>
-            <blockquote className={styles.quoteSeparatorText}>
-              “In a future where AI handles going deep, the humans who are best
-              equipped to go wide—the generalists—will win.”
-            </blockquote>
-            <figcaption className={styles.quoteSeparatorCite}>
-              &mdash; Teddy Schoenfeld
-            </figcaption>
-          </figure>
-
-          {/* 03: What I Do */}
-          <section id="capabilities" className={styles.sectionNoBorder}>
-            <div className={styles.sectionHeader}>
-              <div>
-                <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>03</span> &middot; Skills
-                </p>
-                <h2 className={styles.sectionTitle}>What I do</h2>
-              </div>
-              <span className={styles.sectionNote}>
-                Tap to highlight projects in the diagram
-              </span>
-            </div>
-
-            <div className={styles.capGrid}>
-              {CAPABILITIES.map((cap) => {
-                const isActive = selectedCapability === cap.id;
-                const matchCount = PROJECTS.filter((p) =>
-                  p.capabilities.includes(cap.id),
-                ).length;
-
-                return (
-                  <button
-                    key={cap.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    className={`${styles.capCard} ${isActive ? styles.capCardActive : ""}`}
-                    onClick={() => {
-                      const next = isActive ? null : cap.id;
-                      setSelectedCapability(next);
-                      if (next) {
-                        document
-                          .getElementById("system")
-                          ?.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                  >
-                    <div className={styles.capTop}>
-                      <span className={styles.monoIndex}>{cap.index}</span>
-                      <span className={styles.capCount}>
-                        {matchCount} projects
-                      </span>
-                    </div>
-                    <h3 className={styles.capTitle}>{cap.title}</h3>
-                    <p className={styles.capSummary}>{cap.summary}</p>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Quote Separator 3: Before What I'm Looking For */}
+          {/* Quote Separator 3: Sam Altman */}
           <figure className={styles.quoteSeparator}>
             <blockquote className={styles.quoteSeparatorText}>
               “Become high agency, get good at generating ideas, be very
@@ -476,18 +477,81 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* Contact */}
+          {/* Signature Interactive AI + Direct Contact Band */}
           <section id="contact" className={styles.section}>
-            <div className={styles.contactBox}>
-              <div>
-                <h2 className={styles.contactTitle}>Let’s talk.</h2>
+            <div className={styles.aiClosingBox}>
+              <div className={styles.aiClosingHeader}>
+                <p className={styles.aiClosingKicker}>
+                  Built by Oscar &middot; Powered by his living Record of Truth
+                </p>
+                <h2 className={styles.contactTitle}>
+                  Talk to me&mdash;or test the AI guide I built.
+                </h2>
                 <p className={styles.contactSub}>
-                  Hiring or need a hand on a project? Send a quick email.
+                  It knows every project in depth because it runs on the same
+                  wiki at the center of my work. Paste a job description to
+                  check fit, ask for my resume, or dig into any project.
                 </p>
               </div>
-              <a href="mailto:hello@example.com" className={styles.contactBtn}>
-                Email Oscar &rarr;
-              </a>
+
+              <form
+                className={styles.aiInlineForm}
+                onSubmit={handleClosingSubmit}
+              >
+                <input
+                  type="text"
+                  className={styles.aiInlineInput}
+                  value={closingPrompt}
+                  onChange={(e) => setClosingPrompt(e.target.value)}
+                  placeholder="Paste a job description, ask for a resume, or ask about a project…"
+                  aria-label="Ask Oscar's Record of Truth AI guide"
+                />
+                <button type="submit" className={styles.aiInlineSubmit}>
+                  Ask AI &rarr;
+                </button>
+              </form>
+
+              <div className={styles.aiClosingChips}>
+                <button
+                  type="button"
+                  className={styles.aiClosingChip}
+                  onClick={() =>
+                    askGuide(
+                      "Can I paste a job description to see if Oscar is a good fit?",
+                      "Job Fit Check",
+                    )
+                  }
+                >
+                  Paste a job description
+                </button>
+                <button
+                  type="button"
+                  className={styles.aiClosingChip}
+                  onClick={() =>
+                    askGuide("Can you share Oscar’s resume?", "Resume")
+                  }
+                >
+                  Get Oscar’s resume
+                </button>
+                <button
+                  type="button"
+                  className={styles.aiClosingChip}
+                  onClick={() =>
+                    askGuide(
+                      "Tell me a deeper story behind one of Oscar’s projects.",
+                      "Project Deep Dive",
+                    )
+                  }
+                >
+                  Deep dive a project
+                </button>
+                <a
+                  href="mailto:hello@example.com"
+                  className={styles.aiClosingEmail}
+                >
+                  Or email Oscar directly &rarr;
+                </a>
+              </div>
             </div>
           </section>
         </main>
@@ -645,8 +709,11 @@ export function WarmEditorialExperience({
         </div>
       )}
 
-      {/* Page-Aware Hideable SiteChat */}
+      {/* Record of Truth AI Guide */}
       <SiteChat
+        title="Record of Truth"
+        launcherLabel="Ask Oscar’s AI"
+        eyebrow="Oscar’s Living Wiki · Mock"
         externalPrompt={externalPrompt}
         onResolveReply={handleResolveReply}
         onChatAction={handleChatAction}

@@ -17,24 +17,24 @@ export interface ChatPrompt {
 }
 
 export const INITIAL_GREETING =
-  "Hi. Ask me about Oscar’s work, full-time roles, or advisory. (Mock preview for now.)";
+  "Hi — I’m Oscar’s living Record of Truth. Every project he builds ties back here. Ask me for deeper project stories, grab his resume, or paste a job description to see if he’s a fit.";
 
 export const DEFAULT_CHAT_PROMPTS: ChatPrompt[] = [
   {
-    label: "Full-time roles",
-    question: "What kind of full-time role is Oscar looking for?",
+    label: "Check JD fit",
+    question: "Can I paste a job description to see if Oscar is a good fit?",
   },
   {
-    label: "Advisory",
-    question: "How does Oscar work with consulting clients?",
+    label: "Get resume",
+    question: "Can you share Oscar’s resume?",
   },
   {
-    label: "How he works",
-    question: "What’s Oscar’s approach to building products?",
+    label: "Deep dive a project",
+    question: "Tell me a deeper story behind one of Oscar’s projects.",
   },
   {
-    label: "Contact",
-    question: "How do I reach Oscar?",
+    label: "Advisory sprints",
+    question: "How does Oscar work with advisory clients?",
   },
 ];
 
@@ -42,11 +42,24 @@ export function getMockReply(rawInput: string): string {
   const input = rawInput.trim().toLowerCase();
 
   if (
-    /\b(role|roles|full[- ]?time|hiring|recruiter|job|position|resume|cv|career|background)\b/.test(
+    input.length > 140 ||
+    /\b(job description|jd|fit|requirements|qualifications|responsibilities|paste)\b/.test(
       input,
     )
   ) {
-    return "Oscar is looking for a full-time senior or lead role with a team that cares about good work and ships cleanly. Ask and he’ll send over his resume and walk through real projects.";
+    return "Drop any job link or description right here. In the live version, I compare the role against Oscar’s full Record of Truth—highlighting exact project matches, leadership scope, and any honest gaps in seconds.";
+  }
+
+  if (/\b(resume|cv|pdf|download)\b/.test(input)) {
+    return "Sample summary from Oscar’s Record of Truth: 10+ years leading product direction, hands-on prototyping, and practical AI systems (0-to-1 launches & multi-team redesigns). In the live build, I’ll hand you his tailored PDF resume directly here.";
+  }
+
+  if (
+    /\b(role|roles|full[- ]?time|hiring|recruiter|job|position|career|background)\b/.test(
+      input,
+    )
+  ) {
+    return "Oscar is looking for a full-time senior or lead role on a small, high-trust team where he can set direction and still build hands-on. Paste the JD here or ask for his resume anytime.";
   }
 
   if (
@@ -54,7 +67,7 @@ export function getMockReply(rawInput: string): string {
       input,
     )
   ) {
-    return "For founders and small teams, Oscar takes on short sprints or ongoing advisory around product direction, workflow cleanup, and practical AI tooling.";
+    return "For founders and small teams, Oscar takes on short sprints or ongoing advisory around 0-to-1 builds, workflow redesigns, and practical AI systems.";
   }
 
   if (
@@ -62,16 +75,16 @@ export function getMockReply(rawInput: string): string {
       input,
     )
   ) {
-    return "Best way is a short email from the contact section at the bottom of the page.";
+    return "You can email Oscar directly from the closing band, or stay right here—I’m built on his living Record of Truth and can answer detailed questions about his work first.";
   }
 
   if (
-    /\b(work|approach|style|philosophy|process|story|stories|project|projects|experience|example|principles)\b/.test(
+    /\b(work|approach|style|philosophy|process|story|stories|project|projects|experience|example|principles|deep)\b/.test(
       input,
     )
   ) {
-    return "Oscar keeps things simple: cut what doesn’t matter, build a working version early, and finish cleanly without drama.";
+    return "Oscar keeps one living Record of Truth at the center of everything he builds—so AI handles the upkeep and every project compounds. Tap any project in the orbit diagram or ask me about Unified Queue, AI Guide, or v1 Launch.";
   }
 
-  return "Good question. This is a mock preview while we build out the site. Once live, I’ll pull from Oscar’s real projects. For now, take a look around or send him a quick email.";
+  return "Good question. This is a mock preview of Oscar’s Record of Truth guide—once live, I’ll pull deep details from his real wiki, share his resume, and evaluate job descriptions directly.";
 }
