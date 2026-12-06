@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T21:11:08.591Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `8c50a3c` · **14 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T21:15:19.144Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `8c50a3c` · **15 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,6 +14,7 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
+- `7b03ed3` fix(web): place headline above portrait and top-anchor framing in 05-coastal-calm
 - `286f1f8` fix(web): add scoped border-box and refine mobile layout for 03-personal-letter
 - `d1c2ebf` feat(web): build all 9 chosen standalone labs (02–05 Before, 06–10 After) with zero shared code
 - `3a2d07a` chore(web): scrap cloned labs 02–10 and restore /labs index to Option 01 only
@@ -21,4 +22,3 @@
 - `578bbb4` feat(web): WebGL center exclusion zone, gyroscope core, compact blurb modal & Stand by your work copy
 - `f24ddc4` feat(web): replace orbit diagram with WebGL 3D constellation and succinct embedded closing chat
 - `aee3055` feat(web): 10x Warm Editorial flow with in-place orbit expansion, Record of Truth AI center & live closing prompt
-- `be4754e` feat(web): redesign diagram into serene warm editorial orbit (zero grid, no toolbar, modal on tap)
