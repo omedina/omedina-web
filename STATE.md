@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T06:37:39.876Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `d0152aa` · **1 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T07:38:19.779Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `5fc3d2f` · **1 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,5 +14,5 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
-- `67f3de6` docs: add llms.txt for external AI agent discovery
-- `d0152aa` feat: initial AI-Native Software Studio Template
+- `05f17c0` feat(web): add reusable hideable SiteChat to Warm Editorial lab
+- `5fc3d2f` chore: bootstrap omedina-web with /labs and option 01 (warm editorial)
