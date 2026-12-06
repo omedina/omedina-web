@@ -437,9 +437,9 @@ export function WarmEditorialExperience({
                   between product direction, design, and engineering.
                 </p>
                 <p className={styles.bioBody}>
-                  Outside of work, you’ll usually find me tinkering with new
-                  tools, spending time with family, or over-optimizing a good
-                  cup of coffee.
+                  I use AI heavily, and I never blame it when something misses.
+                  <strong> Stand by your work</strong>&mdash;humans stay
+                  responsible.
                 </p>
               </div>
 
@@ -590,7 +590,10 @@ export function WarmEditorialExperience({
         </main>
 
         <footer className={styles.footer}>
-          <span>&copy; {new Date().getFullYear()} Oscar Medina</span>
+          <span>
+            &copy; {new Date().getFullYear()} Oscar Medina &middot; Built with
+            AI. Stood behind by a human.
+          </span>
           <div className={styles.footerLinks}>
             <a href="#contact" className={styles.footerLink}>
               Email
