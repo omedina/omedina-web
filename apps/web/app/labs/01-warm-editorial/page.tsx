@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteChat } from "../../../components/SiteChat";
 import styles from "./warm-editorial.module.css";
 
 export const metadata: Metadata = {
@@ -253,6 +254,8 @@ export default function WarmEditorialLabPage() {
           </div>
         </footer>
       </div>
+
+      <SiteChat />
     </div>
   );
 }

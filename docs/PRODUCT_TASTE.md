@@ -10,6 +10,7 @@
 - **Human, never technical:** Reads like a thoughtful conversation with a real person — never like a developer dashboard, terminal emulator, or cold corporate brochure.
 - **Beautiful, calm, and editorial:** Generous whitespace, refined typography, restrained color palettes, and effortless scannability for busy hiring managers and prospective clients.
 - **Honest and grounded:** Outcomes and real stories over buzzwords. Every screen, section, and sentence must earn its place.
+- **Thoughtful conversational guide on every page:** Every lab exploration and final site page includes a calm, hideable chatbot (`SiteChat`) styled to match that page’s palette and typography — never a generic third-party widget.
 
 ## 3. Permanent Anti-Patterns (Never Ship These)
 - Generic AI filler copy, hollow buzzwords, or self-congratulatory hype.
