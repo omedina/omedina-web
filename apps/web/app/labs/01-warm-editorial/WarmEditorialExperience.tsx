@@ -9,7 +9,10 @@ import {
   type ExternalChatPrompt,
   type ResolvedChatReply,
 } from "../../../components/SiteChat";
-import type { ChatAction } from "../../../components/site-chat-replies";
+import {
+  getMockReply,
+  type ChatAction,
+} from "../../../components/site-chat-replies";
 import { SystemHubDiagram } from "./SystemHubDiagram";
 import { CAPABILITIES, PROJECTS, type CapabilityId } from "./projects-data";
 import styles from "./warm-editorial.module.css";
@@ -63,6 +66,15 @@ export function WarmEditorialExperience({
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [copiedPitch, setCopiedPitch] = useState(false);
   const [closingPrompt, setClosingPrompt] = useState("");
+  const [embeddedMessages, setEmbeddedMessages] = useState<
+    Array<{ id: number; role: "bot" | "user"; text: string }>
+  >([
+    {
+      id: 1,
+      role: "bot",
+      text: "I’m Oscar’s Record of Truth—built on the wiki behind his work. Ask about any project, grab his resume, or paste a job description to check fit.",
+    },
+  ]);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [externalPrompt, setExternalPrompt] =
     useState<ExternalChatPrompt | null>(null);
@@ -102,12 +114,24 @@ export function WarmEditorialExperience({
     });
   }, []);
 
+  const sendEmbeddedChat = (rawText: string) => {
+    const trimmed = rawText.trim();
+    if (!trimmed) return;
+    const custom = handleResolveReply(trimmed);
+    const replyText = custom ? custom.text : getMockReply(trimmed);
+    const now = Date.now();
+    setEmbeddedMessages((prev) => [
+      ...prev,
+      { id: now, role: "user", text: trimmed },
+      { id: now + 1, role: "bot", text: replyText },
+    ]);
+  };
+
   const handleClosingSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmed = closingPrompt.trim();
-    if (!trimmed) return;
+    if (!closingPrompt.trim()) return;
+    sendEmbeddedChat(closingPrompt);
     setClosingPrompt("");
-    askGuide(trimmed, "Record of Truth");
   };
 
   const handleCopyPitch = async () => {
@@ -477,21 +501,72 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* Signature Interactive AI + Direct Contact Band */}
+          {/* Succinct Embedded AI Chat + Direct Email */}
           <section id="contact" className={styles.section}>
-            <div className={styles.aiClosingBox}>
-              <div className={styles.aiClosingHeader}>
-                <p className={styles.aiClosingKicker}>
-                  Built by Oscar &middot; Powered by his living Record of Truth
-                </p>
-                <h2 className={styles.contactTitle}>
-                  Talk to me&mdash;or test the AI guide I built.
+            <div className={styles.embeddedChatBox}>
+              <div className={styles.embeddedChatTop}>
+                <h2 className={styles.embeddedChatTitle}>
+                  Ask my AI&mdash;or reach me directly.
                 </h2>
-                <p className={styles.contactSub}>
-                  It knows every project in depth because it runs on the same
-                  wiki at the center of my work. Paste a job description to
-                  check fit, ask for my resume, or dig into any project.
-                </p>
+                <a
+                  href="mailto:hello@example.com"
+                  className={styles.aiClosingEmail}
+                >
+                  Email Oscar &rarr;
+                </a>
+              </div>
+
+              <div
+                className={styles.embeddedChatThread}
+                aria-live="polite"
+                aria-label="Record of Truth chat"
+              >
+                {embeddedMessages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className={
+                      msg.role === "user"
+                        ? styles.embeddedBubbleUser
+                        : styles.embeddedBubbleBot
+                    }
+                  >
+                    {msg.text}
+                  </div>
+                ))}
+              </div>
+
+              <div className={styles.aiClosingChips}>
+                <button
+                  type="button"
+                  className={styles.aiClosingChip}
+                  onClick={() =>
+                    sendEmbeddedChat(
+                      "Can I paste a job description to see if Oscar is a good fit?",
+                    )
+                  }
+                >
+                  Check JD fit
+                </button>
+                <button
+                  type="button"
+                  className={styles.aiClosingChip}
+                  onClick={() =>
+                    sendEmbeddedChat("Can you share Oscar’s resume?")
+                  }
+                >
+                  Get resume
+                </button>
+                <button
+                  type="button"
+                  className={styles.aiClosingChip}
+                  onClick={() =>
+                    sendEmbeddedChat(
+                      "Tell me a deeper story behind Unified Queue.",
+                    )
+                  }
+                >
+                  Project deep dive
+                </button>
               </div>
 
               <form
@@ -503,55 +578,13 @@ export function WarmEditorialExperience({
                   className={styles.aiInlineInput}
                   value={closingPrompt}
                   onChange={(e) => setClosingPrompt(e.target.value)}
-                  placeholder="Paste a job description, ask for a resume, or ask about a project…"
-                  aria-label="Ask Oscar's Record of Truth AI guide"
+                  placeholder="Ask anything, request a resume, or paste a job description…"
+                  aria-label="Ask Oscar's Record of Truth AI"
                 />
                 <button type="submit" className={styles.aiInlineSubmit}>
-                  Ask AI &rarr;
+                  Send
                 </button>
               </form>
-
-              <div className={styles.aiClosingChips}>
-                <button
-                  type="button"
-                  className={styles.aiClosingChip}
-                  onClick={() =>
-                    askGuide(
-                      "Can I paste a job description to see if Oscar is a good fit?",
-                      "Job Fit Check",
-                    )
-                  }
-                >
-                  Paste a job description
-                </button>
-                <button
-                  type="button"
-                  className={styles.aiClosingChip}
-                  onClick={() =>
-                    askGuide("Can you share Oscar’s resume?", "Resume")
-                  }
-                >
-                  Get Oscar’s resume
-                </button>
-                <button
-                  type="button"
-                  className={styles.aiClosingChip}
-                  onClick={() =>
-                    askGuide(
-                      "Tell me a deeper story behind one of Oscar’s projects.",
-                      "Project Deep Dive",
-                    )
-                  }
-                >
-                  Deep dive a project
-                </button>
-                <a
-                  href="mailto:hello@example.com"
-                  className={styles.aiClosingEmail}
-                >
-                  Or email Oscar directly &rarr;
-                </a>
-              </div>
             </div>
           </section>
         </main>
