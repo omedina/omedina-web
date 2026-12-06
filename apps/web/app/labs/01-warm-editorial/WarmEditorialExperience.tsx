@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   SiteChat,
@@ -10,11 +11,12 @@ import {
 } from "../../../components/SiteChat";
 import type { ChatAction } from "../../../components/site-chat-replies";
 import { ProjectMockup } from "./ProjectMockup";
+import { SystemHubDiagram } from "./SystemHubDiagram";
 import {
+  AI_METHODOLOGY,
   CAPABILITIES,
   PROJECTS,
   type CapabilityId,
-  type ProjectItem,
 } from "./projects-data";
 import styles from "./warm-editorial.module.css";
 
@@ -39,9 +41,9 @@ Have a role or project that fits? Open to a 15-minute intro call this week.
 export function WarmEditorialExperience({
   fontClassName,
 }: WarmEditorialExperienceProps) {
+  const router = useRouter();
   const [selectedCapability, setSelectedCapability] =
     useState<CapabilityId | null>(null);
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
   const [copiedPitch, setCopiedPitch] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -64,16 +66,15 @@ export function WarmEditorialExperience({
   }, []);
 
   useEffect(() => {
-    if (!activeProjectId && !isBriefOpen) return;
+    if (!isBriefOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setActiveProjectId(null);
         setIsBriefOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeProjectId, isBriefOpen]);
+  }, [isBriefOpen]);
 
   const filteredProjects = useMemo(() => {
     if (!selectedCapability) return PROJECTS;
@@ -88,16 +89,6 @@ export function WarmEditorialExperience({
   const archiveProjects = useMemo(
     () => filteredProjects.filter((p) => p.tier === "archive"),
     [filteredProjects],
-  );
-
-  const activeProject: ProjectItem | null = useMemo(
-    () => PROJECTS.find((p) => p.id === activeProjectId) ?? null,
-    [activeProjectId],
-  );
-
-  const activeProjectIndex = useMemo(
-    () => PROJECTS.findIndex((p) => p.id === activeProjectId),
-    [activeProjectId],
   );
 
   const activeCapabilityObj = useMemo(
@@ -148,9 +139,19 @@ export function WarmEditorialExperience({
         }
       }
 
+      if (/\b(system|wiki|context|truth|ai|method|abstraction)\b/.test(input)) {
+        return {
+          text: "Oscar keeps one living record of truth at the center of his work. AI maintains the docs and handles the monotony, so every project starts with clean context and compounds.",
+          action: {
+            label: "Jump to The System",
+            sectionId: "system",
+          },
+        };
+      }
+
       if (/\b(brief|pitch|summary|recruiter|60|quick|overview)\b/.test(input)) {
         return {
-          text: "Oscar builds products from 0 to 1: product direction, working prototypes, and practical AI tools. Open to full-time roles and short sprints.",
+          text: "Oscar builds products from 0 to 1: product direction, working prototypes, and practical AI systems. Open to full-time roles and short sprints.",
           action: {
             label: "Jump to Work",
             sectionId: "work",
@@ -173,23 +174,19 @@ export function WarmEditorialExperience({
     [],
   );
 
-  const handleChatAction = useCallback((action: ChatAction) => {
-    if (action.projectId) {
-      setActiveProjectId(action.projectId);
-      return;
-    }
-    if (action.sectionId) {
-      const el = document.getElementById(action.sectionId);
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, []);
-
-  const stepProject = (delta: number) => {
-    if (activeProjectIndex < 0) return;
-    const nextIdx =
-      (activeProjectIndex + delta + PROJECTS.length) % PROJECTS.length;
-    setActiveProjectId(PROJECTS[nextIdx]?.id ?? null);
-  };
+  const handleChatAction = useCallback(
+    (action: ChatAction) => {
+      if (action.projectId) {
+        router.push(`/labs/01-warm-editorial/projects/${action.projectId}`);
+        return;
+      }
+      if (action.sectionId) {
+        const el = document.getElementById(action.sectionId);
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    },
+    [router],
+  );
 
   return (
     <div className={`${styles.canvas} ${fontClassName}`}>
@@ -219,6 +216,9 @@ export function WarmEditorialExperience({
           </a>
 
           <nav className={styles.navDesktopLinks} aria-label="Primary">
+            <a href="#system" className={styles.navLink}>
+              The system
+            </a>
             <a href="#work" className={styles.navLink}>
               Work
             </a>
@@ -252,7 +252,7 @@ export function WarmEditorialExperience({
                 <span className={styles.heroItalic}>I can do.</span>
               </h1>
               <p className={styles.heroLead}>
-                Product direction, working prototypes, and practical AI tools.
+                Product direction, working prototypes, and practical AI systems.
               </p>
 
               <div className={styles.heroActions}>
@@ -288,12 +288,48 @@ export function WarmEditorialExperience({
             </figure>
           </section>
 
-          {/* 01: Flagship Projects */}
+          {/* 01: The System (Abstraction Thesis + Hub & Spoke + AI Methodology) */}
+          <section id="system" className={styles.section}>
+            <div className={styles.systemIntro}>
+              <p className={styles.sectionKicker}>
+                <span className={styles.monoIndex}>01</span> &middot; The System
+              </p>
+              <h2 className={styles.systemThesis}>
+                The history of computing has been one of abstraction.{" "}
+                <span className={styles.heroItalic}>AI is the next level.</span>
+              </h2>
+              <p className={styles.systemSub}>
+                It lets you zoom out and think in systems. Everything I build
+                connects to one living record of truth, so AI handles the
+                monotony and every project starts ahead.
+              </p>
+            </div>
+
+            <SystemHubDiagram />
+
+            <div className={styles.methodBlock}>
+              <div className={styles.methodHeader}>
+                <p className={styles.sectionKicker}>Methodology</p>
+                <h3 className={styles.methodTitle}>How I work with AI</h3>
+              </div>
+              <div className={styles.methodGrid}>
+                {AI_METHODOLOGY.map((rule) => (
+                  <div key={rule.index} className={styles.methodCard}>
+                    <span className={styles.monoIndex}>{rule.index}</span>
+                    <h4 className={styles.methodCardTitle}>{rule.title}</h4>
+                    <p className={styles.methodCardBody}>{rule.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 02: Flagship Projects */}
           <section id="work" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>01</span> &middot; Projects
+                  <span className={styles.monoIndex}>02</span> &middot; Projects
                 </p>
                 <h2 className={styles.sectionTitle}>Selected work</h2>
               </div>
@@ -313,7 +349,7 @@ export function WarmEditorialExperience({
                 </div>
               ) : (
                 <span className={styles.sectionNote}>
-                  Mockups ready to fill in
+                  Each project has its own page
                 </span>
               )}
             </div>
@@ -347,13 +383,12 @@ export function WarmEditorialExperience({
                       <p className={styles.spreadSummary}>{project.summary}</p>
 
                       <div className={styles.spreadActions}>
-                        <button
-                          type="button"
+                        <Link
+                          href={`/labs/01-warm-editorial/projects/${project.id}`}
                           className={styles.primaryBtn}
-                          onClick={() => setActiveProjectId(project.id)}
                         >
-                          Details &rarr;
-                        </button>
+                          Open project &rarr;
+                        </Link>
                         <button
                           type="button"
                           className={styles.inlineGuideBtn}
@@ -381,12 +416,12 @@ export function WarmEditorialExperience({
               </p>
             )}
 
-            {/* 02: Archive Ledger */}
+            {/* 03: Archive Ledger */}
             <div className={styles.archiveBlock}>
               <div className={styles.archiveHeader}>
                 <div>
                   <p className={styles.sectionKicker}>
-                    <span className={styles.monoIndex}>02</span> &middot; More
+                    <span className={styles.monoIndex}>03</span> &middot; More
                   </p>
                   <h3 className={styles.archiveTitle}>Archive</h3>
                 </div>
@@ -395,12 +430,11 @@ export function WarmEditorialExperience({
               {archiveProjects.length > 0 ? (
                 <div className={styles.archiveList} role="list">
                   {archiveProjects.map((project) => (
-                    <button
+                    <Link
                       key={project.id}
-                      type="button"
+                      href={`/labs/01-warm-editorial/projects/${project.id}`}
                       role="listitem"
                       className={styles.archiveRow}
-                      onClick={() => setActiveProjectId(project.id)}
                     >
                       <span className={styles.monoIndex}>{project.index}</span>
                       <span className={styles.archiveRowTitle}>
@@ -411,7 +445,7 @@ export function WarmEditorialExperience({
                       </span>
                       <span className={styles.monoYear}>{project.year}</span>
                       <span className={styles.archiveArrow}>&rarr;</span>
-                    </button>
+                    </Link>
                   ))}
                 </div>
               ) : (
@@ -429,12 +463,12 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* 03: What I Can Do */}
+          {/* 04: What I Can Do */}
           <section id="capabilities" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>03</span> &middot; Skills
+                  <span className={styles.monoIndex}>04</span> &middot; Skills
                 </p>
                 <h2 className={styles.sectionTitle}>What I do</h2>
               </div>
@@ -478,12 +512,12 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* 04: Availability */}
+          {/* 05: Availability */}
           <section id="working-together" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>04</span> &middot;
+                  <span className={styles.monoIndex}>05</span> &middot;
                   Availability
                 </p>
                 <h2 className={styles.sectionTitle}>Work with me</h2>
@@ -537,110 +571,6 @@ export function WarmEditorialExperience({
           </div>
         </footer>
       </div>
-
-      {/* Slide-Over Project Details Drawer */}
-      {activeProject && (
-        <div
-          className={styles.drawerBackdrop}
-          onClick={() => setActiveProjectId(null)}
-        >
-          <aside
-            className={styles.drawerPanel}
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeProject.title}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <header className={styles.drawerHeader}>
-              <div className={styles.drawerHeaderLeft}>
-                <span className={styles.monoIndex}>
-                  {activeProject.index} / 0{PROJECTS.length}
-                </span>
-                <span className={styles.drawerCat}>
-                  {activeProject.category} &middot; {activeProject.year}
-                </span>
-              </div>
-              <div className={styles.drawerHeaderActions}>
-                <button
-                  type="button"
-                  className={styles.drawerNavBtn}
-                  onClick={() => stepProject(-1)}
-                  aria-label="Previous project"
-                >
-                  &larr;
-                </button>
-                <button
-                  type="button"
-                  className={styles.drawerNavBtn}
-                  onClick={() => stepProject(1)}
-                  aria-label="Next project"
-                >
-                  &rarr;
-                </button>
-                <button
-                  type="button"
-                  className={styles.drawerCloseBtn}
-                  onClick={() => setActiveProjectId(null)}
-                >
-                  Close
-                </button>
-              </div>
-            </header>
-
-            <div className={styles.drawerBody}>
-              <p className={styles.drawerPlaceholderNotice}>
-                {activeProject.placeholderNote}
-              </p>
-              <h2 className={styles.drawerTitle}>{activeProject.title}</h2>
-              <p className={styles.drawerRole}>{activeProject.role}</p>
-
-              <div className={styles.drawerMockupWrap}>
-                <ProjectMockup
-                  kind={activeProject.mockupKind}
-                  projectTitle={activeProject.title}
-                />
-              </div>
-
-              <div className={styles.drawerSection}>
-                <h3 className={styles.drawerHeading}>Problem</h3>
-                <p className={styles.drawerText}>
-                  {activeProject.caseStudy.context}
-                </p>
-              </div>
-
-              <div className={styles.drawerSection}>
-                <h3 className={styles.drawerHeading}>What I did</h3>
-                <ul className={styles.drawerList}>
-                  {activeProject.caseStudy.owned.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className={styles.drawerOutcomeBox}>
-                <h3 className={styles.drawerHeading}>Result</h3>
-                <p className={styles.drawerText}>
-                  {activeProject.caseStudy.outcome}
-                </p>
-              </div>
-
-              <div className={styles.drawerFooterCta}>
-                <button
-                  type="button"
-                  className={styles.primaryBtn}
-                  onClick={() => {
-                    const projectToAsk = activeProject;
-                    setActiveProjectId(null);
-                    askGuide(projectToAsk.guidePrompt, projectToAsk.title);
-                  }}
-                >
-                  Ask guide about this &rarr;
-                </button>
-              </div>
-            </div>
-          </aside>
-        </div>
-      )}
 
       {/* 60-Second Recruiter Sales Pitch Modal */}
       {isBriefOpen && (
