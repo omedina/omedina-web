@@ -22,6 +22,20 @@ interface WarmEditorialExperienceProps {
   fontClassName: string;
 }
 
+const RECRUITER_PITCH_TEXT = `Hi [Name],
+
+I'm Oscar Medina — [Your Title, e.g. Senior Product Lead] with [X] years shipping products from 0 to 1. I'm open to [Target Roles] and focused on teams that want a hands-on builder.
+
+Recent proof:
+• [Win #1 — e.g. Consolidated a 6-tool workflow into 1 product; adopted by X teams]
+• [Win #2 — e.g. Took a new product from sketch to launch in X weeks; X users / $X impact]
+
+Logistics: [City / Remote] · [Availability / Notice] · Full-time or Advisory.
+Portfolio: https://omedina-web.vercel.app
+
+Open to a 15-minute intro call this week?
+— Oscar`;
+
 export function WarmEditorialExperience({
   fontClassName,
 }: WarmEditorialExperienceProps) {
@@ -29,6 +43,7 @@ export function WarmEditorialExperience({
     useState<CapabilityId | null>(null);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
+  const [copiedPitch, setCopiedPitch] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [externalPrompt, setExternalPrompt] =
     useState<ExternalChatPrompt | null>(null);
@@ -98,6 +113,16 @@ export function WarmEditorialExperience({
     });
   }, []);
 
+  const handleCopyPitch = async () => {
+    try {
+      await navigator.clipboard.writeText(RECRUITER_PITCH_TEXT);
+      setCopiedPitch(true);
+      setTimeout(() => setCopiedPitch(false), 2000);
+    } catch {
+      setCopiedPitch(false);
+    }
+  };
+
   const handleResolveReply = useCallback(
     (rawInput: string): ResolvedChatReply | null => {
       const input = rawInput.toLowerCase();
@@ -123,32 +148,22 @@ export function WarmEditorialExperience({
         }
       }
 
-      if (/\b(brief|summary|recruiter|60|quick|overview)\b/.test(input)) {
+      if (/\b(brief|pitch|summary|recruiter|60|quick|overview)\b/.test(input)) {
         return {
-          text: "Oscar helps teams figure out what to build, prototype it fast, and ship it cleanly. Open to full-time senior roles and short advisory sprints.",
+          text: "Oscar builds products from 0 to 1: product direction, working prototypes, and practical AI tools. Open to full-time roles and short sprints.",
           action: {
-            label: "Jump to Flagship Work",
+            label: "Jump to Work",
             sectionId: "work",
           },
         };
       }
 
-      if (/\b(skill|skills|capabilit|strength|good at)\b/.test(input)) {
+      if (/\b(skill|skills|capabilit|strength|good at|do)\b/.test(input)) {
         return {
-          text: "Four core areas: Product direction, Prototyping, AI workflows, and 0 to 1 shipping. Tap any card on the page to filter matching projects.",
+          text: "Four things: Product direction, Prototyping, AI workflows, and 0 to 1 shipping. Tap any card to filter projects.",
           action: {
             label: "See What I Do",
             sectionId: "capabilities",
-          },
-        };
-      }
-
-      if (/\b(consult|advis|client|sprint|rate|scope)\b/.test(input)) {
-        return {
-          text: "Oscar takes on short sprints or ongoing advisory around product direction, workflow cleanup, and practical AI tooling.",
-          action: {
-            label: "See Work With Me",
-            sectionId: "working-together",
           },
         };
       }
@@ -221,10 +236,10 @@ export function WarmEditorialExperience({
               className={styles.navBriefBtn}
               onClick={() => setIsBriefOpen(true)}
             >
-              60-Sec Brief
+              60-Sec Pitch
             </button>
             <a href="#contact" className={styles.navLinkAccent}>
-              Get in touch
+              Contact
             </a>
           </div>
         </div>
@@ -232,32 +247,31 @@ export function WarmEditorialExperience({
 
       <div className={styles.container}>
         <main id="top">
-          {/* Editorial Hero (Centered on mobile, Magazine Split on desktop) */}
+          {/* Editorial Hero */}
           <section className={styles.heroSplit}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>
                 <span className={styles.statusDot} aria-hidden="true" />
-                Open to senior roles &amp; advisory
+                Open to full-time &amp; advisory
               </p>
               <h1 className={styles.heroTitle}>
-                Complex products,{" "}
-                <span className={styles.heroItalic}>made simple.</span>
+                Here’s what{" "}
+                <span className={styles.heroItalic}>I can do.</span>
               </h1>
               <p className={styles.heroLead}>
-                I’m Oscar Medina. I help teams decide what to build, prototype
-                it fast, and ship it cleanly.
+                Product direction, working prototypes, and practical AI tools.
               </p>
 
               <div className={styles.heroActions}>
                 <a href="#work" className={styles.primaryBtn}>
-                  Explore {PROJECTS.length} projects
+                  See projects ({PROJECTS.length})
                 </a>
                 <button
                   type="button"
                   className={styles.secondaryBtn}
                   onClick={() => setIsBriefOpen(true)}
                 >
-                  60-second brief
+                  60-sec pitch
                 </button>
               </div>
             </div>
@@ -276,19 +290,17 @@ export function WarmEditorialExperience({
                 </div>
               </div>
               <figcaption className={styles.portraitCaption}>
-                PLATE 01 &middot; Placeholder portrait (replace with Oscar’s
-                photo)
+                PLATE 01 &middot; Placeholder photo (replace with Oscar’s)
               </figcaption>
             </figure>
           </section>
 
-          {/* Tier 1: Flagship Case Studies (Put work right up front!) */}
+          {/* 01: Flagship Projects */}
           <section id="work" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>01</span> &middot; Flagship
-                  Case Studies
+                  <span className={styles.monoIndex}>01</span> &middot; Projects
                 </p>
                 <h2 className={styles.sectionTitle}>Selected work</h2>
               </div>
@@ -296,19 +308,19 @@ export function WarmEditorialExperience({
               {activeCapabilityObj ? (
                 <div className={styles.filterBanner}>
                   <span>
-                    Showing <strong>{activeCapabilityObj.title}</strong>
+                    Filtered: <strong>{activeCapabilityObj.title}</strong>
                   </span>
                   <button
                     type="button"
                     className={styles.filterClearBtn}
                     onClick={() => setSelectedCapability(null)}
                   >
-                    Show all {PROJECTS.length}
+                    All {PROJECTS.length}
                   </button>
                 </div>
               ) : (
                 <span className={styles.sectionNote}>
-                  {PROJECTS.length} mockups ready to fill in
+                  Mockups ready to fill in
                 </span>
               )}
             </div>
@@ -330,7 +342,7 @@ export function WarmEditorialExperience({
                     <div className={styles.spreadContent}>
                       <div className={styles.spreadMetaRow}>
                         <span className={styles.monoIndex}>
-                          CASE {project.index}
+                          {project.index}
                         </span>
                         <span className={styles.spreadCategory}>
                           {project.category}
@@ -340,9 +352,6 @@ export function WarmEditorialExperience({
 
                       <h3 className={styles.spreadTitle}>{project.title}</h3>
                       <p className={styles.spreadSummary}>{project.summary}</p>
-                      <p className={styles.spreadOutcome}>
-                        {project.outcomeHeadline}
-                      </p>
 
                       <div className={styles.spreadActions}>
                         <button
@@ -350,7 +359,7 @@ export function WarmEditorialExperience({
                           className={styles.primaryBtn}
                           onClick={() => setActiveProjectId(project.id)}
                         >
-                          Read case &rarr;
+                          Details &rarr;
                         </button>
                         <button
                           type="button"
@@ -368,31 +377,26 @@ export function WarmEditorialExperience({
               </div>
             ) : (
               <p className={styles.emptyFilter}>
-                No flagship projects match that filter.{" "}
+                No flagship matches.{" "}
                 <button
                   type="button"
                   className={styles.inlineLinkBtn}
                   onClick={() => setSelectedCapability(null)}
                 >
-                  Show all projects
+                  Show all
                 </button>
               </p>
             )}
 
-            {/* Tier 2: Scalable Archive Ledger */}
+            {/* 02: Archive Ledger */}
             <div className={styles.archiveBlock}>
               <div className={styles.archiveHeader}>
                 <div>
                   <p className={styles.sectionKicker}>
                     <span className={styles.monoIndex}>02</span> &middot; More
-                    Work
                   </p>
-                  <h3 className={styles.archiveTitle}>Project archive</h3>
+                  <h3 className={styles.archiveTitle}>Archive</h3>
                 </div>
-                <p className={styles.archiveSub}>
-                  Tap any row to open the full notes. Built to hold as many
-                  projects as you want to add.
-                </p>
               </div>
 
               {archiveProjects.length > 0 ? (
@@ -406,25 +410,20 @@ export function WarmEditorialExperience({
                       onClick={() => setActiveProjectId(project.id)}
                     >
                       <span className={styles.monoIndex}>{project.index}</span>
-                      <div className={styles.archiveMain}>
-                        <span className={styles.archiveRowTitle}>
-                          {project.title}
-                        </span>
-                        <span className={styles.archiveRowSummary}>
-                          {project.summary}
-                        </span>
-                      </div>
+                      <span className={styles.archiveRowTitle}>
+                        {project.title}
+                      </span>
                       <span className={styles.archiveCategory}>
                         {project.category}
                       </span>
                       <span className={styles.monoYear}>{project.year}</span>
-                      <span className={styles.archiveArrow}>Open &rarr;</span>
+                      <span className={styles.archiveArrow}>&rarr;</span>
                     </button>
                   ))}
                 </div>
               ) : (
                 <p className={styles.emptyFilter}>
-                  No archive projects match that filter.{" "}
+                  No archive matches.{" "}
                   <button
                     type="button"
                     className={styles.inlineLinkBtn}
@@ -437,19 +436,18 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* Capabilities (Filter Projects) */}
+          {/* 03: What I Can Do */}
           <section id="capabilities" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>03</span> &middot; What I
-                  Do
+                  <span className={styles.monoIndex}>03</span> &middot; Skills
                 </p>
-                <h2 className={styles.sectionTitle}>Where I help most</h2>
+                <h2 className={styles.sectionTitle}>What I do</h2>
               </div>
-              <p className={styles.sectionSubnote}>
-                Tap a card to filter the projects above.
-              </p>
+              <span className={styles.sectionNote}>
+                Tap to filter projects
+              </span>
             </div>
 
             <div className={styles.capGrid}>
@@ -477,80 +475,22 @@ export function WarmEditorialExperience({
                   >
                     <div className={styles.capTop}>
                       <span className={styles.monoIndex}>{cap.index}</span>
-                      <span className={styles.capCount}>
-                        {matchCount} {matchCount === 1 ? "project" : "projects"}
-                      </span>
+                      <span className={styles.capCount}>{matchCount}</span>
                     </div>
                     <h3 className={styles.capTitle}>{cap.title}</h3>
                     <p className={styles.capSummary}>{cap.summary}</p>
-                    <span className={styles.capEvidence}>
-                      {cap.evidenceNote}
-                    </span>
                   </button>
                 );
               })}
             </div>
           </section>
 
-          {/* How I Work */}
-          <section id="about" className={styles.section}>
-            <div className={styles.sectionHeader}>
-              <div>
-                <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>04</span> &middot; How I
-                  Work
-                </p>
-                <h2 className={styles.sectionTitle}>Keep it simple</h2>
-              </div>
-            </div>
-
-            <div className={styles.aboutGrid}>
-              <p className={styles.pullQuote}>
-                “If it feels easy to use, someone worked hard to remove the
-                friction.”
-              </p>
-
-              <div>
-                <p className={styles.bodyCopy}>
-                  Most projects slow down because too much gets added at once. I
-                  prefer starting small, cutting what doesn’t matter, and
-                  putting working software in front of real people early.
-                </p>
-                <p className={styles.bodyCopy}>
-                  Full-time or advisory, the goal is the same: clear decisions,
-                  clean work, no drama.
-                </p>
-
-                <div className={styles.principles}>
-                  <div>
-                    <h3 className={styles.principleTitle}>Cut the noise</h3>
-                    <p className={styles.principleDesc}>
-                      Plain words and fewer moving parts win.
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className={styles.principleTitle}>Build early</h3>
-                    <p className={styles.principleDesc}>
-                      A working prototype beats ten meetings.
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className={styles.principleTitle}>Finish cleanly</h3>
-                    <p className={styles.principleDesc}>
-                      Ideas only count once they’re shipped.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Work With Me */}
+          {/* 04: Availability */}
           <section id="working-together" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>05</span> &middot;
+                  <span className={styles.monoIndex}>04</span> &middot;
                   Availability
                 </p>
                 <h2 className={styles.sectionTitle}>Work with me</h2>
@@ -560,30 +500,18 @@ export function WarmEditorialExperience({
             <div className={styles.lanesGrid}>
               <div className={styles.laneCard}>
                 <p className={styles.laneTag}>Full-time</p>
-                <h3 className={styles.laneTitle}>Senior &amp; Lead Roles</h3>
+                <h3 className={styles.laneTitle}>Senior / Lead Roles</h3>
                 <p className={styles.laneText}>
-                  Looking for my next full-time team that cares about good work
-                  and skips the politics.
+                  Hands-on product direction, prototyping, and shipping.
                 </p>
-                <ul className={styles.laneList}>
-                  <li>Hands-on product direction &amp; prototyping</li>
-                  <li>Calm execution across product, design, and engineering</li>
-                  <li>Resume and full walkthroughs on request</li>
-                </ul>
               </div>
 
               <div className={styles.laneCard}>
                 <p className={styles.laneTag}>Advisory</p>
                 <h3 className={styles.laneTitle}>Sprints &amp; Consulting</h3>
                 <p className={styles.laneText}>
-                  Short sprints or ongoing advice when you need a second pair of
-                  eyes on product, design, or AI.
+                  Short sprints for 0-to-1 builds, redesigns, or AI workflows.
                 </p>
-                <ul className={styles.laneList}>
-                  <li>0 to 1 product scoping and prototypes</li>
-                  <li>Workflow cleanup and roadmap resets</li>
-                  <li>Flexible scope, no long retainers required</li>
-                </ul>
               </div>
             </div>
           </section>
@@ -592,10 +520,9 @@ export function WarmEditorialExperience({
           <section id="contact" className={styles.section}>
             <div className={styles.contactBox}>
               <div>
-                <h2 className={styles.contactTitle}>Say hello.</h2>
+                <h2 className={styles.contactTitle}>Let’s talk.</h2>
                 <p className={styles.contactSub}>
-                  Hiring, need a hand on a project, or just want to compare
-                  notes? Send a quick email.
+                  Hiring or need help on a project? Send a quick email.
                 </p>
               </div>
               <a href="mailto:hello@example.com" className={styles.contactBtn}>
@@ -619,13 +546,13 @@ export function WarmEditorialExperience({
               className={styles.footerLinkBtn}
               onClick={() => setIsBriefOpen(true)}
             >
-              60-Sec Brief
+              60-Sec Pitch
             </button>
           </div>
         </footer>
       </div>
 
-      {/* Slide-Over Case Study Reader Drawer */}
+      {/* Slide-Over Project Details Drawer */}
       {activeProject && (
         <div
           className={styles.drawerBackdrop}
@@ -641,7 +568,7 @@ export function WarmEditorialExperience({
             <header className={styles.drawerHeader}>
               <div className={styles.drawerHeaderLeft}>
                 <span className={styles.monoIndex}>
-                  CASE {activeProject.index} / 0{PROJECTS.length}
+                  {activeProject.index} / 0{PROJECTS.length}
                 </span>
                 <span className={styles.drawerCat}>
                   {activeProject.category} &middot; {activeProject.year}
@@ -654,7 +581,7 @@ export function WarmEditorialExperience({
                   onClick={() => stepProject(-1)}
                   aria-label="Previous project"
                 >
-                  &larr; Prev
+                  &larr;
                 </button>
                 <button
                   type="button"
@@ -662,7 +589,7 @@ export function WarmEditorialExperience({
                   onClick={() => stepProject(1)}
                   aria-label="Next project"
                 >
-                  Next &rarr;
+                  &rarr;
                 </button>
                 <button
                   type="button"
@@ -689,25 +616,16 @@ export function WarmEditorialExperience({
               </div>
 
               <div className={styles.drawerSection}>
-                <h3 className={styles.drawerHeading}>Context</h3>
+                <h3 className={styles.drawerHeading}>Problem</h3>
                 <p className={styles.drawerText}>
                   {activeProject.caseStudy.context}
                 </p>
               </div>
 
               <div className={styles.drawerSection}>
-                <h3 className={styles.drawerHeading}>What I owned</h3>
+                <h3 className={styles.drawerHeading}>What I did</h3>
                 <ul className={styles.drawerList}>
                   {activeProject.caseStudy.owned.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className={styles.drawerSection}>
-                <h3 className={styles.drawerHeading}>Key calls</h3>
-                <ul className={styles.drawerList}>
-                  {activeProject.caseStudy.decisions.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
@@ -730,7 +648,7 @@ export function WarmEditorialExperience({
                     askGuide(projectToAsk.guidePrompt, projectToAsk.title);
                   }}
                 >
-                  Ask the guide about this &rarr;
+                  Ask guide about this &rarr;
                 </button>
               </div>
             </div>
@@ -738,7 +656,7 @@ export function WarmEditorialExperience({
         </div>
       )}
 
-      {/* 60-Second Brief Modal */}
+      {/* 60-Second Recruiter Sales Pitch Modal */}
       {isBriefOpen && (
         <div
           className={styles.modalBackdrop}
@@ -748,16 +666,16 @@ export function WarmEditorialExperience({
             className={styles.briefModal}
             role="dialog"
             aria-modal="true"
-            aria-label="60-Second Brief"
+            aria-label="60-Second Recruiter Pitch"
             onClick={(event) => event.stopPropagation()}
           >
             <header className={styles.briefHeader}>
               <div>
                 <p className={styles.sectionKicker}>
-                  <span className={styles.monoIndex}>BRIEF</span> &middot; Quick
-                  Read
+                  <span className={styles.monoIndex}>60-SEC PITCH</span>{" "}
+                  &middot; For Recruiters &amp; Hiring Managers
                 </p>
-                <h2 className={styles.briefTitle}>Oscar in 60 seconds</h2>
+                <h2 className={styles.briefTitle}>Why talk to Oscar</h2>
               </div>
               <button
                 type="button"
@@ -768,57 +686,62 @@ export function WarmEditorialExperience({
               </button>
             </header>
 
-            <div className={styles.briefGrid}>
-              <div className={styles.briefCell}>
-                <h3 className={styles.briefCellTitle}>Full-time fit</h3>
-                <p className={styles.briefCellText}>
-                  Senior or lead product roles where hands-on building and clear
-                  thinking matter.
+            <div className={styles.pitchStack}>
+              <div className={styles.pitchBlock}>
+                <span className={styles.pitchLabel}>01 · Who &amp; Target Role</span>
+                <p className={styles.pitchBody}>
+                  <strong>Oscar Medina</strong> — [Your Title, e.g. Senior
+                  Product Lead], [X] years shipping products from 0 to 1.
+                  Targeting [Target Role / Level] on teams that want a hands-on
+                  builder.
                 </p>
               </div>
-              <div className={styles.briefCell}>
-                <h3 className={styles.briefCellTitle}>Advisory</h3>
-                <p className={styles.briefCellText}>
-                  Short sprints on product direction, workflow cleanup, and
-                  practical AI tooling.
+
+              <div className={styles.pitchBlock}>
+                <span className={styles.pitchLabel}>02 · Concrete Proof (Replace with your 2 best wins)</span>
+                <ul className={styles.pitchList}>
+                  <li>
+                    [Win #1 — e.g. Consolidated a 6-tool workflow into 1 app;
+                    adopted by X teams, cut task time by X%]
+                  </li>
+                  <li>
+                    [Win #2 — e.g. Took a new product from sketch to launch in X
+                    weeks; X users or $X impact]
+                  </li>
+                </ul>
+              </div>
+
+              <div className={styles.pitchBlock}>
+                <span className={styles.pitchLabel}>03 · Practical Logistics</span>
+                <p className={styles.pitchBody}>
+                  [City / Remote] &middot; [Availability / Notice] &middot; Open
+                  to Full-Time &amp; Advisory &middot; Resume PDF ready on
+                  request.
                 </p>
               </div>
-              <div className={styles.briefCell}>
-                <h3 className={styles.briefCellTitle}>Strengths</h3>
-                <p className={styles.briefCellText}>
-                  Cutting scope noise, prototyping early, and shipping work that
-                  feels simple.
-                </p>
-              </div>
-              <div className={styles.briefCell}>
-                <h3 className={styles.briefCellTitle}>Next step</h3>
-                <p className={styles.briefCellText}>
-                  Check the mockups on the page or send a short email for the
-                  full resume.
+
+              <div className={styles.pitchAskBox}>
+                <span className={styles.pitchLabel}>04 · The Ask</span>
+                <p className={styles.pitchBody}>
+                  Have a role or project that fits? Let’s do a quick 15-minute
+                  intro call this week.
                 </p>
               </div>
             </div>
 
             <footer className={styles.briefFooter}>
               <a
-                href="#contact"
+                href="mailto:hello@example.com?subject=15-min%20intro%20call%20%E2%80%94%20Oscar%20Medina"
                 className={styles.primaryBtn}
-                onClick={() => setIsBriefOpen(false)}
               >
-                Email Oscar &rarr;
+                Book 15-min intro &rarr;
               </a>
               <button
                 type="button"
                 className={styles.inlineGuideBtn}
-                onClick={() => {
-                  setIsBriefOpen(false);
-                  askGuide(
-                    "What kind of full-time role is Oscar looking for?",
-                    "60-Second Brief",
-                  );
-                }}
+                onClick={handleCopyPitch}
               >
-                Ask the guide
+                {copiedPitch ? "Copied pitch ✓" : "Copy pitch to forward"}
               </button>
             </footer>
           </section>

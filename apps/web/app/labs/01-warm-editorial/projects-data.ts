@@ -9,7 +9,6 @@ export interface CapabilityItem {
   index: string;
   title: string;
   summary: string;
-  evidenceNote: string;
 }
 
 export type MockupKind = "before-after" | "ai-concierge" | "release-arc" | "archive-plate";
@@ -23,14 +22,12 @@ export interface ProjectItem {
   title: string;
   role: string;
   summary: string;
-  outcomeHeadline: string;
   capabilities: CapabilityId[];
   mockupKind: MockupKind;
   placeholderNote: string;
   caseStudy: {
     context: string;
     owned: string[];
-    decisions: string[];
     outcome: string;
   };
   guidePrompt: string;
@@ -38,42 +35,38 @@ export interface ProjectItem {
 }
 
 /**
- * PLACEHOLDER CAPABILITIES — Edit to match Oscar's exact work.
+ * PLACEHOLDER CAPABILITIES — Edit to match Oscar's exact skills.
  */
 export const CAPABILITIES: CapabilityItem[] = [
   {
     id: "product-direction",
     index: "01",
     title: "Product direction",
-    summary: "Cut the noise. Pick the right thing to build next.",
-    evidenceNote: "Redesigns & roadmap sprints",
+    summary: "Decide what to build. Cut the rest.",
   },
   {
     id: "hands-on-craft",
     index: "02",
     title: "Prototyping",
-    summary: "Put real software in front of people early.",
-    evidenceNote: "Working builds over slide decks",
+    summary: "Build working software early.",
   },
   {
     id: "ai-workflows",
     index: "03",
     title: "AI workflows",
-    summary: "Use AI where it saves real time. Skip the theater.",
-    evidenceNote: "Guides & practical internal tools",
+    summary: "Practical AI tools that save time.",
   },
   {
     id: "zero-to-one",
     index: "04",
-    title: "0 to 1 shipping",
-    summary: "Take a rough idea from first sketch to real users.",
-    evidenceNote: "Scoping, building & launch",
+    title: "0 to 1",
+    summary: "Take an idea from sketch to launch.",
   },
 ];
 
 /**
  * PLACEHOLDER PROJECTS (3 Flagship + 5 Archive = 8 Mockups)
- * Swap these with your real projects whenever you're ready.
+ * Replace each entry with your real projects and outcomes.
  */
 export const PROJECTS: ProjectItem[] = [
   {
@@ -82,33 +75,26 @@ export const PROJECTS: ProjectItem[] = [
     tier: "flagship",
     year: "2025",
     category: "Redesign",
-    title: "Six tools down to one daily flow",
+    title: "Six tools down to one",
     role: "Lead Product & Design (Placeholder)",
-    summary:
-      "People were bouncing across six tabs just to finish one daily review. We cut it down to a single queue.",
-    outcomeHeadline: "Faster daily reviews. Less training. Fewer support tickets.",
+    summary: "Replaced six disconnected tabs with one daily queue.",
     capabilities: ["product-direction", "hands-on-craft"],
     mockupKind: "before-after",
-    placeholderNote: "Placeholder project — swap with real case study",
+    placeholderNote: "Placeholder — swap with real project",
     caseStudy: {
       context:
-        "Placeholder: Routine work was spread across six disconnected tabs and spreadsheets. New hires took weeks to get comfortable.",
+        "Placeholder: Routine work was split across six tabs and spreadsheets.",
       owned: [
-        "Talked to users and mapped what they actually did every morning",
-        "Built a working prototype and tested it with early teams",
-        "Worked with engineering to roll it out without breaking habits",
-      ],
-      decisions: [
-        "Replaced six tabs with one priority queue and a quick detail drawer",
-        "Removed settings nobody touched and picked sensible defaults",
-        "Rewrote status labels in plain English",
+        "User interviews and workflow audit",
+        "Working prototype tested with early teams",
+        "Rollout plan with engineering",
       ],
       outcome:
-        "Placeholder: Teams switched to the new queue as their daily home screen and stopped filing routine support tickets. (Replace with real results.)",
+        "Placeholder: [Add real result — e.g. cut review time by X%, fewer support tickets].",
     },
-    guidePrompt: "What did Oscar do on the Six tools down to one project?",
+    guidePrompt: "What did Oscar do on Six tools down to one?",
     guideReply:
-      "In this placeholder project, Oscar turned a 6-tab workflow into one clean queue. He ran the interviews, built the prototype, and shipped the rollout with engineering.",
+      "Placeholder project: turned a 6-tab workflow into one queue. Led interviews, built the prototype, and shipped with engineering.",
   },
   {
     id: "atelier-guide",
@@ -116,33 +102,26 @@ export const PROJECTS: ProjectItem[] = [
     tier: "flagship",
     year: "2025",
     category: "AI Product",
-    title: "A guide that stays out of the way",
+    title: "Page-aware AI guide",
     role: "Product & Builder (Placeholder)",
-    summary:
-      "Instead of a noisy chat pop-up, we built a quiet guide that knows what you’re reading and points to real answers.",
-    outcomeHeadline: "Quick answers without cluttering the page.",
+    summary: "A hideable guide that knows what you’re viewing and links to real proof.",
     capabilities: ["ai-workflows", "hands-on-craft"],
     mockupKind: "ai-concierge",
-    placeholderNote: "Placeholder project — swap with real AI project",
+    placeholderNote: "Placeholder — swap with real AI project",
     caseStudy: {
       context:
-        "Placeholder: Visitors wanted fast answers across long pages, but standard chat widgets felt pushy and generic.",
+        "Placeholder: Standard chat widgets felt noisy and disconnected from the page.",
       owned: [
-        "Set the voice, limits, and fallback behavior",
-        "Designed inline triggers and direct jump links inside replies",
-        "Built the prototype and tested answer quality",
-      ],
-      decisions: [
-        "Kept it collapsed by default so reading stays calm",
-        "Linked every reply back to real sections on the page",
-        "Cut long AI paragraphs down to two or three direct sentences",
+        "Interaction model and hideable UI",
+        "Context-aware prompts and jump links",
+        "Working prototype and answer testing",
       ],
       outcome:
-        "Placeholder: People got straight answers in seconds without losing their place. (Replace with real results.)",
+        "Placeholder: [Add real result — e.g. faster answers, X% engagement].",
     },
     guidePrompt: "How did Oscar build the AI guide?",
     guideReply:
-      "He kept it hidden by default, tied replies to real sections on the page, and cut out the usual AI fluff.",
+      "Placeholder project: kept it hidden by default, tied replies to sections on the page, and kept answers short.",
   },
   {
     id: "northstar-launch",
@@ -150,33 +129,26 @@ export const PROJECTS: ProjectItem[] = [
     tier: "flagship",
     year: "2024",
     category: "0 to 1",
-    title: "First version, shipped on time",
+    title: "v1 shipped on time",
     role: "Founding Product Partner (Placeholder)",
-    summary:
-      "Helped a small team narrow a wide idea into one clean v1 and get it into real hands.",
-    outcomeHeadline: "Shipped v1 on schedule with a clear weekly rhythm.",
+    summary: "Trimmed a wide concept into one clean v1 and got it live.",
     capabilities: ["zero-to-one", "product-direction"],
     mockupKind: "release-arc",
-    placeholderNote: "Placeholder project — swap with real 0-to-1 project",
+    placeholderNote: "Placeholder — swap with real 0-to-1 project",
     caseStudy: {
       context:
-        "Placeholder: An early concept had twenty possible features and a tight window to prove people wanted it.",
+        "Placeholder: Early idea had twenty possible features and a tight launch window.",
       owned: [
-        "Trimmed scope down to the one loop users cared about most",
-        "Built the clickable v1 prototype for early customer calls",
-        "Set up a simple weekly review-and-ship cadence",
-      ],
-      decisions: [
-        "Pushed admin tools to v2 so the core product felt sharp on day one",
-        "Kept onboarding under two minutes",
-        "Shipped small weekly updates instead of one risky launch",
+        "Cut scope to the single core loop",
+        "Clickable prototype for early customer calls",
+        "Weekly shipping cadence with the team",
       ],
       outcome:
-        "Placeholder: Clean v1 launch on time, with real feedback guiding v2. (Replace with real results.)",
+        "Placeholder: [Add real result — e.g. launched in X weeks, X early customers].",
     },
-    guidePrompt: "Tell me about the 0 to 1 launch project.",
+    guidePrompt: "Tell me about the v1 launch project.",
     guideReply:
-      "Oscar helped cut an oversized v1 down to one core loop, prototyped it early, and got the team shipping every week.",
+      "Placeholder project: trimmed an oversized concept to one core loop, prototyped early, and shipped v1 on schedule.",
   },
   {
     id: "clarity-sprint",
@@ -187,24 +159,19 @@ export const PROJECTS: ProjectItem[] = [
     title: "Two-week roadmap reset",
     role: "Advisor (Placeholder)",
     summary: "Turned three competing plans into one clear quarterly list.",
-    outcomeHeadline: "One plan everyone understood.",
     capabilities: ["product-direction"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive slot — swap with real advisory work",
+    placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context: "Placeholder: Priorities were pulling product, design, and engineering in different directions.",
+      context: "Placeholder: Competing priorities across product, design, and engineering.",
       owned: [
-        "Ran working sessions with leadership",
-        "Wrote a one-page plan anyone on the team could read in two minutes",
+        "Leadership working sessions",
+        "One-page quarterly plan with clear owners",
       ],
-      decisions: [
-        "Cut low-impact projects so the main bets could actually finish",
-        "Named a single owner for every workstream",
-      ],
-      outcome: "Placeholder: Team exited with one shared plan and calmer weeks.",
+      outcome: "Placeholder: [Add real result].",
     },
     guidePrompt: "What was the two-week roadmap reset?",
-    guideReply: "A short advisory sprint to align leadership and trim a bloated roadmap down to what matters.",
+    guideReply: "Placeholder advisory sprint: aligned leadership on one clear quarterly plan.",
   },
   {
     id: "executive-briefing-suite",
@@ -212,27 +179,22 @@ export const PROJECTS: ProjectItem[] = [
     tier: "archive",
     year: "2024",
     category: "Reporting",
-    title: "Cleaner weekly leadership briefs",
+    title: "Two-minute weekly briefs",
     role: "Product & UX (Placeholder)",
-    summary: "Replaced raw spreadsheet exports with a two-minute visual brief.",
-    outcomeHeadline: "Faster reviews, less prep work.",
+    summary: "Replaced raw spreadsheet exports with a clean weekly summary.",
     capabilities: ["hands-on-craft", "product-direction"],
     mockupKind: "archive-plate",
     placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context: "Placeholder: Leadership spent hours reading raw tables before weekly meetings.",
+      context: "Placeholder: Leadership spent hours reading raw tables before weekly reviews.",
       owned: [
-        "Reworked the layout around decisions instead of raw numbers",
-        "Tested interactive drafts in real weekly reviews",
+        "Redesigned layout around decisions, not raw rows",
+        "Tested drafts in live weekly meetings",
       ],
-      decisions: [
-        "Put plain-English takeaways at the top",
-        "Moved raw tables behind an optional click",
-      ],
-      outcome: "Placeholder: Meetings focused on decisions instead of decoding charts.",
+      outcome: "Placeholder: [Add real result].",
     },
     guidePrompt: "Tell me about the weekly briefs project.",
-    guideReply: "Replaced dense spreadsheet exports with a clean two-minute brief built for quick decisions.",
+    guideReply: "Placeholder project: replaced raw spreadsheet exports with a two-minute visual brief.",
   },
   {
     id: "agentic-ops-playbook",
@@ -240,27 +202,22 @@ export const PROJECTS: ProjectItem[] = [
     tier: "archive",
     year: "2025",
     category: "AI Systems",
-    title: "Practical AI review workflow",
+    title: "Internal AI review workflow",
     role: "Systems & UX (Placeholder)",
-    summary: "Simple internal setup for using AI on research and drafts without losing quality.",
-    outcomeHeadline: "Faster drafts, human taste intact.",
+    summary: "Reusable AI prep templates with human review built in.",
     capabilities: ["ai-workflows", "zero-to-one"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive slot — swap with real AI project",
+    placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context: "Placeholder: Ad-hoc AI tools were creating uneven drafts that took longer to fix than write.",
+      context: "Placeholder: Ad-hoc AI drafts were inconsistent and slow to clean up.",
       owned: [
-        "Built reusable templates and quick human review checks",
-        "Made the workflow easy for non-technical teammates to run",
+        "Reusable templates and review checks",
+        "Simple interface for non-technical teammates",
       ],
-      decisions: [
-        "Kept humans in charge of final copy and external decisions",
-        "Automated only the repetitive prep work",
-      ],
-      outcome: "Placeholder: Cut prep time while keeping the quality bar high.",
+      outcome: "Placeholder: [Add real result].",
     },
     guidePrompt: "How does Oscar set up AI workflows?",
-    guideReply: "Automate the repetitive prep, keep humans in charge of taste and final calls.",
+    guideReply: "Placeholder project: automate repetitive prep, keep humans on final calls.",
   },
   {
     id: "onboarding-renewal",
@@ -268,27 +225,22 @@ export const PROJECTS: ProjectItem[] = [
     tier: "archive",
     year: "2024",
     category: "Onboarding",
-    title: "Faster first five minutes",
+    title: "Two-minute first run",
     role: "Product Lead (Placeholder)",
-    summary: "Cut a long setup form so new users saw value right away.",
-    outcomeHeadline: "Cleaner start, less drop-off.",
+    summary: "Cut a 12-field setup form so new users saw value right away.",
     capabilities: ["hands-on-craft", "zero-to-one"],
     mockupKind: "archive-plate",
     placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context: "Placeholder: New signups hit a 12-field form before ever seeing the product.",
+      context: "Placeholder: New signups hit a long form before seeing the product.",
       owned: [
-        "Mapped drop-off points and rewrote the first-run flow",
-        "Prototyped a two-step start with smart defaults",
+        "Drop-off audit and new two-step start",
+        "Smart defaults so optional settings stay out of the way",
       ],
-      decisions: [
-        "Moved optional settings out of signup",
-        "Let people try the product before configuring anything",
-      ],
-      outcome: "Placeholder: More people reached their first real win on day one.",
+      outcome: "Placeholder: [Add real result].",
     },
     guidePrompt: "Tell me about the onboarding project.",
-    guideReply: "Trimmed a bloated setup flow so new users could actually try the product in under two minutes.",
+    guideReply: "Placeholder project: trimmed a 12-field setup form down to a two-minute start.",
   },
   {
     id: "multi-team-design-foundation",
@@ -296,26 +248,21 @@ export const PROJECTS: ProjectItem[] = [
     tier: "archive",
     year: "2023",
     category: "Systems",
-    title: "Lightweight shared UI kit",
+    title: "15-component UI kit",
     role: "Lead Partner (Placeholder)",
-    summary: "Fifteen solid building blocks that kept three teams looking like one product.",
-    outcomeHeadline: "Consistent UI without heavy process.",
+    summary: "Shared building blocks that kept three teams looking like one product.",
     capabilities: ["hands-on-craft", "product-direction"],
     mockupKind: "archive-plate",
     placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context: "Placeholder: Different teams were rebuilding buttons, tables, and spacing from scratch every sprint.",
+      context: "Placeholder: Squads were rebuilding buttons, tables, and spacing every sprint.",
       owned: [
-        "Defined type, spacing, and 15 core components with engineering",
-        "Kept the docs short enough that people actually read them",
+        "15 core components built with engineering",
+        "Short, practical docs teams actually used",
       ],
-      decisions: [
-        "Skipped rare edge-case components until a team truly needed them",
-        "Baked accessibility into the defaults",
-      ],
-      outcome: "Placeholder: Products felt unified and squads shipped faster.",
+      outcome: "Placeholder: [Add real result].",
     },
     guidePrompt: "Tell me about the UI kit project.",
-    guideReply: "Built a lean 15-component foundation so multiple teams shipped cohesive work without red tape.",
+    guideReply: "Placeholder project: 15 solid building blocks so three teams shipped cohesive UI.",
   },
 ];
