@@ -1,8 +1,8 @@
 # Live Studio Whiteboard (`STATE.md`)
 
 > **Auto-maintained by `.github/workflows/sync-state.yml` — do not hand-edit.**
-> Last synced: `2026-12-06T08:30:49.092Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
-> **Release Pipeline:** production `5fc3d2f` · **5 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
+> Last synced: `2026-12-06T09:03:03.475Z` · Any AI tool opening this repo should read this file first so parallel agents never collide.
+> **Release Pipeline:** production `2e8277c` · **1 unreleased commit(s) on `main`** (run *Release to Production* workflow to ship)
 
 ## 1. Open PRs & Locked Files (DO NOT overlap these paths)
 - None — all surfaces are open.
@@ -14,6 +14,7 @@
 - Queue is empty — inspect `docs/IDEAS.md` for next high-leverage work.
 
 ## 4. Recently Shipped on `main`
+- `8c50a3c` feat(web): add interactive Record of Truth Hub-and-Spoke, AI methodology & dedicated project pages
 - `9c09f76` feat(web): fill 60-sec pitch with realistic sample copy and remove duplicate pitch links
 - `fe9d829` feat(web): make Warm Editorial ultra-succinct and turn 60-sec modal into recruiter sales pitch
 - `b004974` feat(web): align Warm Editorial mobile layout to mockup and rewrite all copy in concise human voice
