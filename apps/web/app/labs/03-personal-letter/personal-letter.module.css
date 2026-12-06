@@ -1,0 +1,1640 @@
+/* ==========================================================================
+   Option 03 · Personal Letter — Standalone Stationery & Luminous Water CSS
+   Palette:
+     - Soft Linen:        #FBFBF8
+     - Stationery Cream:  #EFECE4
+     - Midnight Navy Ink: #172133
+     - Cobalt Accent:     #2B50AA
+     - WebGL Deep Navy:   #0F1726 -> #172238
+     - WebGL Cobalt Glow: #5C88E8
+   ========================================================================== */
+
+.page {
+  --bg-linen: #fbfbf8;
+  --bg-cream: #efece4;
+  --bg-cream-soft: #f5f3ec;
+  --ink-primary: #172133;
+  --ink-secondary: #434f63;
+  --ink-muted: #6c7688;
+  --cobalt: #2b50aa;
+  --cobalt-hover: #203e87;
+  --cobalt-soft: rgba(43, 80, 170, 0.08);
+  --cobalt-glow: #5c88e8;
+  --hairline: rgba(23, 33, 51, 0.12);
+  --hairline-soft: rgba(23, 33, 51, 0.07);
+
+  min-height: 100vh;
+  background-color: var(--bg-linen);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-serif), Georgia, "Times New Roman", serif;
+  line-height: 1.72;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline reading progress */
+.progressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  background: var(--cobalt);
+  transition: transform 80ms linear;
+}
+
+/* Letterhead top bar */
+.letterhead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 251, 248, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.letterheadInner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+}
+
+.letterheadLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.backLink {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.backLink:hover {
+  color: var(--cobalt);
+}
+
+.letterheadDivider {
+  color: var(--ink-muted);
+  opacity: 0.5;
+  font-size: 0.75rem;
+}
+
+.labTag {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.letterheadRight {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.dateStamp {
+  display: none;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.projectsDrawerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-cream-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.projectsDrawerBtn:hover {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+.projectsCount {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+/* Main single-column stationery rhythm */
+.main {
+  padding: 2.5rem 1.25rem 5.5rem;
+}
+
+.letterColumn {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Warm personal salutation hero */
+.salutationHero {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.salutationStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  color: var(--cobalt);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(43, 80, 170, 0.16);
+  flex-shrink: 0;
+}
+
+.salutationTitle {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: clamp(2.15rem, 6vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.heroProse {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.leadParagraph {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+.bodyParagraph {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.bodyParagraph strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Framed coastal portrait plate */
+.portraitPlate {
+  margin: 0;
+  max-width: 260px;
+}
+
+.portraitMat {
+  padding: 0.6rem;
+  background: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(23, 33, 51, 0.07);
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #d8d3c8;
+}
+
+.portraitImg {
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.portraitCaption {
+  margin-top: 0.55rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   WebGL Centerpiece — Luminous Ink-on-Water Ripple Canvas
+   ========================================================================== */
+
+.webglSection {
+  margin: 2.5rem 0 2.75rem;
+}
+
+.sectionIntro {
+  margin-bottom: 1.15rem;
+}
+
+.sectionStamp {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--cobalt);
+}
+
+.sectionNote {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.webglBreakout {
+  width: 100%;
+}
+
+.webglStage {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #0f1726 0%, #172238 100%);
+  border: 1px solid rgba(92, 136, 232, 0.24);
+  box-shadow:
+    0 22px 52px rgba(15, 23, 38, 0.22),
+    inset 0 1px 0 rgba(251, 251, 248, 0.08);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.webglCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.webglTopBar {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.95rem;
+  right: 0.95rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.webglStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: rgba(251, 251, 248, 0.78);
+}
+
+.webglPulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5c88e8;
+  box-shadow: 0 0 10px #5c88e8;
+}
+
+.webglHint {
+  display: none;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.72rem;
+  color: rgba(251, 251, 248, 0.56);
+}
+
+.webglFilterPill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(92, 136, 232, 0.55);
+  background: rgba(43, 80, 170, 0.34);
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.webglFilterPill:hover {
+  background: rgba(92, 136, 232, 0.45);
+}
+
+.webglTetherSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.webglTetherActive {
+  stroke: rgba(251, 251, 248, 0.52);
+  stroke-width: 1.35;
+  stroke-dasharray: 4 4;
+}
+
+.webglTetherSubtle {
+  stroke: rgba(92, 136, 232, 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+/* Wax-seal-inspired center medallion */
+.waxSealBtn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 251, 248, 0.32);
+  background: radial-gradient(
+    circle at 34% 30%,
+    #3b66cc 0%,
+    #23438f 54%,
+    #14254d 100%
+  );
+  color: #fbfbf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 5px rgba(92, 136, 232, 0.16),
+    0 0 34px rgba(92, 136, 232, 0.42),
+    inset 0 2px 6px rgba(251, 251, 248, 0.28),
+    inset 0 -4px 10px rgba(10, 17, 32, 0.55);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.waxSealBtn:hover {
+  transform: translate(-50%, -50%) scale(1.045);
+  box-shadow:
+    0 0 0 7px rgba(92, 136, 232, 0.24),
+    0 0 44px rgba(92, 136, 232, 0.58),
+    inset 0 2px 8px rgba(251, 251, 248, 0.36),
+    inset 0 -4px 10px rgba(10, 17, 32, 0.55);
+}
+
+.waxSealPulsing {
+  animation: sealShockwave 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sealShockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.94);
+    box-shadow:
+      0 0 0 2px rgba(251, 251, 248, 0.7),
+      0 0 45px rgba(92, 136, 232, 0.85);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow:
+      0 0 0 22px rgba(92, 136, 232, 0),
+      0 0 34px rgba(92, 136, 232, 0.42);
+  }
+}
+
+.waxSealRingOuter {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px dashed rgba(251, 251, 248, 0.24);
+  pointer-events: none;
+}
+
+.waxSealRingInner {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 251, 248, 0.22);
+  pointer-events: none;
+}
+
+.waxSealMonogram {
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #fbfbf8;
+}
+
+.waxSealTitle {
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  text-align: center;
+  color: #fbfbf8;
+}
+
+.waxSealSub {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.56rem;
+  color: rgba(251, 251, 248, 0.74);
+  line-height: 1;
+}
+
+/* 8 Floating Project Nodes on outer ripple perimeter */
+.rippleNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.34rem 0.64rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 251, 248, 0.22);
+  background: rgba(15, 23, 38, 0.74);
+  backdrop-filter: blur(8px);
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(7, 11, 20, 0.38);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 200ms ease,
+    box-shadow 160ms ease;
+}
+
+.rippleNode:hover {
+  border-color: rgba(251, 251, 248, 0.65);
+  background: rgba(31, 52, 98, 0.88);
+  box-shadow: 0 0 22px rgba(92, 136, 232, 0.45);
+}
+
+.rippleNodeSelected {
+  border-color: #fbfbf8;
+  background: #2b50aa;
+  box-shadow:
+    0 0 0 3px rgba(92, 136, 232, 0.35),
+    0 10px 24px rgba(10, 17, 32, 0.55);
+  z-index: 6;
+}
+
+.rippleNodeHighlighted {
+  border-color: #5c88e8;
+  background: rgba(43, 80, 170, 0.58);
+  box-shadow: 0 0 24px rgba(92, 136, 232, 0.55);
+}
+
+.rippleNodeDimmed {
+  opacity: 0.3;
+}
+
+.rippleNodeIndex {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.64rem;
+  color: rgba(152, 185, 250, 0.92);
+}
+
+.rippleNodeSelected .rippleNodeIndex {
+  color: rgba(251, 251, 248, 0.85);
+}
+
+.rippleNodeLabel {
+  letter-spacing: -0.005em;
+}
+
+/* Compact Blurb Bar inside the WebGL viewport */
+.webglBlurbBar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 251, 248, 0.2);
+  background: rgba(15, 23, 38, 0.88);
+  backdrop-filter: blur(14px);
+  color: #fbfbf8;
+  box-shadow: 0 12px 28px rgba(7, 11, 20, 0.5);
+}
+
+.webglBlurbMeta {
+  min-width: 0;
+}
+
+.webglBlurbHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.18rem;
+}
+
+.webglBlurbIndex {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  color: #93b4f5;
+}
+
+.webglBlurbTitle {
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #fbfbf8;
+}
+
+.webglBlurbSummary {
+  margin: 0;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(251, 251, 248, 0.8);
+}
+
+.webglBlurbActions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.webglBlurbPrimary {
+  padding: 0.36rem 0.72rem;
+  border-radius: 6px;
+  border: none;
+  background: #fbfbf8;
+  color: #172133;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.webglBlurbPrimary:hover {
+  background: #e7ecf7;
+}
+
+.webglBlurbSecondary {
+  padding: 0.36rem 0.72rem;
+  border-radius: 6px;
+  border: 1px solid rgba(92, 136, 232, 0.55);
+  background: rgba(43, 80, 170, 0.35);
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.webglBlurbSecondary:hover {
+  background: rgba(92, 136, 232, 0.45);
+}
+
+.webglBlurbClose {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 251, 248, 0.16);
+  background: transparent;
+  color: rgba(251, 251, 248, 0.76);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.webglBlurbClose:hover {
+  color: #fbfbf8;
+  border-color: rgba(251, 251, 248, 0.4);
+}
+
+/* ==========================================================================
+   Stationery Epigraph Quotes (Cobalt Left Rule)
+   ========================================================================== */
+
+.epigraph {
+  margin: 2.85rem 0;
+  padding: 0.35rem 0 0.35rem 1.35rem;
+  border-left: 2.5px solid var(--cobalt);
+}
+
+.epigraphQuote {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.12rem, 2.6vw, 1.32rem);
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.epigraphCite {
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Letter Sections & Clickable Inline Capability Ledger
+   ========================================================================== */
+
+.letterSection {
+  margin: 2.75rem 0;
+}
+
+.sectionHeading {
+  margin: 0 0 1rem;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: clamp(1.55rem, 3.8vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.headingItalic {
+  font-style: italic;
+  color: var(--cobalt);
+}
+
+.capabilityLedger {
+  margin-top: 1.45rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.ledgerRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  align-items: baseline;
+  gap: 0.6rem 0.9rem;
+  padding: 1rem 0.75rem;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.ledgerRow:hover {
+  background: var(--bg-cream-soft);
+}
+
+.ledgerRowActive {
+  background: var(--cobalt-soft);
+  border-bottom-color: rgba(43, 80, 170, 0.3);
+}
+
+.ledgerIndex {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--cobalt);
+}
+
+.ledgerMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.ledgerTitle {
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ledgerNote {
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.ledgerCount {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ledgerRowActive .ledgerCount {
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+/* Career Notes */
+.careerNotes {
+  margin: 1.6rem 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+
+.careerRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.careerRow:first-child {
+  padding-top: 0;
+}
+
+.careerRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.careerPeriod {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.careerBody {
+  min-width: 0;
+}
+
+.careerRole {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.careerDetail {
+  margin: 0;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.accountabilityLine {
+  margin: 1.4rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--hairline);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Candid P.S. Note
+   ========================================================================== */
+
+.psNote {
+  margin: 2.75rem 0;
+  padding: 1.5rem 1.4rem;
+  background: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+.psEyebrow {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  color: var(--cobalt);
+}
+
+.psLanes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.psLane {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.psTag {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cobalt);
+}
+
+.psTitle {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.psBody {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.signatureBlock {
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.signatureWarmly {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.signatureName {
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Succinct #contact Embedded Record of Truth AI Chat
+   ========================================================================== */
+
+.contactSection {
+  margin: 3rem 0 2.5rem;
+}
+
+.embeddedChatCard {
+  padding: 1.4rem 1.35rem;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(23, 33, 51, 0.06);
+}
+
+.embeddedChatTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.embeddedChatTitle {
+  margin: 0;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 3.2vw, 1.65rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.directEmailLink {
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cobalt);
+  text-decoration: none;
+}
+
+.directEmailLink:hover {
+  text-decoration: underline;
+}
+
+.embeddedThread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0.85rem;
+  margin-bottom: 0.9rem;
+  background: var(--bg-linen);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 10px;
+}
+
+.bubbleBot,
+.bubbleUser {
+  max-width: 90%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.87rem;
+  line-height: 1.52;
+}
+
+.bubbleBot {
+  align-self: flex-start;
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-soft);
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  background: var(--cobalt);
+  color: #fbfbf8;
+}
+
+.bubbleText {
+  margin: 0;
+}
+
+.bubbleActionBtn {
+  margin-top: 0.45rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid rgba(43, 80, 170, 0.28);
+  background: #ffffff;
+  color: var(--cobalt);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bubbleActionBtn:hover {
+  background: var(--cobalt-soft);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.promptChip {
+  padding: 0.34rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-cream-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.promptChip:hover {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+.chatForm {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chatInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-linen);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.88rem;
+}
+
+.chatInput:focus {
+  outline: 2px solid rgba(43, 80, 170, 0.3);
+  border-color: var(--cobalt);
+}
+
+.chatSubmitBtn {
+  padding: 0.62rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--cobalt);
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.chatSubmitBtn:hover {
+  background: var(--cobalt-hover);
+}
+
+/* Footer Colophon */
+.footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Projects Drawer & Letter-Styled Project Modal
+   ========================================================================== */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 23, 38, 0.48);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.projectsDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 100vw);
+  background: var(--bg-linen);
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 42px rgba(15, 23, 38, 0.16);
+}
+
+.drawerHeader {
+  padding: 1.25rem 1.35rem;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawerEyebrow {
+  display: block;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--cobalt);
+  margin-bottom: 0.25rem;
+}
+
+.drawerTitle {
+  margin: 0;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.closeBtn {
+  padding: 0.34rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-cream-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
+.drawerList {
+  overflow-y: auto;
+  padding: 0.5rem 1.1rem 1.5rem;
+}
+
+.drawerItem {
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.drawerProjectLink {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.85rem 0.35rem;
+  text-decoration: none;
+  color: var(--ink-primary);
+  transition: color 140ms ease;
+}
+
+.drawerProjectLink:hover .drawerProjectTitle {
+  color: var(--cobalt);
+}
+
+.drawerIndex {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--cobalt);
+}
+
+.drawerProjectText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.drawerProjectTitle {
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.drawerProjectSub {
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.drawerYear {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Letter-styled Project Details Modal */
+.letterModal {
+  width: min(620px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-linen);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 38, 0.28);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.modalEyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--cobalt);
+}
+
+.modalTitle {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.modalRole {
+  margin: 0;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.2rem 0;
+}
+
+.modalPair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.modalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.modalLabel {
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.modalText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.modalList {
+  margin: 0.2rem 0 0;
+  padding-left: 1.15rem;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.modalOutcomeBox {
+  padding: 0.9rem 1rem;
+  background: var(--bg-cream);
+  border-left: 2.5px solid var(--cobalt);
+  border-radius: 6px;
+}
+
+.modalFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.modalPrimaryLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background: var(--cobalt);
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.modalPrimaryLink:hover {
+  background: var(--cobalt-hover);
+}
+
+.modalSecondaryBtn {
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-cream-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modalSecondaryBtn:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
+/* ==========================================================================
+   Self-Contained Hideable Floating Record of Truth Chat Drawer
+   ========================================================================== */
+
+.floatingDock {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 55;
+}
+
+.floatingLauncher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 251, 248, 0.2);
+  background: #172133;
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(15, 23, 38, 0.28);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.floatingLauncher:hover {
+  transform: translateY(-2px);
+  background: var(--cobalt);
+}
+
+.launcherSealDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5c88e8;
+  box-shadow: 0 0 8px #5c88e8;
+}
+
+.floatingPanel {
+  width: min(370px, calc(100vw - 2rem));
+  background: var(--bg-linen);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 22px 54px rgba(15, 23, 38, 0.24);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.floatingHeader {
+  padding: 0.9rem 1rem;
+  background: #172133;
+  color: #fbfbf8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.floatingEyebrow {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-letter-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #9bb8f5;
+}
+
+.floatingTitle {
+  margin: 0;
+  font-family: var(--font-letter-serif), Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.floatingMinimizeBtn {
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 251, 248, 0.22);
+  background: transparent;
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.floatingMinimizeBtn:hover {
+  background: rgba(251, 251, 248, 0.12);
+}
+
+.floatingThread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  max-height: 270px;
+  overflow-y: auto;
+  background: var(--bg-linen);
+}
+
+.floatingQuickRow {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 0.9rem 0.6rem;
+}
+
+.floatingQuickChip {
+  padding: 0.26rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-cream-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.floatingQuickChip:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
+.floatingForm {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+
+.floatingInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.72rem;
+  border-radius: 7px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-linen);
+  color: var(--ink-primary);
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.82rem;
+}
+
+.floatingInput:focus {
+  outline: 2px solid rgba(43, 80, 170, 0.28);
+  border-color: var(--cobalt);
+}
+
+.floatingSubmitBtn {
+  padding: 0.5rem 0.85rem;
+  border-radius: 7px;
+  border: none;
+  background: var(--cobalt);
+  color: #fbfbf8;
+  font-family: var(--font-letter-sans), system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.floatingSubmitBtn:hover {
+  background: var(--cobalt-hover);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-first)
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .dateStamp {
+    display: inline-block;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr 224px;
+    gap: 2.25rem;
+  }
+
+  .portraitPlate {
+    max-width: none;
+  }
+
+  .webglStage {
+    height: 520px;
+  }
+
+  .webglHint {
+    display: inline-block;
+  }
+
+  .waxSealBtn {
+    width: 126px;
+    height: 126px;
+  }
+
+  .waxSealMonogram {
+    font-size: 1.2rem;
+  }
+
+  .waxSealTitle {
+    font-size: 0.68rem;
+  }
+
+  .webglBlurbBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .careerRow {
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .psLanes {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .modalPair {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 860px) {
+  .main {
+    padding: 3.5rem 1.5rem 6rem;
+  }
+
+  .webglBreakout {
+    width: calc(100% + 80px);
+    margin-left: -40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waxSealPulsing {
+    animation: none;
+  }
+}

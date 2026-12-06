@@ -1,0 +1,1756 @@
+/* ==========================================================================
+   Option 07 · Evening Salon
+   Warm Dark Mode — Espresso Charcoal, Warm Walnut, Candlelight Cream, Antique Gold
+   Zero cold pitch-black. 100% scoped, mobile-first, zero horizontal overflow.
+   ========================================================================== */
+
+.salonRoot {
+  --bg-espresso: #1a1816;
+  --bg-walnut: #2c2824;
+  --bg-walnut-deep: #221e1b;
+  --bg-stage-start: #12100e;
+  --bg-stage-end: #1e1a16;
+  --ink-cream: #f4efe6;
+  --ink-parchment: #cec4b6;
+  --ink-brass: #9e9180;
+  --gold-antique: #c89d5c;
+  --gold-bright: #d9b06c;
+  --gold-soft: rgba(217, 176, 108, 0.16);
+  --hairline: rgba(217, 176, 108, 0.18);
+  --hairline-strong: rgba(217, 176, 108, 0.36);
+
+  min-height: 100vh;
+  background-color: var(--bg-espresso);
+  background-image:
+    radial-gradient(
+      900px 520px at 78% 6%,
+      rgba(200, 157, 92, 0.08),
+      transparent 65%
+    ),
+    radial-gradient(
+      760px 520px at 14% 44%,
+      rgba(217, 176, 108, 0.045),
+      transparent 70%
+    );
+  color: var(--ink-cream);
+  font-family: var(--font-salon-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline Scroll Progress */
+.progressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(244, 239, 230, 0.06);
+  z-index: 90;
+  pointer-events: none;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold-antique), var(--gold-bright));
+  transition: transform 0.08s linear;
+}
+
+/* Top Lab Switcher Bar */
+.labBar {
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(26, 24, 22, 0.92);
+}
+
+.labBarInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-brass);
+}
+
+.labBack {
+  color: var(--ink-parchment);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.labBack:hover,
+.labBack:focus-visible {
+  color: var(--gold-bright);
+}
+
+.labMeta {
+  color: var(--gold-antique);
+}
+
+/* Sticky Salon Header */
+.headerWrap {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(26, 24, 22, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.navInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.95rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark {
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-cream);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLinks {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navLink {
+  font-size: 0.86rem;
+  color: var(--ink-parchment);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--gold-bright);
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.navLinkGold {
+  font-size: 0.86rem;
+  color: var(--gold-bright);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.18s ease;
+}
+
+.navLinkGold:hover,
+.navLinkGold:focus-visible {
+  opacity: 0.82;
+}
+
+.projectsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.44rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-walnut);
+  color: var(--ink-cream);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.projectsBtn:hover,
+.projectsBtn:focus-visible {
+  border-color: var(--gold-bright);
+  background: #352f29;
+}
+
+.monoBadge {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--gold-bright);
+  padding: 0.06rem 0.36rem;
+  border-radius: 999px;
+  background: rgba(217, 176, 108, 0.14);
+}
+
+/* Main Container */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+/* Intimate Warm-Dark Salon Hero */
+.heroSplit {
+  padding: 3rem 0 3.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.heroCopy {
+  max-width: 580px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.15rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.candleDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(217, 176, 108, 0.85);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: clamp(2.45rem, 6vw, 4.15rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink-cream);
+}
+
+.heroItalic {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.heroLead {
+  margin: 0 0 1.85rem;
+  font-size: clamp(1rem, 2.2vw, 1.16rem);
+  color: var(--ink-parchment);
+  max-width: 48ch;
+  line-height: 1.65;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: linear-gradient(135deg, #d9b06c, #b98945);
+  color: #1a1816;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+.primaryBtn:hover,
+.primaryBtn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200, 157, 92, 0.28);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-walnut);
+  color: var(--ink-cream);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.secondaryBtn:hover,
+.secondaryBtn:focus-visible {
+  border-color: var(--gold-bright);
+  background: #36302a;
+}
+
+/* Portrait Figure */
+.portraitFigure {
+  margin: 0;
+  width: 100%;
+  max-width: 460px;
+  justify-self: start;
+}
+
+.portraitFrame {
+  padding: 0.75rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #2f2a25, #201c19);
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    0 24px 60px rgba(8, 6, 5, 0.55),
+    inset 0 1px 0 rgba(244, 239, 230, 0.08);
+}
+
+.portraitImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141210;
+}
+
+.portraitImage {
+  object-fit: cover;
+  filter: contrast(1.03) saturate(0.95);
+}
+
+.portraitVignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      transparent 48%,
+      rgba(18, 16, 14, 0.45) 100%
+    ),
+    linear-gradient(180deg, transparent 65%, rgba(18, 16, 14, 0.55) 100%);
+  pointer-events: none;
+}
+
+.portraitCaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-brass);
+  text-transform: uppercase;
+}
+
+/* Sections */
+.section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.sectionNoBorder {
+  padding: 3.75rem 0;
+}
+
+.sectionIntro {
+  max-width: 680px;
+  margin-bottom: 2.25rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.sectionKicker {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+.monoIndex {
+  font-family: var(--font-salon-mono), monospace;
+  color: var(--gold-bright);
+}
+
+.sectionThesis {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: clamp(1.85rem, 4.2vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink-cream);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: clamp(1.8rem, 3.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink-cream);
+}
+
+.sectionSub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-parchment);
+  max-width: 56ch;
+}
+
+.sectionNote {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-brass);
+}
+
+/* ==========================================================================
+   3D Candlelit Celestial Orrery WebGL Stage
+   ========================================================================== */
+
+.orreryStage {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 68vh, 660px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(217, 176, 108, 0.13) 0%,
+      rgba(30, 26, 22, 0.94) 44%,
+      var(--bg-stage-start) 100%
+    ),
+    linear-gradient(160deg, var(--bg-stage-start), var(--bg-stage-end));
+  box-shadow:
+    0 28px 70px rgba(8, 6, 5, 0.65),
+    inset 0 1px 0 rgba(244, 239, 230, 0.07);
+  user-select: none;
+}
+
+.orreryCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.orreryTopBar {
+  position: absolute;
+  top: 0.95rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.orreryTelemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(18, 16, 14, 0.72);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-parchment);
+  backdrop-filter: blur(8px);
+}
+
+.orreryDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(217, 176, 108, 0.9);
+}
+
+.orreryTopActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.orreryFilterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: rgba(200, 157, 92, 0.18);
+  color: var(--ink-cream);
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.orreryPauseBtn {
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(18, 16, 14, 0.72);
+  color: var(--ink-parchment);
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.orreryPauseBtn:hover,
+.orreryPauseBtn:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+/* Central Radiant Amber Record of Truth Sun */
+.sunButton {
+  position: absolute;
+  top: 48.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 45;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 224, 180, 0.65);
+  background: radial-gradient(
+    circle at 38% 34%,
+    #fff4d9 0%,
+    #e5bc74 36%,
+    #b67d36 74%,
+    #6e471c 100%
+  );
+  box-shadow:
+    0 0 36px rgba(217, 176, 108, 0.55),
+    0 0 84px rgba(200, 157, 92, 0.26),
+    inset 0 2px 10px rgba(255, 248, 228, 0.55);
+  color: #1c1610;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.6rem;
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.sunButton:hover,
+.sunButton:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 0 48px rgba(235, 194, 120, 0.72),
+    0 0 110px rgba(200, 157, 92, 0.36);
+}
+
+.sunHalo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(217, 176, 108, 0.42);
+  pointer-events: none;
+}
+
+.sunRing {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 230, 0.35);
+  pointer-events: none;
+}
+
+.sunButtonFlaring .sunRing {
+  animation: solarFlareRing 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes solarFlareRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+    border-color: rgba(255, 224, 152, 0.95);
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+    border-color: rgba(217, 176, 108, 0);
+  }
+}
+
+.sunKicker {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+  margin-bottom: 0.1rem;
+}
+
+.sunTitle {
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.sunHint {
+  margin-top: 0.22rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+/* Orbiting Project Markers */
+.orreryMarkersLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbitMarker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 176, 108, 0.34);
+  background: rgba(34, 30, 27, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-cream);
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(10, 8, 6, 0.45);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    opacity 0.22s ease,
+    box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.orbitMarkerFlagship {
+  border-color: rgba(217, 176, 108, 0.58);
+  background: rgba(44, 38, 32, 0.92);
+}
+
+.orbitMarker:hover,
+.orbitMarker:focus-visible {
+  border-color: var(--gold-bright);
+  background: rgba(54, 46, 37, 0.96);
+  box-shadow: 0 0 22px rgba(217, 176, 108, 0.3);
+}
+
+.orbitMarkerSelected {
+  border-color: var(--gold-bright);
+  background: linear-gradient(
+    135deg,
+    rgba(217, 176, 108, 0.95),
+    rgba(190, 142, 74, 0.95)
+  );
+  color: #1a1816;
+  box-shadow: 0 0 28px rgba(217, 176, 108, 0.55);
+}
+
+.orbitMarkerSelected .orbitMarkerIndex {
+  color: #2b2116;
+}
+
+.orbitMarkerSelected .orbitMarkerDot {
+  background: #1a1816;
+  box-shadow: none;
+}
+
+.orbitMarkerDimmed {
+  opacity: 0.26;
+}
+
+.orbitMarkerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(217, 176, 108, 0.85);
+  flex-shrink: 0;
+}
+
+.orbitMarkerIndex {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.66rem;
+  color: var(--gold-bright);
+}
+
+.orbitMarkerLabel {
+  letter-spacing: 0.01em;
+}
+
+/* Sleek Compact Candlelit-Glass Blurb Bar inside WebGL Viewport */
+.blurbBar {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 176, 108, 0.42);
+  background: rgba(30, 26, 22, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 42px rgba(8, 6, 5, 0.65),
+    inset 0 1px 0 rgba(244, 239, 230, 0.09);
+}
+
+.blurbMeta {
+  min-width: 0;
+}
+
+.blurbBadge {
+  display: block;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.2rem;
+}
+
+.blurbTitle {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--ink-cream);
+  line-height: 1.2;
+}
+
+.blurbSummary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-parchment);
+  line-height: 1.45;
+}
+
+.blurbActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.blurbPrimaryBtn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: var(--gold-bright);
+  color: #1a1816;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blurbSecondaryBtn {
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(44, 40, 36, 0.9);
+  color: var(--ink-cream);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.blurbSecondaryBtn:hover,
+.blurbSecondaryBtn:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.blurbCloseBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-parchment);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blurbCloseBtn:hover,
+.blurbCloseBtn:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--ink-cream);
+}
+
+.orreryFooterHint {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.95rem;
+  z-index: 35;
+  text-align: center;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-brass);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Gilded Dark-Mode Epigraphs (Quotes)
+   ========================================================================== */
+
+.epigraph {
+  margin: 0;
+  padding: 3.4rem 1rem;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(217, 176, 108, 0.055),
+    transparent 70%
+  );
+}
+
+.epigraphOrnament {
+  color: var(--gold-antique);
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.epigraphQuote {
+  margin: 0;
+  max-width: 36ch;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 3.1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink-cream);
+}
+
+.epigraphCite {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+/* ==========================================================================
+   02 · Dark-Walnut Hairline Capability Ledger
+   ========================================================================== */
+
+.ledgerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline);
+  background: var(--bg-walnut-deep);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ledgerItem {
+  text-align: left;
+  padding: 1.65rem 1.5rem;
+  border: 0;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-cream);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ledgerItem:hover,
+.ledgerItem:focus-visible {
+  background: rgba(217, 176, 108, 0.07);
+}
+
+.ledgerItemActive {
+  background: rgba(217, 176, 108, 0.13);
+  box-shadow: inset 0 0 0 1px var(--gold-bright);
+}
+
+.ledgerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.72rem;
+}
+
+.ledgerCount {
+  color: var(--ink-brass);
+  letter-spacing: 0.04em;
+}
+
+.ledgerTitle {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--ink-cream);
+}
+
+.ledgerSummary {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-parchment);
+}
+
+/* ==========================================================================
+   03 · About & Career Timeline
+   ========================================================================== */
+
+.bioGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.bioCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.bioLead {
+  margin: 0;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: clamp(1.28rem, 2.5vw, 1.55rem);
+  line-height: 1.42;
+  color: var(--ink-cream);
+}
+
+.bioBody {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-parchment);
+  line-height: 1.7;
+}
+
+.bioStrong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.timelineList {
+  border-top: 1px solid var(--hairline);
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.timelinePeriod {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  padding-top: 0.2rem;
+}
+
+.timelineRole {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--ink-cream);
+}
+
+.timelineDetail {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-parchment);
+}
+
+/* ==========================================================================
+   04 · Looking For Lanes
+   ========================================================================== */
+
+.lanesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.laneCard {
+  padding: 1.85rem;
+  border-radius: 16px;
+  background: var(--bg-walnut);
+  border: 1px solid var(--hairline);
+}
+
+.laneTag {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.laneTitle {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--ink-cream);
+}
+
+.laneText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-parchment);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Succinct #contact Embedded Record of Truth Chat
+   ========================================================================== */
+
+.embeddedChatBox {
+  padding: 1.65rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #2b2622, #211d1a);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 20px 52px rgba(8, 6, 5, 0.45);
+}
+
+.embeddedChatTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.embeddedChatTitle {
+  margin: 0;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  font-weight: 400;
+  color: var(--ink-cream);
+}
+
+.emailLink {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--gold-bright);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 176, 108, 0.45);
+  padding-bottom: 0.15rem;
+}
+
+.emailLink:hover,
+.emailLink:focus-visible {
+  color: var(--ink-cream);
+  border-bottom-color: var(--ink-cream);
+}
+
+.embeddedChatThread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: rgba(18, 16, 14, 0.55);
+  border: 1px solid var(--hairline);
+}
+
+.bubbleBot {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--bg-walnut);
+  border: 1px solid var(--hairline);
+  color: var(--ink-cream);
+  font-size: 0.9rem;
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  max-width: 84%;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px 12px 4px 12px;
+  background: rgba(217, 176, 108, 0.18);
+  border: 1px solid rgba(217, 176, 108, 0.42);
+  color: var(--ink-cream);
+  font-size: 0.9rem;
+}
+
+.bubbleText {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.bubbleActionLink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.chatChip {
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(44, 40, 36, 0.8);
+  color: var(--ink-parchment);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.chatChip:hover,
+.chatChip:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.inlineForm {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.inlineInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.78rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(18, 16, 14, 0.78);
+  color: var(--ink-cream);
+  font-size: 0.92rem;
+}
+
+.inlineInput::placeholder {
+  color: var(--ink-brass);
+}
+
+.inlineInput:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+}
+
+.inlineSubmit {
+  padding: 0.78rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--gold-bright);
+  background: var(--gold-bright);
+  color: #1a1816;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Footer Colophon
+   ========================================================================== */
+
+.footer {
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-brass);
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.footerLink,
+.footerLinkBtn {
+  color: var(--ink-parchment);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.footerLink:hover,
+.footerLinkBtn:hover {
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   Overlays, Projects Drawer, Salon Modal, Pitch Modal
+   ========================================================================== */
+
+.overlayBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 10, 8, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.projectsDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background: #221e1b;
+  border-left: 1px solid var(--hairline-strong);
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.drawerHeader,
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawerKicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+}
+
+.drawerTitle,
+.modalTitle {
+  margin: 0;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--ink-cream);
+  line-height: 1.15;
+}
+
+.modalRole {
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-brass);
+}
+
+.iconCloseBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-walnut);
+  color: var(--ink-cream);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconCloseBtn:hover,
+.iconCloseBtn:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.drawerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.drawerItem {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--bg-walnut);
+  border: 1px solid var(--hairline);
+}
+
+.drawerItemHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.68rem;
+}
+
+.drawerItemMeta {
+  color: var(--ink-brass);
+}
+
+.drawerItemTitle {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--ink-cream);
+}
+
+.drawerItemSub {
+  font-family: var(--font-salon-sans), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--ink-parchment);
+}
+
+.drawerItemSummary {
+  margin: 0 0 0.7rem;
+  font-size: 0.84rem;
+  color: var(--ink-parchment);
+}
+
+.drawerItemActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.drawerActionBtn {
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-cream);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.drawerActionLink {
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+/* Salon Project Modal */
+.salonModal {
+  width: min(680px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: #231f1b;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 28px 70px rgba(6, 5, 4, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.modalPanel,
+.modalOutcome {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--bg-walnut);
+  border: 1px solid var(--hairline);
+}
+
+.modalLabel {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.modalBody {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-parchment);
+  line-height: 1.6;
+}
+
+.modalLoop {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.modalLoopTag {
+  display: block;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  margin-bottom: 0.2rem;
+}
+
+.modalLoopText {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-parchment);
+}
+
+.modalFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.pitchPre {
+  margin: 0;
+  padding: 1.15rem;
+  border-radius: 12px;
+  background: rgba(18, 16, 14, 0.72);
+  border: 1px solid var(--hairline);
+  color: var(--ink-cream);
+  font-family: var(--font-salon-sans), sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   Self-Contained Hideable Floating Record of Truth Chat Drawer
+   ========================================================================== */
+
+.floatingWrap {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 85;
+  max-width: calc(100vw - 2.2rem);
+}
+
+.floatingTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: rgba(34, 30, 27, 0.94);
+  backdrop-filter: blur(12px);
+  color: var(--ink-cream);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    0 14px 36px rgba(8, 6, 5, 0.6),
+    0 0 22px rgba(217, 176, 108, 0.22);
+  transition: transform 0.18s ease;
+}
+
+.floatingTrigger:hover,
+.floatingTrigger:focus-visible {
+  transform: translateY(-2px);
+}
+
+.floatingDrawer {
+  width: min(380px, calc(100vw - 2rem));
+  border-radius: 18px;
+  background: #231f1b;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 26px 64px rgba(6, 5, 4, 0.78);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.floatingHeader {
+  padding: 0.95rem 1.05rem;
+  border-bottom: 1px solid var(--hairline);
+  background: #2a2520;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.floatingKicker {
+  margin: 0 0 0.12rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-salon-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.floatingTitle {
+  margin: 0;
+  font-family: var(--font-salon-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink-cream);
+}
+
+.floatingThread {
+  padding: 0.9rem;
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: rgba(18, 16, 14, 0.55);
+}
+
+.floatingChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem 0.25rem;
+}
+
+.chatChipSmall {
+  padding: 0.28rem 0.64rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-walnut);
+  color: var(--ink-parchment);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.chatChipSmall:hover,
+.chatChipSmall:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.floatingForm {
+  padding: 0.65rem 0.9rem 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.floatingInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(18, 16, 14, 0.8);
+  color: var(--ink-cream);
+  font-size: 0.85rem;
+}
+
+.floatingInput:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+}
+
+.floatingSubmit {
+  padding: 0.62rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--gold-bright);
+  background: var(--gold-bright);
+  color: #1a1816;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-First)
+   ========================================================================== */
+
+@media (min-width: 680px) {
+  .ledgerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lanesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modalGrid,
+  .modalLoop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blurbBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sunButton {
+    width: 132px;
+    height: 132px;
+  }
+
+  .sunTitle {
+    font-size: 0.98rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .navLinks {
+    display: flex;
+  }
+
+  .heroSplit {
+    padding: 4.5rem 0 5rem;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+  }
+
+  .portraitFigure {
+    justify-self: end;
+  }
+
+  .bioGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+  }
+
+  .embeddedChatBox {
+    padding: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunButtonFlaring .sunRing {
+    animation: none;
+  }
+
+  .progressFill,
+  .primaryBtn,
+  .floatingTrigger {
+    transition: none;
+  }
+}

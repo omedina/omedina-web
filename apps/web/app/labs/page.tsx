@@ -31,7 +31,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "02-quiet-studio",
     title: "Quiet Studio",
     vibe: "Gallery minimalism with Swiss warmth. Crisp alabaster, modern humanist sans, forest-sage accent, and effortless recruiter scan.",
-    status: "planned",
+    status: "live",
     palette: ["#FAFAFA", "#111111", "#2E5A44", "#F1F2F0"],
   },
   {
@@ -39,7 +39,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "03-personal-letter",
     title: "Personal Letter",
     vibe: "Intimate single-column reading rhythm. Soft linen, midnight navy ink, inline links, and conversational warmth.",
-    status: "planned",
+    status: "live",
     palette: ["#FBFBF8", "#172133", "#2B50AA", "#EFECE4"],
   },
   {
@@ -47,7 +47,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "04-archival-index",
     title: "Archival Index",
     vibe: "Museum-catalogue clarity. Numbered work entries, crisp hairline rules, generous margins, and quiet intellectual authority.",
-    status: "planned",
+    status: "live",
     palette: ["#F5F5F2", "#181818", "#7A5C3E", "#DDDAD2"],
   },
   {
@@ -55,7 +55,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "05-coastal-calm",
     title: "Coastal Calm",
     vibe: "Sunlit, airy, and unhurried. Soft sand, sea-glass slate, muted ocean blue, and generous open breathing room.",
-    status: "planned",
+    status: "live",
     palette: ["#F8F9FA", "#1B2A38", "#3B6E8C", "#E8EEF2"],
   },
   {
@@ -63,7 +63,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "06-botanical-craft",
     title: "Botanical Craft",
     vibe: "Organic and grounded. Soft sage-tinted paper, deep olive ink, warm clay accents, and tactile story panels.",
-    status: "planned",
+    status: "live",
     palette: ["#F4F6F1", "#1E281F", "#9E5B40", "#E2E7DC"],
   },
   {
@@ -71,7 +71,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "07-evening-salon",
     title: "Evening Salon",
     vibe: "Warm dark mode — never cold pitch-black. Deep espresso charcoal, warm cream typography, and soft antique gold highlights.",
-    status: "planned",
+    status: "live",
     palette: ["#1A1816", "#F4EFE6", "#C89D5C", "#2C2824"],
   },
   {
@@ -79,7 +79,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "08-civic-modern",
     title: "Civic Modern",
     vibe: "Confident editorial grid with clear chapter dividers, warm stone panels, and executive leadership presence.",
-    status: "planned",
+    status: "live",
     palette: ["#FFFFFF", "#161616", "#8B2635", "#F2EFEA"],
   },
   {
@@ -87,7 +87,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "09-studio-notebook",
     title: "Studio Notebook",
     vibe: "Tactile and personal. Subtle margin notes, warm graphite ink, pull-quotes, and candid behind-the-work stories.",
-    status: "planned",
+    status: "live",
     palette: ["#FAF8F3", "#262523", "#4A6B5D", "#E8E3D9"],
   },
   {
@@ -95,7 +95,7 @@ const LAB_OPTIONS: LabOption[] = [
     slug: "10-split-portrait",
     title: "Split Portrait",
     vibe: "Human-first asymmetric split layout pairing a grounded personal introduction on the left with scrollable stories on the right.",
-    status: "planned",
+    status: "live",
     palette: ["#F6F3EE", "#201E1B", "#6B4E3D", "#EAE3D7"],
   },
 ];
