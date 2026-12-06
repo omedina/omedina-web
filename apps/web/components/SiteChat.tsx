@@ -1,12 +1,13 @@
 "use client";
 
 import type { CSSProperties, FormEvent } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./site-chat.module.css";
 import {
   DEFAULT_CHAT_PROMPTS,
   INITIAL_GREETING,
   getMockReply,
+  type ChatAction,
   type ChatMessage,
   type ChatPrompt,
 } from "./site-chat-replies";
@@ -25,6 +26,17 @@ export interface SiteChatTheme {
   sans?: string;
 }
 
+export interface ExternalChatPrompt {
+  id: number;
+  prompt: string;
+  contextLabel?: string;
+}
+
+export interface ResolvedChatReply {
+  text: string;
+  action?: ChatAction;
+}
+
 export interface SiteChatProps {
   title?: string;
   launcherLabel?: string;
@@ -33,6 +45,9 @@ export interface SiteChatProps {
   prompts?: ChatPrompt[];
   defaultOpen?: boolean;
   theme?: SiteChatTheme;
+  externalPrompt?: ExternalChatPrompt | null;
+  onResolveReply?: (input: string) => ResolvedChatReply | null;
+  onChatAction?: (action: ChatAction) => void;
 }
 
 function buildThemeStyle(theme?: SiteChatTheme): CSSProperties | undefined {
@@ -60,10 +75,14 @@ export function SiteChat({
   prompts = DEFAULT_CHAT_PROMPTS,
   defaultOpen = false,
   theme,
+  externalPrompt = null,
+  onResolveReply,
+  onChatAction,
 }: SiteChatProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [draft, setDraft] = useState("");
   const [isReplying, setIsReplying] = useState(false);
+  const [activeContext, setActiveContext] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "greeting", role: "guide", text: greeting },
   ]);
@@ -71,6 +90,7 @@ export function SiteChat({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const threadEndRef = useRef<HTMLDivElement | null>(null);
   const replyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastExternalIdRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
@@ -79,6 +99,50 @@ export function SiteChat({
       }
     };
   }, []);
+
+  const sendMessage = useCallback(
+    (text: string) => {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      if (replyTimerRef.current) {
+        clearTimeout(replyTimerRef.current);
+      }
+
+      const visitorMessage: ChatMessage = {
+        id: `visitor-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        role: "visitor",
+        text: trimmed,
+      };
+
+      setMessages((prev) => [...prev, visitorMessage]);
+      setDraft("");
+      setIsReplying(true);
+
+      replyTimerRef.current = setTimeout(() => {
+        const customReply = onResolveReply ? onResolveReply(trimmed) : null;
+        const guideMessage: ChatMessage = {
+          id: `guide-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          role: "guide",
+          text: customReply ? customReply.text : getMockReply(trimmed),
+          ...(customReply?.action ? { action: customReply.action } : {}),
+        };
+        setMessages((prev) => [...prev, guideMessage]);
+        setIsReplying(false);
+      }, 420);
+    },
+    [onResolveReply],
+  );
+
+  useEffect(() => {
+    if (!externalPrompt || externalPrompt.id === lastExternalIdRef.current) {
+      return;
+    }
+    lastExternalIdRef.current = externalPrompt.id;
+    setIsOpen(true);
+    setActiveContext(externalPrompt.contextLabel ?? null);
+    sendMessage(externalPrompt.prompt);
+  }, [externalPrompt, sendMessage]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -99,34 +163,11 @@ export function SiteChat({
     threadEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, isReplying, isOpen]);
 
-  const sendMessage = (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed || isReplying) return;
-
-    const visitorMessage: ChatMessage = {
-      id: `visitor-${Date.now()}`,
-      role: "visitor",
-      text: trimmed,
-    };
-
-    setMessages((prev) => [...prev, visitorMessage]);
-    setDraft("");
-    setIsReplying(true);
-
-    replyTimerRef.current = setTimeout(() => {
-      const guideMessage: ChatMessage = {
-        id: `guide-${Date.now()}`,
-        role: "guide",
-        text: getMockReply(trimmed),
-      };
-      setMessages((prev) => [...prev, guideMessage]);
-      setIsReplying(false);
-    }, 480);
-  };
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    sendMessage(draft);
+    if (!isReplying) {
+      sendMessage(draft);
+    }
   };
 
   const handleReset = () => {
@@ -135,6 +176,7 @@ export function SiteChat({
     }
     setIsReplying(false);
     setDraft("");
+    setActiveContext(null);
     setMessages([{ id: "greeting", role: "guide", text: greeting }]);
   };
 
@@ -183,6 +225,21 @@ export function SiteChat({
             </div>
           </header>
 
+          {activeContext && (
+            <div className={styles.contextBar}>
+              <span className={styles.contextLabel}>
+                Context: <strong>{activeContext}</strong>
+              </span>
+              <button
+                type="button"
+                className={styles.contextClear}
+                onClick={() => setActiveContext(null)}
+              >
+                Clear
+              </button>
+            </div>
+          )}
+
           <div className={styles.messages} aria-live="polite">
             {messages.map((message) => (
               <div
@@ -202,6 +259,15 @@ export function SiteChat({
                 >
                   {message.text}
                 </p>
+                {message.action && onChatAction && (
+                  <button
+                    type="button"
+                    className={styles.actionChip}
+                    onClick={() => onChatAction(message.action!)}
+                  >
+                    {message.action.label} &rarr;
+                  </button>
+                )}
               </div>
             ))}
 
@@ -244,7 +310,7 @@ export function SiteChat({
                 className={styles.input}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="Ask about roles, consulting, or work…"
+                placeholder="Ask about roles, projects, or advisory…"
                 aria-label="Ask a question"
               />
               <button

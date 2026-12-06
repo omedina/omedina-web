@@ -222,6 +222,68 @@
   border-radius: 14px 14px 4px 14px;
 }
 
+.actionChip {
+  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--chat-bg);
+  border: 1px solid var(--chat-accent);
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  font-family: var(--chat-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--chat-accent);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.actionChip:hover {
+  background-color: var(--chat-accent);
+  color: var(--chat-bg);
+}
+
+.actionChip:focus-visible {
+  outline: 2px solid var(--chat-accent);
+  outline-offset: 2px;
+}
+
+.contextBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 1.25rem;
+  background-color: var(--chat-bg);
+  border-bottom: 1px solid var(--chat-rule);
+  font-size: 0.72rem;
+  color: var(--chat-ink-muted);
+}
+
+.contextLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contextClear {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--chat-sans);
+  font-size: 0.72rem;
+  color: var(--chat-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.contextClear:hover {
+  text-decoration: underline;
+}
+
 /* Typing indicator */
 .typing {
   display: inline-flex;

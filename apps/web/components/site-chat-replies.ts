@@ -1,7 +1,14 @@
+export interface ChatAction {
+  label: string;
+  projectId?: string;
+  sectionId?: string;
+}
+
 export interface ChatMessage {
   id: string;
   role: "guide" | "visitor";
   text: string;
+  action?: ChatAction;
 }
 
 export interface ChatPrompt {
