@@ -17,43 +17,6 @@ interface SystemHubDiagramProps {
   onClearCapability?: () => void;
 }
 
-interface SpokeGeometry {
-  x: number;
-  y: number;
-  leftPct: string;
-  topPct: string;
-  outPath: string;
-  inPath: string;
-}
-
-const VIEW_SIZE = 480;
-const CENTER = 240;
-const ORBIT_RADIUS = 178;
-const AI_RING_RADIUS = 112;
-
-function getSpokeGeometry(index: number, total: number): SpokeGeometry {
-  const angleDeg = -90 + (360 / total) * index;
-  const rad = (angleDeg * Math.PI) / 180;
-  const x = CENTER + ORBIT_RADIUS * Math.cos(rad);
-  const y = CENTER + ORBIT_RADIUS * Math.sin(rad);
-
-  const midX = (CENTER + x) / 2;
-  const midY = (CENTER + y) / 2;
-  const perpX = -Math.sin(rad) * 18;
-  const perpY = Math.cos(rad) * 18;
-  const ctrlX = midX + perpX;
-  const ctrlY = midY + perpY;
-
-  return {
-    x,
-    y,
-    leftPct: `${((x / VIEW_SIZE) * 100).toFixed(2)}%`,
-    topPct: `${((y / VIEW_SIZE) * 100).toFixed(2)}%`,
-    outPath: `M ${CENTER} ${CENTER} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`,
-    inPath: `M ${x.toFixed(1)} ${y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${CENTER} ${CENTER}`,
-  };
-}
-
 const CENTER_PILLARS = [
   {
     label: "Living Specs",
@@ -71,6 +34,25 @@ const CENTER_PILLARS = [
   },
 ];
 
+// 4 rows aligned at 12.5%, 37.5%, 62.5%, 87.5% of viewBox height (400)
+const ROW_Y = [50, 150, 250, 350] as const;
+
+function buildCurvePaths(side: "left" | "right", rowIdx: number) {
+  const y = ROW_Y[rowIdx] ?? 200;
+  const cx = 300;
+  const cy = 200;
+  const endX = side === "left" ? 196 : 404;
+  const c1x = side === "left" ? 256 : 344;
+  const c2x = side === "left" ? 236 : 364;
+
+  return {
+    outPath: `M ${cx} ${cy} C ${c1x} ${cy}, ${c2x} ${y}, ${endX} ${y}`,
+    inPath: `M ${endX} ${y} C ${c2x} ${y}, ${c1x} ${cy}, ${cx} ${cy}`,
+    endX,
+    y,
+  };
+}
+
 export function SystemHubDiagram({
   highlightedCapability = null,
   onClearCapability,
@@ -79,11 +61,13 @@ export function SystemHubDiagram({
   const [flowMode, setFlowMode] = useState<FlowMode>("loop");
   const [isAutoCycling, setIsAutoCycling] = useState(true);
 
+  const leftProjects = PROJECTS.slice(0, 4);
+  const rightProjects = PROJECTS.slice(4, 8);
+
   const activeCapabilityObj = highlightedCapability
     ? (CAPABILITIES.find((c) => c.id === highlightedCapability) ?? null)
     : null;
 
-  // When a capability filter is selected from "What I do", snap to the first matching spoke
   useEffect(() => {
     if (!highlightedCapability) return;
     const firstMatchIdx = PROJECTS.findIndex((p) =>
@@ -123,9 +107,9 @@ export function SystemHubDiagram({
 
   return (
     <div className={styles.hubShell}>
-      {/* Left/Top: 3-Ring Animated Radial Architecture */}
-      <div className={styles.hubVisualPane}>
-        {/* Interactive Mode Switcher */}
+      {/* World-Class Architectural Constellation Stage */}
+      <div className={styles.hubStageCard}>
+        {/* Top Control Bar */}
         <div className={styles.hubStageHeader}>
           <div
             className={styles.hubModeTabs}
@@ -148,7 +132,7 @@ export function SystemHubDiagram({
               className={`${styles.hubModeBtn} ${flowMode === "out" ? styles.hubModeBtnActive : ""}`}
               onClick={() => setFlowMode("out")}
             >
-              Context out &rarr;
+              Context &rarr;
             </button>
             <button
               type="button"
@@ -157,7 +141,7 @@ export function SystemHubDiagram({
               className={`${styles.hubModeBtn} ${flowMode === "in" ? styles.hubModeBtnActive : ""}`}
               onClick={() => setFlowMode("in")}
             >
-              &larr; Learnings in
+              &larr; Learnings
             </button>
           </div>
 
@@ -193,133 +177,108 @@ export function SystemHubDiagram({
           </div>
         )}
 
+        {/* Constellation Canvas: 4 Left Project Nodes <-> Compact Core Wiki <-> 4 Right Project Nodes */}
         <div
-          className={styles.radialWrap}
-          aria-label="Interactive 3-ring architecture: Record of Truth at center, AI Thought Partner ring, and 8 project spokes"
+          className={styles.constellationWrap}
+          aria-label="Interactive architecture: Living Record of Truth at center feeding 8 projects"
         >
+          {/* Precision S-Curve SVG Traces */}
           <svg
-            className={styles.radialSvg}
-            viewBox={`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`}
+            className={styles.constellationSvg}
+            viewBox="0 0 600 400"
+            preserveAspectRatio="none"
             role="presentation"
             aria-hidden="true"
           >
             <defs>
-              <radialGradient id="hubCoreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#a85a3a" stopOpacity="0.2" />
+              <radialGradient id="coreHaloGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#a85a3a" stopOpacity="0.22" />
                 <stop offset="55%" stopColor="#a85a3a" stopOpacity="0.05" />
                 <stop offset="100%" stopColor="#a85a3a" stopOpacity="0" />
               </radialGradient>
-
               <filter
-                id="packetGlow"
-                x="-60%"
-                y="-60%"
-                width="220%"
-                height="220%"
+                id="traceGlow"
+                x="-40%"
+                y="-40%"
+                width="180%"
+                height="180%"
               >
-                <feGaussianBlur stdDeviation="2.4" result="blur" />
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
-
-              <path
-                id="aiRingTextPath"
-                d={`M ${CENTER}, ${CENTER - AI_RING_RADIUS} A ${AI_RING_RADIUS},${AI_RING_RADIUS} 0 1,1 ${CENTER - 0.1},${CENTER - AI_RING_RADIUS}`}
-              />
             </defs>
 
-            <circle cx={CENTER} cy={CENTER} r="168" fill="url(#hubCoreGlow)" />
+            {/* Warm ambient center glow */}
+            <ellipse cx="300" cy="200" rx="115" ry="125" fill="url(#coreHaloGrad)" />
 
-            <circle
-              cx={CENTER}
-              cy={CENTER}
-              r={ORBIT_RADIUS}
-              fill="none"
-              stroke="#d6ccbe"
+            {/* Subtle vertical axis & AI abstraction halo */}
+            <line
+              x1="300"
+              y1="20"
+              x2="300"
+              y2="380"
+              stroke="#e5ddd0"
               strokeWidth="1"
               strokeDasharray="2 6"
             />
 
-            <circle
-              cx={CENTER}
-              cy={CENTER}
-              r={AI_RING_RADIUS}
-              fill="rgba(168, 90, 58, 0.03)"
-              stroke="#cfa996"
-              strokeWidth="1"
-              strokeDasharray="6 6"
-              className={styles.aiRingSpin}
-            />
-
-            <text className={styles.aiRingLabel}>
-              <textPath href="#aiRingTextPath" startOffset="4%">
-                AI THOUGHT PARTNER &middot; UPKEEP &middot; SYNTHESIS &middot;
-                CONTEXT &middot;
-              </textPath>
-            </text>
-
-            {Array.from({ length: 24 }).map((_, i) => {
-              const rad = (i * 15 * Math.PI) / 180;
-              const isMajor = i % 6 === 0;
-              const r1 = ORBIT_RADIUS + 14;
-              const r2 = ORBIT_RADIUS + (isMajor ? 24 : 19);
-              return (
-                <line
-                  key={i}
-                  x1={CENTER + r1 * Math.cos(rad)}
-                  y1={CENTER + r1 * Math.sin(rad)}
-                  x2={CENTER + r2 * Math.cos(rad)}
-                  y2={CENTER + r2 * Math.sin(rad)}
-                  stroke={isMajor ? "#b9ae9e" : "#dcd3c6"}
-                  strokeWidth={isMajor ? "1.2" : "0.9"}
-                />
-              );
-            })}
-
             {PROJECTS.map((project, idx) => {
-              const geo = getSpokeGeometry(idx, PROJECTS.length);
+              const side = idx < 4 ? "left" : "right";
+              const rowIdx = idx < 4 ? idx : idx - 4;
+              const { outPath, inPath, endX, y } = buildCurvePaths(side, rowIdx);
               const matchesFilter =
                 !highlightedCapability ||
                 project.capabilities.includes(highlightedCapability);
               const isPrimary = selected === idx;
-              const isHighlighted =
-                isPrimary ||
-                selected === "center" ||
-                (Boolean(highlightedCapability) && matchesFilter);
-              const outId = `arc-out-${project.id}`;
-              const inId = `arc-in-${project.id}`;
+              const isAllLit = selected === "center";
+              const outId = `c-out-${project.id}`;
+              const inId = `c-in-${project.id}`;
 
               return (
-                <g key={project.id} opacity={matchesFilter ? 1 : 0.25}>
+                <g key={project.id} opacity={matchesFilter ? 1 : 0.2}>
+                  {/* Base curved fiber */}
                   <path
                     id={outId}
-                    d={geo.outPath}
+                    d={outPath}
                     fill="none"
                     stroke={
                       isPrimary
                         ? "#a85a3a"
-                        : isHighlighted
-                          ? "#c9967e"
-                          : "#d9d0c3"
+                        : isAllLit
+                          ? "#c68b70"
+                          : "#d9d0c2"
                     }
-                    strokeWidth={isPrimary ? "2.2" : isHighlighted ? "1.5" : "1"}
+                    strokeWidth={isPrimary ? "2.4" : isAllLit ? "1.5" : "1.15"}
+                    vectorEffect="non-scaling-stroke"
                     className={styles.spokeLine}
                   />
-                  <path id={inId} d={geo.inPath} fill="none" stroke="none" />
+                  <path id={inId} d={inPath} fill="none" stroke="none" />
 
+                  {/* Connection terminal dot at card edge */}
+                  <circle
+                    cx={endX}
+                    cy={y}
+                    r={isPrimary ? "3.5" : "2.2"}
+                    fill={isPrimary ? "#a85a3a" : "#c6bba9"}
+                  />
+
+                  {/* Animated flow dash on primary path */}
                   {isPrimary && (
                     <path
-                      d={flowMode === "in" ? geo.inPath : geo.outPath}
+                      d={flowMode === "in" ? inPath : outPath}
                       fill="none"
                       stroke={flowMode === "in" ? "#1f1d1a" : "#a85a3a"}
-                      strokeWidth="2.4"
-                      strokeDasharray="5 8"
+                      strokeWidth="2.5"
+                      strokeDasharray="6 9"
+                      vectorEffect="non-scaling-stroke"
                       className={styles.spokeFlow}
                     />
                   )}
 
+                  {/* Quiet ambient packets on inactive lines */}
                   {!isPrimary && matchesFilter && showOut && (
                     <circle r="2.2" fill="#a85a3a" opacity="0.45">
                       <animateMotion
@@ -332,30 +291,19 @@ export function SystemHubDiagram({
                     </circle>
                   )}
 
-                  {!isPrimary && matchesFilter && flowMode === "in" && (
-                    <circle r="2.2" fill="#1f1d1a" opacity="0.45">
-                      <animateMotion
-                        dur={`${4.0 + (idx % 3) * 0.9}s`}
-                        begin={`${idx * 0.35}s`}
-                        repeatCount="indefinite"
-                      >
-                        <mpath href={`#${inId}`} />
-                      </animateMotion>
-                    </circle>
-                  )}
-
+                  {/* Luminous glowing packets on active line */}
                   {isPrimary && showOut && (
-                    <circle r="4.6" fill="#a85a3a" filter="url(#packetGlow)">
-                      <animateMotion dur="1.8s" repeatCount="indefinite">
+                    <circle r="4.5" fill="#a85a3a" filter="url(#traceGlow)">
+                      <animateMotion dur="1.6s" repeatCount="indefinite">
                         <mpath href={`#${outId}`} />
                       </animateMotion>
                     </circle>
                   )}
                   {isPrimary && showIn && (
-                    <circle r="3.8" fill="#1f1d1a" filter="url(#packetGlow)">
+                    <circle r="3.6" fill="#1f1d1a" filter="url(#traceGlow)">
                       <animateMotion
-                        dur="1.8s"
-                        begin="0.9s"
+                        dur="1.6s"
+                        begin="0.8s"
                         repeatCount="indefinite"
                       >
                         <mpath href={`#${inId}`} />
@@ -367,74 +315,97 @@ export function SystemHubDiagram({
             })}
           </svg>
 
-          {/* Tappable Center Hub Medallion */}
-          <button
-            type="button"
-            className={`${styles.centerHub} ${selected === "center" ? styles.centerHubSelected : ""}`}
-            onClick={selectCenter}
-            aria-pressed={selected === "center"}
-            aria-label="Inspect the Center Record of Truth"
-          >
-            <span className={styles.centerHubPulse} aria-hidden="true" />
-            <span className={styles.centerHubEyebrow}>CORE · WIKI</span>
-            <strong className={styles.centerHubTitle}>Record of Truth</strong>
-            <span className={styles.centerHubSub}>Tap to inspect</span>
-          </button>
+          {/* 3-Column Interactive Grid: Left 4 Projects | Compact Core Wiki | Right 4 Projects */}
+          <div className={styles.constellationGrid}>
+            {/* Left Column (Projects 01-04) */}
+            <div className={styles.constellationCol}>
+              {leftProjects.map((project, idx) => {
+                const isPrimary = selected === idx;
+                const matchesFilter =
+                  !highlightedCapability ||
+                  project.capabilities.includes(highlightedCapability);
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    className={`${styles.projectNodeCard} ${isPrimary ? styles.projectNodeCardActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
+                    onClick={() => selectSpoke(idx)}
+                    onMouseEnter={() => {
+                      if (selected !== "center") selectSpoke(idx);
+                    }}
+                    aria-pressed={isPrimary}
+                  >
+                    <span className={styles.projectNodeTop}>
+                      <span className={styles.projectNodeIdx}>
+                        {project.index}
+                      </span>
+                      <span className={styles.projectNodeCat}>
+                        {project.category}
+                      </span>
+                    </span>
+                    <span className={styles.projectNodeName}>
+                      {project.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* 8 Interactive Project Spoke Nodes */}
-          {PROJECTS.map((project, idx) => {
-            const geo = getSpokeGeometry(idx, PROJECTS.length);
-            const matchesFilter =
-              !highlightedCapability ||
-              project.capabilities.includes(highlightedCapability);
-            const isPrimary = selected === idx;
-            return (
+            {/* Center Column: Compact Jewel-Like Record of Truth Core */}
+            <div className={styles.constellationCenterCol}>
               <button
-                key={project.id}
                 type="button"
-                className={`${styles.spokeNode} ${isPrimary ? styles.spokeNodeActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
-                style={{ left: geo.leftPct, top: geo.topPct }}
-                onClick={() => selectSpoke(idx)}
-                onMouseEnter={() => {
-                  if (selected !== "center") selectSpoke(idx);
-                }}
-                aria-pressed={isPrimary}
-                aria-label={`Project ${project.index}: ${project.title}`}
+                className={`${styles.coreJewel} ${selected === "center" ? styles.coreJewelActive : ""}`}
+                onClick={selectCenter}
+                aria-pressed={selected === "center"}
+                aria-label="Inspect the Center Record of Truth"
               >
-                <span className={styles.spokeIdx}>{project.index}</span>
-                <span className={styles.spokeLabel}>{project.shortLabel}</span>
+                <span className={styles.coreRingOuter} aria-hidden="true" />
+                <span className={styles.coreRingInner} aria-hidden="true" />
+                <span className={styles.coreMicro}>WIKI</span>
+                <strong className={styles.coreName}>Truth</strong>
               </button>
-            );
-          })}
+              <span className={styles.coreCaption}>AI Context Layer</span>
+            </div>
+
+            {/* Right Column (Projects 05-08) */}
+            <div className={styles.constellationCol}>
+              {rightProjects.map((project, offset) => {
+                const idx = offset + 4;
+                const isPrimary = selected === idx;
+                const matchesFilter =
+                  !highlightedCapability ||
+                  project.capabilities.includes(highlightedCapability);
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    className={`${styles.projectNodeCard} ${styles.projectNodeCardRight} ${isPrimary ? styles.projectNodeCardActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
+                    onClick={() => selectSpoke(idx)}
+                    onMouseEnter={() => {
+                      if (selected !== "center") selectSpoke(idx);
+                    }}
+                    aria-pressed={isPrimary}
+                  >
+                    <span className={styles.projectNodeTop}>
+                      <span className={styles.projectNodeIdx}>
+                        {project.index}
+                      </span>
+                      <span className={styles.projectNodeCat}>
+                        {project.category}
+                      </span>
+                    </span>
+                    <span className={styles.projectNodeName}>
+                      {project.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* Mobile Scrollable Project-Name Strip (makes all 8 names immediately scannable on iPhone) */}
-        <div
-          className={styles.mobileSpokeStrip}
-          role="tablist"
-          aria-label="Select project spoke"
-        >
-          {PROJECTS.map((project, idx) => {
-            const isPrimary = selected === idx;
-            const matchesFilter =
-              !highlightedCapability ||
-              project.capabilities.includes(highlightedCapability);
-            return (
-              <button
-                key={project.id}
-                type="button"
-                role="tab"
-                aria-selected={isPrimary}
-                className={`${styles.mobileStripPill} ${isPrimary ? styles.mobileStripPillActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
-                onClick={() => selectSpoke(idx)}
-              >
-                <span className={styles.spokeIdx}>{project.index}</span>
-                <span>{project.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-
+        {/* Clean Legend */}
         <div className={styles.hubLegend} aria-hidden="true">
           <span className={styles.legendItem}>
             <span className={styles.legendDotOut} />
@@ -444,11 +415,11 @@ export function SystemHubDiagram({
             <span className={styles.legendDotIn} />
             Learnings back
           </span>
-          <span className={styles.legendHint}>Tap center or any spoke</span>
+          <span className={styles.legendHint}>Tap any project or core</span>
         </div>
       </div>
 
-      {/* Right/Bottom: Live Informational Inspector Card (No modal — direct link to dedicated project page) */}
+      {/* Bottom/Right: Live Informational Readout Panel */}
       {selected === "center" ? (
         <div className={styles.hubDetailCard}>
           <div className={styles.hubDetailMeta}>
@@ -474,7 +445,7 @@ export function SystemHubDiagram({
       ) : activeProject ? (
         <div className={styles.hubDetailCard}>
           <div className={styles.hubDetailMeta}>
-            <span className={styles.monoIndex}>SPOKE {activeProject.index}</span>
+            <span className={styles.monoIndex}>PROJECT {activeProject.index}</span>
             <span className={styles.spreadCategory}>
               {activeProject.category}
             </span>
