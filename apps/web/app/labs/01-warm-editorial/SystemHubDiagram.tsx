@@ -10,28 +10,49 @@ import {
 } from "./projects-data";
 import styles from "./warm-editorial.module.css";
 
-type FlowMode = "loop" | "out" | "in";
-
 interface SystemHubDiagramProps {
   highlightedCapability?: CapabilityId | null;
   onClearCapability?: () => void;
 }
 
-const ROW_Y = [50, 150, 250, 350] as const;
+const CENTER_PILLARS = [
+  {
+    label: "Always current",
+    detail:
+      "AI updates the notes as work happens, so nothing ever goes stale.",
+  },
+  {
+    label: "Every call recorded",
+    detail:
+      "Decisions and trade-offs live in one place—no repeating old conversations.",
+  },
+  {
+    label: "Every build compounds",
+    detail:
+      "Patterns from earlier projects feed straight into whatever comes next.",
+  },
+];
 
-function buildCurvePaths(side: "left" | "right", rowIdx: number) {
-  const y = ROW_Y[rowIdx] ?? 200;
+// Graceful organic orbital coordinates (bowed gently so left/right projects feel airy & balanced)
+const NODE_POSITIONS = [
+  { x: 138, y: 68, side: "left" as const },
+  { x: 96, y: 156, side: "left" as const },
+  { x: 96, y: 264, side: "left" as const },
+  { x: 138, y: 352, side: "left" as const },
+  { x: 462, y: 68, side: "right" as const },
+  { x: 504, y: 156, side: "right" as const },
+  { x: 504, y: 264, side: "right" as const },
+  { x: 462, y: 352, side: "right" as const },
+];
+
+function buildOrganicCurve(x: number, y: number, side: "left" | "right") {
   const cx = 300;
-  const cy = 200;
-  const endX = side === "left" ? 196 : 404;
-  const c1x = side === "left" ? 256 : 344;
-  const c2x = side === "left" ? 236 : 364;
-
+  const cy = 210;
+  const pullX = side === "left" ? cx - 64 : cx + 64;
+  const midY = cy + (y - cy) * 0.42;
   return {
-    outPath: `M ${cx} ${cy} C ${c1x} ${cy}, ${c2x} ${y}, ${endX} ${y}`,
-    inPath: `M ${endX} ${y} C ${c2x} ${y}, ${c1x} ${cy}, ${cx} ${cy}`,
-    endX,
-    y,
+    outPath: `M ${cx} ${cy} Q ${pullX} ${midY} ${x} ${y}`,
+    inPath: `M ${x} ${y} Q ${pullX} ${midY} ${cx} ${cy}`,
   };
 }
 
@@ -39,12 +60,10 @@ export function SystemHubDiagram({
   highlightedCapability = null,
   onClearCapability,
 }: SystemHubDiagramProps) {
-  const [selected, setSelected] = useState<"center" | number>(0);
-  const [flowMode, setFlowMode] = useState<FlowMode>("loop");
-  const [isAutoCycling, setIsAutoCycling] = useState(true);
-
-  const leftProjects = PROJECTS.slice(0, 4);
-  const rightProjects = PROJECTS.slice(4, 8);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [modalTarget, setModalTarget] = useState<"center" | ProjectItem | null>(
+    null,
+  );
 
   const activeCapabilityObj = highlightedCapability
     ? (CAPABILITIES.find((c) => c.id === highlightedCapability) ?? null)
@@ -56,358 +75,352 @@ export function SystemHubDiagram({
       p.capabilities.includes(highlightedCapability),
     );
     if (firstMatchIdx >= 0) {
-      setSelected(firstMatchIdx);
-      setIsAutoCycling(false);
+      setActiveIdx(firstMatchIdx);
     }
   }, [highlightedCapability]);
 
   useEffect(() => {
-    if (!isAutoCycling || selected === "center" || highlightedCapability) return;
+    if (modalTarget || highlightedCapability) return;
     const timer = setInterval(() => {
-      setSelected((prev) =>
-        typeof prev === "number" ? (prev + 1) % PROJECTS.length : 0,
-      );
-    }, 3800);
+      setActiveIdx((prev) => (prev + 1) % PROJECTS.length);
+    }, 4200);
     return () => clearInterval(timer);
-  }, [isAutoCycling, selected, highlightedCapability]);
+  }, [modalTarget, highlightedCapability]);
 
-  const activeProject: ProjectItem | null =
-    typeof selected === "number" ? (PROJECTS[selected] ?? PROJECTS[0]!) : null;
+  useEffect(() => {
+    if (!modalTarget) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setModalTarget(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalTarget]);
 
-  const selectSpoke = (idx: number) => {
-    setIsAutoCycling(false);
-    setSelected(idx);
-  };
-
-  const selectCenter = () => {
-    setIsAutoCycling(false);
-    setSelected("center");
-  };
-
-  const showOut = flowMode === "loop" || flowMode === "out";
-  const showIn = flowMode === "loop" || flowMode === "in";
+  const leftProjects = PROJECTS.slice(0, 4);
+  const rightProjects = PROJECTS.slice(4, 8);
 
   return (
-    <div className={styles.hubStageCard}>
-      {/* Top Control Bar */}
-      <div className={styles.hubStageHeader}>
-        <div
-          className={styles.hubModeTabs}
-          role="tablist"
-          aria-label="Diagram flow mode"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={flowMode === "loop"}
-            className={`${styles.hubModeBtn} ${flowMode === "loop" ? styles.hubModeBtnActive : ""}`}
-            onClick={() => setFlowMode("loop")}
-          >
-            Full loop
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={flowMode === "out"}
-            className={`${styles.hubModeBtn} ${flowMode === "out" ? styles.hubModeBtnActive : ""}`}
-            onClick={() => setFlowMode("out")}
-          >
-            Context &rarr;
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={flowMode === "in"}
-            className={`${styles.hubModeBtn} ${flowMode === "in" ? styles.hubModeBtnActive : ""}`}
-            onClick={() => setFlowMode("in")}
-          >
-            &larr; Learnings
-          </button>
-        </div>
-
-        <button
-          type="button"
-          className={styles.hubCycleBtn}
-          onClick={() => {
-            if (selected === "center") setSelected(0);
-            if (highlightedCapability && onClearCapability) {
-              onClearCapability();
-            }
-            setIsAutoCycling((prev) => !prev);
-          }}
-        >
-          {isAutoCycling && selected !== "center" && !highlightedCapability
-            ? "Pause"
-            : "Auto"}
-        </button>
-      </div>
-
-      {activeCapabilityObj && onClearCapability && (
-        <div className={styles.hubFilterRow}>
-          <span>
-            Highlighting: <strong>{activeCapabilityObj.title}</strong>
-          </span>
-          <button
-            type="button"
-            className={styles.filterClearBtn}
-            onClick={onClearCapability}
-          >
-            Show all
-          </button>
-        </div>
-      )}
-
-      {/* Full-Width Constellation Canvas */}
-      <div
-        className={styles.constellationWrap}
-        aria-label="Interactive architecture: Living Record of Truth at center feeding 8 projects"
-      >
-        <svg
-          className={styles.constellationSvg}
-          viewBox="0 0 600 400"
-          preserveAspectRatio="none"
-          role="presentation"
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient id="coreHaloGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#a85a3a" stopOpacity="0.22" />
-              <stop offset="55%" stopColor="#a85a3a" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#a85a3a" stopOpacity="0" />
-            </radialGradient>
-            <filter
-              id="traceGlow"
-              x="-40%"
-              y="-40%"
-              width="180%"
-              height="180%"
-            >
-              <feGaussianBlur stdDeviation="2.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <ellipse
-            cx="300"
-            cy="200"
-            rx="115"
-            ry="125"
-            fill="url(#coreHaloGrad)"
-          />
-
-          <line
-            x1="300"
-            y1="20"
-            x2="300"
-            y2="380"
-            stroke="#e5ddd0"
-            strokeWidth="1"
-            strokeDasharray="2 6"
-          />
-
-          {PROJECTS.map((project, idx) => {
-            const side = idx < 4 ? "left" : "right";
-            const rowIdx = idx < 4 ? idx : idx - 4;
-            const { outPath, inPath, endX, y } = buildCurvePaths(side, rowIdx);
-            const matchesFilter =
-              !highlightedCapability ||
-              project.capabilities.includes(highlightedCapability);
-            const isPrimary = selected === idx;
-            const isAllLit = selected === "center";
-            const outId = `c-out-${project.id}`;
-            const inId = `c-in-${project.id}`;
-
-            return (
-              <g key={project.id} opacity={matchesFilter ? 1 : 0.2}>
-                <path
-                  id={outId}
-                  d={outPath}
-                  fill="none"
-                  stroke={
-                    isPrimary ? "#a85a3a" : isAllLit ? "#c68b70" : "#d9d0c2"
-                  }
-                  strokeWidth={isPrimary ? "2.4" : isAllLit ? "1.5" : "1.15"}
-                  vectorEffect="non-scaling-stroke"
-                  className={styles.spokeLine}
-                />
-                <path id={inId} d={inPath} fill="none" stroke="none" />
-
-                <circle
-                  cx={endX}
-                  cy={y}
-                  r={isPrimary ? "3.5" : "2.2"}
-                  fill={isPrimary ? "#a85a3a" : "#c6bba9"}
-                />
-
-                {isPrimary && (
-                  <path
-                    d={flowMode === "in" ? inPath : outPath}
-                    fill="none"
-                    stroke={flowMode === "in" ? "#1f1d1a" : "#a85a3a"}
-                    strokeWidth="2.5"
-                    strokeDasharray="6 9"
-                    vectorEffect="non-scaling-stroke"
-                    className={styles.spokeFlow}
-                  />
-                )}
-
-                {!isPrimary && matchesFilter && showOut && (
-                  <circle r="2.2" fill="#a85a3a" opacity="0.45">
-                    <animateMotion
-                      dur={`${4.2 + (idx % 3) * 1.1}s`}
-                      begin={`${idx * 0.4}s`}
-                      repeatCount="indefinite"
-                    >
-                      <mpath href={`#${outId}`} />
-                    </animateMotion>
-                  </circle>
-                )}
-
-                {isPrimary && showOut && (
-                  <circle r="4.5" fill="#a85a3a" filter="url(#traceGlow)">
-                    <animateMotion dur="1.6s" repeatCount="indefinite">
-                      <mpath href={`#${outId}`} />
-                    </animateMotion>
-                  </circle>
-                )}
-                {isPrimary && showIn && (
-                  <circle r="3.6" fill="#1f1d1a" filter="url(#traceGlow)">
-                    <animateMotion
-                      dur="1.6s"
-                      begin="0.8s"
-                      repeatCount="indefinite"
-                    >
-                      <mpath href={`#${inId}`} />
-                    </animateMotion>
-                  </circle>
-                )}
-              </g>
-            );
-          })}
-        </svg>
-
-        <div className={styles.constellationGrid}>
-          {/* Left Column (Projects 01-04) */}
-          <div className={styles.constellationCol}>
-            {leftProjects.map((project, idx) => {
-              const isPrimary = selected === idx;
-              const matchesFilter =
-                !highlightedCapability ||
-                project.capabilities.includes(highlightedCapability);
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  className={`${styles.projectNodeCard} ${isPrimary ? styles.projectNodeCardActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
-                  onClick={() => selectSpoke(idx)}
-                  onMouseEnter={() => {
-                    if (selected !== "center") selectSpoke(idx);
-                  }}
-                  aria-pressed={isPrimary}
-                >
-                  <span className={styles.projectNodeTop}>
-                    <span className={styles.projectNodeIdx}>
-                      {project.index}
-                    </span>
-                    <span className={styles.projectNodeCat}>
-                      {project.category}
-                    </span>
-                  </span>
-                  <span className={styles.projectNodeName}>
-                    {project.shortLabel}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Center Core */}
-          <div className={styles.constellationCenterCol}>
+    <>
+      <div className={styles.editorialOrbitStage}>
+        {activeCapabilityObj && onClearCapability && (
+          <div className={styles.hubFilterRow}>
+            <span>
+              Highlighting: <strong>{activeCapabilityObj.title}</strong>
+            </span>
             <button
               type="button"
-              className={`${styles.coreJewel} ${selected === "center" ? styles.coreJewelActive : ""}`}
-              onClick={selectCenter}
-              aria-pressed={selected === "center"}
-              aria-label="Inspect the Center Record of Truth"
+              className={styles.filterClearBtn}
+              onClick={onClearCapability}
             >
-              <span className={styles.coreRingOuter} aria-hidden="true" />
-              <span className={styles.coreRingInner} aria-hidden="true" />
-              <span className={styles.coreMicro}>WIKI</span>
-              <strong className={styles.coreName}>Truth</strong>
+              Show all
             </button>
-            <span className={styles.coreCaption}>AI Context</span>
           </div>
+        )}
 
-          {/* Right Column (Projects 05-08) */}
-          <div className={styles.constellationCol}>
-            {rightProjects.map((project, offset) => {
-              const idx = offset + 4;
-              const isPrimary = selected === idx;
+        <div
+          className={styles.orbitCanvas}
+          aria-label="Living Record of Truth connected to 8 projects"
+        >
+          {/* Soft Botanical / Editorial Hairline SVG */}
+          <svg
+            className={styles.orbitSvg}
+            viewBox="0 0 600 420"
+            preserveAspectRatio="none"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="warmSunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#d99b7c" stopOpacity="0.22" />
+                <stop offset="50%" stopColor="#e8c7b4" stopOpacity="0.09" />
+                <stop offset="100%" stopColor="#fbf8f3" stopOpacity="0" />
+              </radialGradient>
+              <filter id="softMote" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="2.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            {/* Warm watercolor-soft radiance at center */}
+            <ellipse cx="300" cy="210" rx="220" ry="175" fill="url(#warmSunGlow)" />
+
+            {/* Delicate celestial hairlines */}
+            <ellipse
+              cx="300"
+              cy="210"
+              rx="188"
+              ry="152"
+              fill="none"
+              stroke="#e7dfd3"
+              strokeWidth="1"
+            />
+            <ellipse
+              cx="300"
+              cy="210"
+              rx="118"
+              ry="96"
+              fill="none"
+              stroke="#ece4d9"
+              strokeWidth="1"
+            />
+
+            {PROJECTS.map((project, idx) => {
+              const pos = NODE_POSITIONS[idx] ?? NODE_POSITIONS[0]!;
+              const { outPath, inPath } = buildOrganicCurve(
+                pos.x,
+                pos.y,
+                pos.side,
+              );
               const matchesFilter =
                 !highlightedCapability ||
                 project.capabilities.includes(highlightedCapability);
+              const isActive = idx === activeIdx;
+              const outId = `orb-out-${project.id}`;
+              const inId = `orb-in-${project.id}`;
+
               return (
-                <button
-                  key={project.id}
-                  type="button"
-                  className={`${styles.projectNodeCard} ${styles.projectNodeCardRight} ${isPrimary ? styles.projectNodeCardActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
-                  onClick={() => selectSpoke(idx)}
-                  onMouseEnter={() => {
-                    if (selected !== "center") selectSpoke(idx);
-                  }}
-                  aria-pressed={isPrimary}
-                >
-                  <span className={styles.projectNodeTop}>
-                    <span className={styles.projectNodeIdx}>
-                      {project.index}
-                    </span>
-                    <span className={styles.projectNodeCat}>
-                      {project.category}
-                    </span>
-                  </span>
-                  <span className={styles.projectNodeName}>
-                    {project.shortLabel}
-                  </span>
-                </button>
+                <g key={project.id} opacity={matchesFilter ? 1 : 0.18}>
+                  <path
+                    id={outId}
+                    d={outPath}
+                    fill="none"
+                    stroke={isActive ? "#b86b4b" : "#ded5c8"}
+                    strokeWidth={isActive ? "1.6" : "1"}
+                    vectorEffect="non-scaling-stroke"
+                    className={styles.spokeLine}
+                  />
+                  <path id={inId} d={inPath} fill="none" stroke="none" />
+
+                  {/* Gentle drifting warm motes */}
+                  {matchesFilter && (
+                    <circle
+                      r={isActive ? "3.8" : "2.1"}
+                      fill="#a85a3a"
+                      opacity={isActive ? "0.9" : "0.38"}
+                      filter={isActive ? "url(#softMote)" : undefined}
+                    >
+                      <animateMotion
+                        dur={isActive ? "2.6s" : `${5.2 + (idx % 3) * 1.1}s`}
+                        begin={isActive ? "0s" : `${idx * 0.5}s`}
+                        repeatCount="indefinite"
+                      >
+                        <mpath href={`#${outId}`} />
+                      </animateMotion>
+                    </circle>
+                  )}
+
+                  {isActive && matchesFilter && (
+                    <circle
+                      r="2.8"
+                      fill="#8a6c57"
+                      opacity="0.7"
+                      filter="url(#softMote)"
+                    >
+                      <animateMotion
+                        dur="2.6s"
+                        begin="1.3s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href={`#${inId}`} />
+                      </animateMotion>
+                    </circle>
+                  )}
+                </g>
               );
             })}
+          </svg>
+
+          {/* Bowed Editorial Layout: Left 4 Airy Pills | Warm Ivory Core | Right 4 Airy Pills */}
+          <div className={styles.orbitGrid}>
+            <div className={styles.orbitColLeft}>
+              {leftProjects.map((project, idx) => {
+                const isActive = idx === activeIdx;
+                const matchesFilter =
+                  !highlightedCapability ||
+                  project.capabilities.includes(highlightedCapability);
+                const isOuterRow = idx === 0 || idx === 3;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    className={`${styles.orbitPill} ${isOuterRow ? styles.orbitPillInsetLeft : ""} ${isActive ? styles.orbitPillActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
+                    onClick={() => {
+                      setActiveIdx(idx);
+                      setModalTarget(project);
+                    }}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                  >
+                    <span className={styles.orbitDot} aria-hidden="true" />
+                    <span className={styles.orbitName}>
+                      {project.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className={styles.orbitCenterCol}>
+              <button
+                type="button"
+                className={styles.orbitCenterMedallion}
+                onClick={() => setModalTarget("center")}
+                aria-label="Inspect Record of Truth"
+              >
+                <span className={styles.orbitHalo} aria-hidden="true" />
+                <span className={styles.orbitCenterLine1}>Record</span>
+                <em className={styles.orbitCenterLine2}>of Truth</em>
+              </button>
+            </div>
+
+            <div className={styles.orbitColRight}>
+              {rightProjects.map((project, offset) => {
+                const idx = offset + 4;
+                const isActive = idx === activeIdx;
+                const matchesFilter =
+                  !highlightedCapability ||
+                  project.capabilities.includes(highlightedCapability);
+                const isOuterRow = offset === 0 || offset === 3;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    className={`${styles.orbitPill} ${styles.orbitPillRight} ${isOuterRow ? styles.orbitPillInsetRight : ""} ${isActive ? styles.orbitPillActive : ""} ${!matchesFilter ? styles.spokeNodeDimmed : ""}`}
+                    onClick={() => {
+                      setActiveIdx(idx);
+                      setModalTarget(project);
+                    }}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                  >
+                    <span className={styles.orbitName}>
+                      {project.shortLabel}
+                    </span>
+                    <span className={styles.orbitDot} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
+
+        <p className={styles.orbitWhisper}>
+          Tap any project or the center to explore
+        </p>
       </div>
 
-      {/* Compact 1-Line Bottom Bar (replaces bulky mobile card) */}
-      <div className={styles.constellationFooterBar}>
-        {selected === "center" ? (
-          <div className={styles.constellationFooterInfo}>
-            <span className={styles.monoIndex}>CORE</span>
-            <span className={styles.constellationFooterTitle}>
-              One always-current wiki—AI maintains the docs, every project
-              builds off it.
-            </span>
-          </div>
-        ) : activeProject ? (
-          <>
-            <div className={styles.constellationFooterInfo}>
-              <span className={styles.monoIndex}>{activeProject.index}</span>
-              <span className={styles.constellationFooterTitle}>
-                {activeProject.title}
-              </span>
-              <span className={styles.constellationFooterSub}>
-                &mdash; {activeProject.summary}
-              </span>
-            </div>
-            <Link
-              href={`/labs/01-warm-editorial/projects/${activeProject.id}`}
-              className={styles.constellationOpenLink}
-            >
-              Open &rarr;
-            </Link>
-          </>
-        ) : null}
-      </div>
-    </div>
+      {/* Calm Editorial Modal (works seamlessly on mobile & desktop) */}
+      {modalTarget && (
+        <div
+          className={styles.modalBackdrop}
+          onClick={() => setModalTarget(null)}
+        >
+          <section
+            className={styles.briefModal}
+            role="dialog"
+            aria-modal="true"
+            aria-label={
+              modalTarget === "center" ? "Record of Truth" : modalTarget.title
+            }
+            onClick={(event) => event.stopPropagation()}
+          >
+            {modalTarget === "center" ? (
+              <>
+                <header className={styles.briefHeader}>
+                  <div>
+                    <p className={styles.sectionKicker}>The Center</p>
+                    <h2 className={styles.briefTitle}>
+                      One living record of truth
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.drawerCloseBtn}
+                    onClick={() => setModalTarget(null)}
+                  >
+                    Close
+                  </button>
+                </header>
+
+                <p className={styles.drawerText} style={{ marginBottom: "1.2rem" }}>
+                  Everything I work on ties back here. AI keeps it clean and up
+                  to date so I never start a project from scratch.
+                </p>
+
+                <div className={styles.pitchStack}>
+                  {CENTER_PILLARS.map((pillar) => (
+                    <div key={pillar.label} className={styles.pitchBlock}>
+                      <span className={styles.pitchLabel}>{pillar.label}</span>
+                      <p className={styles.pitchBody}>{pillar.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <header className={styles.briefHeader}>
+                  <div>
+                    <p className={styles.sectionKicker}>
+                      <span className={styles.monoIndex}>
+                        {modalTarget.index}
+                      </span>{" "}
+                      &middot; {modalTarget.category} &middot;{" "}
+                      {modalTarget.year}
+                    </p>
+                    <h2 className={styles.briefTitle}>{modalTarget.title}</h2>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.drawerCloseBtn}
+                    onClick={() => setModalTarget(null)}
+                  >
+                    Close
+                  </button>
+                </header>
+
+                <p className={styles.drawerText} style={{ marginBottom: "1.2rem" }}>
+                  {modalTarget.summary}
+                </p>
+
+                <div className={styles.pitchStack}>
+                  <div className={styles.pitchBlock}>
+                    <span className={styles.pitchLabel}>Before</span>
+                    <p className={styles.pitchBody}>
+                      {modalTarget.caseStudy.before}
+                    </p>
+                  </div>
+                  <div className={styles.pitchAskBox}>
+                    <span className={styles.pitchLabel}>After</span>
+                    <p className={styles.pitchBody}>
+                      {modalTarget.caseStudy.after}
+                    </p>
+                  </div>
+                  <div className={styles.pitchBlock}>
+                    <span className={styles.pitchLabel}>
+                      Tied to the Record of Truth
+                    </span>
+                    <p className={styles.pitchBody}>
+                      {modalTarget.hubLoop.contextIn}{" "}
+                      {modalTarget.hubLoop.learningsBack}
+                    </p>
+                  </div>
+                </div>
+
+                <footer className={styles.briefFooter}>
+                  <Link
+                    href={`/labs/01-warm-editorial/projects/${modalTarget.id}`}
+                    className={styles.primaryBtn}
+                    onClick={() => setModalTarget(null)}
+                  >
+                    Open full project page &rarr;
+                  </Link>
+                </footer>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+    </>
   );
 }
