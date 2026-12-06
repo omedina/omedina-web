@@ -11,12 +11,7 @@ import {
 } from "../../../components/SiteChat";
 import type { ChatAction } from "../../../components/site-chat-replies";
 import { SystemHubDiagram } from "./SystemHubDiagram";
-import {
-  AI_METHODOLOGY,
-  CAPABILITIES,
-  PROJECTS,
-  type CapabilityId,
-} from "./projects-data";
+import { CAPABILITIES, PROJECTS, type CapabilityId } from "./projects-data";
 import styles from "./warm-editorial.module.css";
 
 interface WarmEditorialExperienceProps {
@@ -136,7 +131,7 @@ export function WarmEditorialExperience({
         return {
           text: "Oscar keeps one living record of truth at the center of his work. AI maintains the docs and handles the monotony, so every project starts with clean context and compounds.",
           action: {
-            label: "Jump to The System",
+            label: "Jump to How I Work With AI",
             sectionId: "system",
           },
         };
@@ -144,7 +139,7 @@ export function WarmEditorialExperience({
 
       if (/\b(bio|about|who|background|experience|history)\b/.test(input)) {
         return {
-          text: "Oscar is a hands-on product generalist who moves easily between strategy, prototyping, and practical AI systems. See his short bio and career snapshot on the page.",
+          text: "Oscar is a hands-on product generalist who moves easily between strategy, prototyping, and practical AI systems.",
           action: {
             label: "Jump to About",
             sectionId: "about",
@@ -210,7 +205,7 @@ export function WarmEditorialExperience({
 
           <nav className={styles.navDesktopLinks} aria-label="Primary">
             <a href="#system" className={styles.navLink}>
-              The system
+              How I work
             </a>
             <a href="#about" className={styles.navLink}>
               About
@@ -243,7 +238,7 @@ export function WarmEditorialExperience({
 
       <div className={styles.container}>
         <main id="top">
-          {/* Beat 1: Editorial Hero */}
+          {/* Editorial Hero */}
           <section className={styles.heroSplit}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>
@@ -251,16 +246,17 @@ export function WarmEditorialExperience({
                 Open to full-time &amp; advisory
               </p>
               <h1 className={styles.heroTitle}>
-                Here’s what{" "}
-                <span className={styles.heroItalic}>I can do.</span>
+                Good structure makes{" "}
+                <span className={styles.heroItalic}>hard work look easy.</span>
               </h1>
               <p className={styles.heroLead}>
-                Product direction, working prototypes, and practical AI systems.
+                I’m Oscar Medina. I pair product direction with structured AI
+                systems to ship cleaner work, faster.
               </p>
 
               <div className={styles.heroActions}>
                 <a href="#system" className={styles.primaryBtn}>
-                  See the system &darr;
+                  See how I work &darr;
                 </a>
                 <button
                   type="button"
@@ -291,11 +287,23 @@ export function WarmEditorialExperience({
             </figure>
           </section>
 
-          {/* Beat 2: The System (Centerpiece — Abstraction Thesis + 3-Ring Diagram + Epstein Quote + 4 AI Rules) */}
-          <section id="system" className={styles.section}>
+          {/* Quote Separator 1: Before How I Work With AI */}
+          <figure className={styles.quoteSeparator}>
+            <blockquote className={styles.quoteSeparatorText}>
+              “AI systems are like savants. They need stable structures and
+              narrow worlds.”
+            </blockquote>
+            <figcaption className={styles.quoteSeparatorCite}>
+              &mdash; David Epstein, <em>Range</em>
+            </figcaption>
+          </figure>
+
+          {/* 01: How I Work With AI + Full-Width Constellation Diagram */}
+          <section id="system" className={styles.sectionNoBorder}>
             <div className={styles.systemIntro}>
               <p className={styles.sectionKicker}>
-                <span className={styles.monoIndex}>01</span> &middot; The System
+                <span className={styles.monoIndex}>01</span> &middot; How I Work
+                With AI
               </p>
               <h2 className={styles.systemThesis}>
                 The history of computing has been one of abstraction.{" "}
@@ -303,8 +311,8 @@ export function WarmEditorialExperience({
               </h2>
               <p className={styles.systemSub}>
                 It lets you zoom out and think in systems. Every project below
-                connects to one living record of truth—so AI handles the
-                monotony and every build starts ahead.
+                connects to one living record of truth—AI handles the upkeep and
+                monotony so every build starts ahead.
               </p>
             </div>
 
@@ -312,34 +320,9 @@ export function WarmEditorialExperience({
               highlightedCapability={selectedCapability}
               onClearCapability={() => setSelectedCapability(null)}
             />
-
-            <div className={styles.methodBlock}>
-              <div className={styles.methodHeader}>
-                <p className={styles.sectionKicker}>Methodology</p>
-                <h3 className={styles.methodTitle}>How I work with AI</h3>
-              </div>
-
-              <blockquote className={styles.sectionQuote}>
-                “AI systems are like savants. They need stable structures and
-                narrow worlds.”
-                <cite className={styles.sectionQuoteCite}>
-                  — David Epstein, Range
-                </cite>
-              </blockquote>
-
-              <div className={styles.methodGrid}>
-                {AI_METHODOLOGY.map((rule) => (
-                  <div key={rule.index} className={styles.methodCard}>
-                    <span className={styles.monoIndex}>{rule.index}</span>
-                    <h4 className={styles.methodCardTitle}>{rule.title}</h4>
-                    <p className={styles.methodCardBody}>{rule.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </section>
 
-          {/* Beat 3: Bio & Career Snapshot */}
+          {/* 02: Bio & Career Snapshot */}
           <section id="about" className={styles.section}>
             <div className={styles.sectionHeader}>
               <div>
@@ -387,8 +370,19 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* Beat 4: What I Do (Generalist Quote + 4 Capabilities wired to the Diagram) */}
-          <section id="capabilities" className={styles.section}>
+          {/* Quote Separator 2: Before What I Do */}
+          <figure className={styles.quoteSeparator}>
+            <blockquote className={styles.quoteSeparatorText}>
+              “In a future where AI handles going deep, the humans who are best
+              equipped to go wide—the generalists—will win.”
+            </blockquote>
+            <figcaption className={styles.quoteSeparatorCite}>
+              &mdash; Teddy Schoenfeld
+            </figcaption>
+          </figure>
+
+          {/* 03: What I Do */}
+          <section id="capabilities" className={styles.sectionNoBorder}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
@@ -397,17 +391,9 @@ export function WarmEditorialExperience({
                 <h2 className={styles.sectionTitle}>What I do</h2>
               </div>
               <span className={styles.sectionNote}>
-                Tap to highlight spokes on the diagram
+                Tap to highlight projects in the diagram
               </span>
             </div>
-
-            <blockquote className={styles.sectionQuote}>
-              “In a future where AI handles going deep, the humans who are best
-              equipped to go wide—the generalists—will win.”
-              <cite className={styles.sectionQuoteCite}>
-                — Teddy Schoenfeld
-              </cite>
-            </blockquote>
 
             <div className={styles.capGrid}>
               {CAPABILITIES.map((cap) => {
@@ -435,7 +421,7 @@ export function WarmEditorialExperience({
                     <div className={styles.capTop}>
                       <span className={styles.monoIndex}>{cap.index}</span>
                       <span className={styles.capCount}>
-                        {matchCount} spokes
+                        {matchCount} projects
                       </span>
                     </div>
                     <h3 className={styles.capTitle}>{cap.title}</h3>
@@ -446,8 +432,19 @@ export function WarmEditorialExperience({
             </div>
           </section>
 
-          {/* Beat 5: What I'm Looking For & Contact */}
-          <section id="looking-for" className={styles.section}>
+          {/* Quote Separator 3: Before What I'm Looking For */}
+          <figure className={styles.quoteSeparator}>
+            <blockquote className={styles.quoteSeparatorText}>
+              “Become high agency, get good at generating ideas, be very
+              resilient, be very adaptable to a rapidly changing world.”
+            </blockquote>
+            <figcaption className={styles.quoteSeparatorCite}>
+              &mdash; Sam Altman
+            </figcaption>
+          </figure>
+
+          {/* 04: What I'm Looking For */}
+          <section id="looking-for" className={styles.sectionNoBorder}>
             <div className={styles.sectionHeader}>
               <div>
                 <p className={styles.sectionKicker}>
