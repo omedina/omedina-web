@@ -1,0 +1,7 @@
+{
+  "projectName": "omedina-web",
+  "scope": "@omedina-web",
+  "productionBranch": "production",
+  "healthUrl": "",
+  "releaseGateCommand": "pnpm lint && pnpm typecheck && pnpm verify:arch && pnpm test && pnpm build"
+}
