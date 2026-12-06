@@ -38,48 +38,42 @@ export interface ProjectItem {
 }
 
 /**
- * PLACEHOLDER CAPABILITIES — Edit to match Oscar's exact strengths.
- * Clicking any capability on the page filters and highlights matching projects below.
+ * PLACEHOLDER CAPABILITIES — Edit to match Oscar's exact work.
  */
 export const CAPABILITIES: CapabilityItem[] = [
   {
     id: "product-direction",
     index: "01",
-    title: "Product Direction & Clarity",
-    summary:
-      "Turning messy, multi-stakeholder ambiguity into a crisp roadmap everyone can rally around.",
-    evidenceNote: "Proven across flagship redesigns & advisory sprints",
+    title: "Product direction",
+    summary: "Cut the noise. Pick the right thing to build next.",
+    evidenceNote: "Redesigns & roadmap sprints",
   },
   {
     id: "hands-on-craft",
     index: "02",
-    title: "Hands-On Craft & Prototyping",
-    summary:
-      "Building real, testable experiences early—so teams react to tangible software, not abstract decks.",
-    evidenceNote: "Interactive prototypes, UX architecture & polish",
+    title: "Prototyping",
+    summary: "Put real software in front of people early.",
+    evidenceNote: "Working builds over slide decks",
   },
   {
     id: "ai-workflows",
     index: "03",
-    title: "AI-Native Workflows & Systems",
-    summary:
-      "Designing calm, trustworthy AI integrations that feel helpful and human—never noisy or gimmicky.",
-    evidenceNote: "Contextual guides, agentic workflows & human-in-the-loop UX",
+    title: "AI workflows",
+    summary: "Use AI where it saves real time. Skip the theater.",
+    evidenceNote: "Guides & practical internal tools",
   },
   {
     id: "zero-to-one",
     index: "04",
-    title: "Zero-to-One Execution",
-    summary:
-      "Taking a rough idea from first customer conversation to a calm, dependable product in the wild.",
-    evidenceNote: "Discovery, scoping, shipping & team rhythm",
+    title: "0 to 1 shipping",
+    summary: "Take a rough idea from first sketch to real users.",
+    evidenceNote: "Scoping, building & launch",
   },
 ];
 
 /**
  * PLACEHOLDER PROJECTS (3 Flagship + 5 Archive = 8 Mockups)
- * Replace each entry with Oscar's real projects, screenshots, and outcomes.
- * The two-tier structure scales smoothly to 15+ projects without visual clutter.
+ * Swap these with your real projects whenever you're ready.
  */
 export const PROJECTS: ProjectItem[] = [
   {
@@ -87,166 +81,158 @@ export const PROJECTS: ProjectItem[] = [
     index: "01",
     tier: "flagship",
     year: "2025",
-    category: "Product Direction · Redesign",
-    title: "Unifying a fragmented 6-tool workflow into one calm daily workspace",
-    role: "Lead Product & Experience Partner (Placeholder)",
+    category: "Redesign",
+    title: "Six tools down to one daily flow",
+    role: "Lead Product & Design (Placeholder)",
     summary:
-      "Teams were bouncing across six disconnected tabs to finish one daily review. We stripped away redundant steps and rebuilt the experience around a single clear queue.",
-    outcomeHeadline: "Outcome: Simpler daily rhythm, faster onboarding & higher adoption",
+      "People were bouncing across six tabs just to finish one daily review. We cut it down to a single queue.",
+    outcomeHeadline: "Faster daily reviews. Less training. Fewer support tickets.",
     capabilities: ["product-direction", "hands-on-craft"],
     mockupKind: "before-after",
-    placeholderNote: "Interactive mockup — replace with real project details & visuals",
+    placeholderNote: "Placeholder project — swap with real case study",
     caseStudy: {
       context:
-        "Placeholder context: Customers loved the underlying data, but completing a routine task required jumping between six separate screens and spreadsheets. Support tickets were rising and new hires took weeks to feel confident.",
+        "Placeholder: Routine work was spread across six disconnected tabs and spreadsheets. New hires took weeks to get comfortable.",
       owned: [
-        "Led customer interviews and mapped every real-world decision point",
-        "Prototyped and tested the unified workspace flow with early adopters",
-        "Partnered directly with engineering to sequence a calm, zero-disruption rollout",
+        "Talked to users and mapped what they actually did every morning",
+        "Built a working prototype and tested it with early teams",
+        "Worked with engineering to roll it out without breaking habits",
       ],
       decisions: [
-        "Replaced six legacy tabs with one prioritized daily agenda and contextual side drawer",
-        "Removed low-signal configuration switches in favor of sensible defaults",
-        "Introduced plain-language status labels so non-technical stakeholders could act immediately",
+        "Replaced six tabs with one priority queue and a quick detail drawer",
+        "Removed settings nobody touched and picked sensible defaults",
+        "Rewrote status labels in plain English",
       ],
       outcome:
-        "Placeholder outcome: Teams adopted the unified flow as their daily home screen, new-member ramp time dropped noticeably, and support friction fell. (Swap in your real verified outcomes here.)",
+        "Placeholder: Teams switched to the new queue as their daily home screen and stopped filing routine support tickets. (Replace with real results.)",
     },
-    guidePrompt: "Tell me more about Oscar’s role on the Unified Daily Workspace project.",
+    guidePrompt: "What did Oscar do on the Six tools down to one project?",
     guideReply:
-      "On this flagship mockup (Unified Daily Workspace), Oscar led the shift from a fragmented 6-tab process to a single calm daily flow—owning discovery, hands-on prototyping, and rollout sequencing. You can toggle the Before/After mockup right on the page or open the full case study.",
+      "In this placeholder project, Oscar turned a 6-tab workflow into one clean queue. He ran the interviews, built the prototype, and shipped the rollout with engineering.",
   },
   {
     id: "atelier-guide",
     index: "02",
     tier: "flagship",
     year: "2025",
-    category: "AI-Native Experience",
-    title: "Designing a quiet, page-aware AI guide that feels like a thoughtful colleague",
-    role: "Product Architect & Hands-On Builder (Placeholder)",
+    category: "AI Product",
+    title: "A guide that stays out of the way",
+    role: "Product & Builder (Placeholder)",
     summary:
-      "Instead of bolting on a generic chat box, we embedded an editorial concierge that understands what the user is viewing and offers concise, verifiable next steps.",
-    outcomeHeadline: "Outcome: Higher trust, zero chat fatigue & faster answers",
+      "Instead of a noisy chat pop-up, we built a quiet guide that knows what you’re reading and points to real answers.",
+    outcomeHeadline: "Quick answers without cluttering the page.",
     capabilities: ["ai-workflows", "hands-on-craft"],
     mockupKind: "ai-concierge",
-    placeholderNote: "Interactive mockup — replace with real AI project details",
+    placeholderNote: "Placeholder project — swap with real AI project",
     caseStudy: {
       context:
-        "Placeholder context: Users wanted quick answers across dense documentation and case history, but standard AI chat widgets felt noisy, generic, and disconnected from the page.",
+        "Placeholder: Visitors wanted fast answers across long pages, but standard chat widgets felt pushy and generic.",
       owned: [
-        "Defined the conversational voice, trust boundaries, and fallback behavior",
-        "Designed contextual triggers and structured action cards inside replies",
-        "Built the interactive prototype and evaluation checklist for answer quality",
+        "Set the voice, limits, and fallback behavior",
+        "Designed inline triggers and direct jump links inside replies",
+        "Built the prototype and tested answer quality",
       ],
       decisions: [
-        "Kept the guide hideable by default so reading and browsing remain calm",
-        "Paired every answer with a direct action link back to source evidence on the page",
-        "Eliminated vague filler copy in favor of brief, grounded responses",
+        "Kept it collapsed by default so reading stays calm",
+        "Linked every reply back to real sections on the page",
+        "Cut long AI paragraphs down to two or three direct sentences",
       ],
       outcome:
-        "Placeholder outcome: Visitors got tailored answers in seconds while staying oriented on the page. (Swap in your real verified AI project outcomes here.)",
+        "Placeholder: People got straight answers in seconds without losing their place. (Replace with real results.)",
     },
-    guidePrompt: "How did Oscar design the AI Concierge experience?",
+    guidePrompt: "How did Oscar build the AI guide?",
     guideReply:
-      "The AI Concierge mockup highlights Oscar’s approach to AI-native UX: keep it calm, hideable, and deeply grounded in what the user is actually looking at—pairing brief answers with direct links to real evidence rather than walls of generated text.",
+      "He kept it hidden by default, tied replies to real sections on the page, and cut out the usual AI fluff.",
   },
   {
     id: "northstar-launch",
     index: "03",
     tier: "flagship",
     year: "2024",
-    category: "Zero-to-One Product",
-    title: "Taking a new customer platform from rough sketch to real-world launch",
-    role: "Founding Product Lead / Advisor (Placeholder)",
+    category: "0 to 1",
+    title: "First version, shipped on time",
+    role: "Founding Product Partner (Placeholder)",
     summary:
-      "Partnered with a small founding team to turn an early vision into a focused first release—balancing crisp taste with pragmatic shipping cadence.",
-    outcomeHeadline: "Outcome: Focused v1 launch & repeatable team cadence",
+      "Helped a small team narrow a wide idea into one clean v1 and get it into real hands.",
+    outcomeHeadline: "Shipped v1 on schedule with a clear weekly rhythm.",
     capabilities: ["zero-to-one", "product-direction"],
     mockupKind: "release-arc",
-    placeholderNote: "Interactive mockup — replace with real 0-to-1 launch details",
+    placeholderNote: "Placeholder project — swap with real 0-to-1 project",
     caseStudy: {
       context:
-        "Placeholder context: An ambitious early concept had dozens of possible directions and a tight timeline to validate real customer demand.",
+        "Placeholder: An early concept had twenty possible features and a tight window to prove people wanted it.",
       owned: [
-        "Narrowed scope to the single highest-value customer loop for v1",
-        "Created the narrative, visual direction, and clickable prototype for early partners",
-        "Established a calm weekly build-review-ship rhythm with the core team",
+        "Trimmed scope down to the one loop users cared about most",
+        "Built the clickable v1 prototype for early customer calls",
+        "Set up a simple weekly review-and-ship cadence",
       ],
       decisions: [
-        "Deferred secondary admin features until the core user journey proved sticky",
-        "Invested early in clear onboarding and human copy to earn first-visit trust",
-        "Shipped small weekly milestones instead of waiting for a risky big-bang reveal",
+        "Pushed admin tools to v2 so the core product felt sharp on day one",
+        "Kept onboarding under two minutes",
+        "Shipped small weekly updates instead of one risky launch",
       ],
       outcome:
-        "Placeholder outcome: Shipped a focused, trustworthy v1 on schedule and gave the team a clear playbook for post-launch iteration. (Swap in your real launch story here.)",
+        "Placeholder: Clean v1 launch on time, with real feedback guiding v2. (Replace with real results.)",
     },
-    guidePrompt: "Walk me through the Zero-to-One Customer Platform launch.",
+    guidePrompt: "Tell me about the 0 to 1 launch project.",
     guideReply:
-      "In the Zero-to-One Launch mockup, Oscar helped narrow a broad vision down to one sharp v1 loop—moving from customer discovery to clickable prototype to a steady weekly shipping cadence.",
+      "Oscar helped cut an oversized v1 down to one core loop, prototyped it early, and got the team shipping every week.",
   },
   {
     id: "clarity-sprint",
     index: "04",
     tier: "archive",
     year: "2025",
-    category: "Advisory Sprint",
-    title: "Quarterly Roadmap & Positioning Clarity Sprint",
+    category: "Advisory",
+    title: "Two-week roadmap reset",
     role: "Advisor (Placeholder)",
-    summary:
-      "Two-week leadership alignment sprint that turned competing priorities into one shared quarterly narrative.",
-    outcomeHeadline: "Aligned leadership & simplified quarterly priorities",
+    summary: "Turned three competing plans into one clear quarterly list.",
+    outcomeHeadline: "One plan everyone understood.",
     capabilities: ["product-direction"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive placeholder — fill in with real advisory project",
+    placeholderNote: "Archive slot — swap with real advisory work",
     caseStudy: {
-      context:
-        "Placeholder context: A growing team had strong talent across functions, but priorities were pulling in three directions.",
+      context: "Placeholder: Priorities were pulling product, design, and engineering in different directions.",
       owned: [
-        "Facilitated executive working sessions and stakeholder interviews",
-        "Synthesized a clear one-page strategy brief and decision principles",
+        "Ran working sessions with leadership",
+        "Wrote a one-page plan anyone on the team could read in two minutes",
       ],
       decisions: [
-        "Cut low-leverage initiatives so the team could finish what mattered most",
-        "Established clear ownership boundaries between product, design, and delivery",
+        "Cut low-impact projects so the main bets could actually finish",
+        "Named a single owner for every workstream",
       ],
-      outcome:
-        "Placeholder outcome: Leadership exited with a single shared plan and calmer weekly execution.",
+      outcome: "Placeholder: Team exited with one shared plan and calmer weeks.",
     },
-    guidePrompt: "What happened in the Advisory Clarity Sprint?",
-    guideReply:
-      "The Advisory Clarity Sprint is a template slot for Oscar’s short, high-leverage consulting engagements—focused on aligning leadership and cutting roadmap noise.",
+    guidePrompt: "What was the two-week roadmap reset?",
+    guideReply: "A short advisory sprint to align leadership and trim a bloated roadmap down to what matters.",
   },
   {
     id: "executive-briefing-suite",
     index: "05",
     tier: "archive",
     year: "2024",
-    category: "Information Design",
-    title: "Calm Executive Reporting & Narrative Briefs",
-    role: "Product & UX Lead (Placeholder)",
-    summary:
-      "Replaced dense spreadsheet exports with scannable editorial briefings built for busy decision-makers.",
-    outcomeHeadline: "Faster stakeholder reviews with less prep overhead",
+    category: "Reporting",
+    title: "Cleaner weekly leadership briefs",
+    role: "Product & UX (Placeholder)",
+    summary: "Replaced raw spreadsheet exports with a two-minute visual brief.",
+    outcomeHeadline: "Faster reviews, less prep work.",
     capabilities: ["hands-on-craft", "product-direction"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive placeholder — fill in with real project",
+    placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context:
-        "Placeholder context: Leadership spent hours decoding raw tables before every weekly review.",
+      context: "Placeholder: Leadership spent hours reading raw tables before weekly meetings.",
       owned: [
-        "Redesigned the reporting hierarchy around decisions rather than raw metrics",
-        "Built interactive layout prototypes and validated them in live reviews",
+        "Reworked the layout around decisions instead of raw numbers",
+        "Tested interactive drafts in real weekly reviews",
       ],
       decisions: [
-        "Surfaced plain-language takeaways above detailed drill-downs",
-        "Standardized visual hierarchy so every brief read effortlessly in 2 minutes",
+        "Put plain-English takeaways at the top",
+        "Moved raw tables behind an optional click",
       ],
-      outcome:
-        "Placeholder outcome: Weekly reviews shifted from deciphering numbers to making clear decisions.",
+      outcome: "Placeholder: Meetings focused on decisions instead of decoding charts.",
     },
-    guidePrompt: "Tell me about the Executive Reporting project.",
-    guideReply:
-      "This archive slot represents Oscar’s information-design work—turning dense operational data into calm, scannable executive narratives.",
+    guidePrompt: "Tell me about the weekly briefs project.",
+    guideReply: "Replaced dense spreadsheet exports with a clean two-minute brief built for quick decisions.",
   },
   {
     id: "agentic-ops-playbook",
@@ -254,94 +240,82 @@ export const PROJECTS: ProjectItem[] = [
     tier: "archive",
     year: "2025",
     category: "AI Systems",
-    title: "Human-in-the-Loop AI Review Workflow",
-    role: "Systems & Experience Lead (Placeholder)",
-    summary:
-      "Structured how a small team uses AI assistants safely for research, drafting, and quality checks.",
-    outcomeHeadline: "Repeatable AI-assisted velocity without sacrificing taste",
+    title: "Practical AI review workflow",
+    role: "Systems & UX (Placeholder)",
+    summary: "Simple internal setup for using AI on research and drafts without losing quality.",
+    outcomeHeadline: "Faster drafts, human taste intact.",
     capabilities: ["ai-workflows", "zero-to-one"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive placeholder — fill in with real AI workflow project",
+    placeholderNote: "Archive slot — swap with real AI project",
     caseStudy: {
-      context:
-        "Placeholder context: Ad-hoc AI usage produced inconsistent quality and extra cleanup work.",
+      context: "Placeholder: Ad-hoc AI tools were creating uneven drafts that took longer to fix than write.",
       owned: [
-        "Designed clear review gates and reusable prompt/workflow templates",
-        "Built lightweight tooling so non-technical teammates could run workflows reliably",
+        "Built reusable templates and quick human review checks",
+        "Made the workflow easy for non-technical teammates to run",
       ],
       decisions: [
-        "Kept humans in charge of final taste, voice, and external communication",
-        "Documented what to automate vs. what always deserves human craft",
+        "Kept humans in charge of final copy and external decisions",
+        "Automated only the repetitive prep work",
       ],
-      outcome:
-        "Placeholder outcome: Faster turnaround on routine synthesis while keeping quality bar high.",
+      outcome: "Placeholder: Cut prep time while keeping the quality bar high.",
     },
-    guidePrompt: "How does Oscar approach AI workflows for teams?",
-    guideReply:
-      "Oscar builds human-in-the-loop AI workflows that speed up synthesis and iteration while keeping human judgment, taste, and accountability firmly in control.",
+    guidePrompt: "How does Oscar set up AI workflows?",
+    guideReply: "Automate the repetitive prep, keep humans in charge of taste and final calls.",
   },
   {
     id: "onboarding-renewal",
     index: "07",
     tier: "archive",
     year: "2024",
-    category: "Experience Craft",
-    title: "First-Visit Onboarding & Activation Renewal",
+    category: "Onboarding",
+    title: "Faster first five minutes",
     role: "Product Lead (Placeholder)",
-    summary:
-      "Reimagined the first five minutes of a customer’s journey so value felt immediate and welcoming.",
-    outcomeHeadline: "Warmer first impression & smoother self-serve setup",
+    summary: "Cut a long setup form so new users saw value right away.",
+    outcomeHeadline: "Cleaner start, less drop-off.",
     capabilities: ["hands-on-craft", "zero-to-one"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive placeholder — fill in with real onboarding project",
+    placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context:
-        "Placeholder context: New visitors faced a long setup form before ever seeing what the product could do.",
+      context: "Placeholder: New signups hit a 12-field form before ever seeing the product.",
       owned: [
-        "Audited drop-off moments and rewrote the entire first-run narrative",
-        "Prototyped progressive setup steps that let people experience value immediately",
+        "Mapped drop-off points and rewrote the first-run flow",
+        "Prototyped a two-step start with smart defaults",
       ],
       decisions: [
-        "Moved optional settings out of the first screen",
-        "Replaced technical jargon with friendly, plain-English guidance",
+        "Moved optional settings out of signup",
+        "Let people try the product before configuring anything",
       ],
-      outcome:
-        "Placeholder outcome: More visitors reached their first meaningful moment without needing hand-holding.",
+      outcome: "Placeholder: More people reached their first real win on day one.",
     },
-    guidePrompt: "Tell me about the Onboarding Renewal project.",
-    guideReply:
-      "This archive slot showcases onboarding and activation craft—removing friction in the first five minutes so people feel welcomed and oriented right away.",
+    guidePrompt: "Tell me about the onboarding project.",
+    guideReply: "Trimmed a bloated setup flow so new users could actually try the product in under two minutes.",
   },
   {
     id: "multi-team-design-foundation",
     index: "08",
     tier: "archive",
     year: "2023",
-    category: "Design Systems",
-    title: "Shared Visual Language & Component Foundation",
+    category: "Systems",
+    title: "Lightweight shared UI kit",
     role: "Lead Partner (Placeholder)",
-    summary:
-      "Established a lightweight, humane design system that helped multiple product squads ship cohesively.",
-    outcomeHeadline: "Cohesive customer experience & faster cross-team delivery",
+    summary: "Fifteen solid building blocks that kept three teams looking like one product.",
+    outcomeHeadline: "Consistent UI without heavy process.",
     capabilities: ["hands-on-craft", "product-direction"],
     mockupKind: "archive-plate",
-    placeholderNote: "Archive placeholder — fill in with real systems project",
+    placeholderNote: "Archive slot — swap with real project",
     caseStudy: {
-      context:
-        "Placeholder context: Separate squads were reinventing buttons, forms, and layouts every sprint.",
+      context: "Placeholder: Different teams were rebuilding buttons, tables, and spacing from scratch every sprint.",
       owned: [
-        "Partnered with designers and engineers to codify typography, spacing, and patterns",
-        "Kept documentation concise and practical so teams actually used it",
+        "Defined type, spacing, and 15 core components with engineering",
+        "Kept the docs short enough that people actually read them",
       ],
       decisions: [
-        "Prioritized 15 high-leverage core patterns over an over-engineered library",
-        "Paired every pattern with clear usage guidance and accessibility defaults",
+        "Skipped rare edge-case components until a team truly needed them",
+        "Baked accessibility into the defaults",
       ],
-      outcome:
-        "Placeholder outcome: Products felt like one unified family and teams spent more time solving customer problems.",
+      outcome: "Placeholder: Products felt unified and squads shipped faster.",
     },
-    guidePrompt: "Tell me about Oscar’s design systems work.",
-    guideReply:
-      "This archive slot highlights Oscar’s systems thinking—creating lightweight, practical foundations that unify product quality without slowing teams down.",
+    guidePrompt: "Tell me about the UI kit project.",
+    guideReply: "Built a lean 15-component foundation so multiple teams shipped cohesive work without red tape.",
   },
 ];

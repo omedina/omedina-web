@@ -17,24 +17,24 @@ export interface ChatPrompt {
 }
 
 export const INITIAL_GREETING =
-  "Hello — I’m a preview guide for Oscar’s site. Ask me about full-time roles, consulting engagements, or how he works with teams.";
+  "Hi. Ask me about Oscar’s work, full-time roles, or advisory. (Mock preview for now.)";
 
 export const DEFAULT_CHAT_PROMPTS: ChatPrompt[] = [
   {
     label: "Full-time roles",
-    question: "What kind of full-time roles is Oscar exploring?",
+    question: "What kind of full-time role is Oscar looking for?",
   },
   {
-    label: "Consulting & advisory",
-    question: "How does Oscar work with consulting or advisory clients?",
+    label: "Advisory",
+    question: "How does Oscar work with consulting clients?",
   },
   {
-    label: "How Oscar works",
-    question: "What is Oscar’s approach to product and leadership work?",
+    label: "How he works",
+    question: "What’s Oscar’s approach to building products?",
   },
   {
-    label: "Get in touch",
-    question: "What’s the best way to reach Oscar directly?",
+    label: "Contact",
+    question: "How do I reach Oscar?",
   },
 ];
 
@@ -46,7 +46,7 @@ export function getMockReply(rawInput: string): string {
       input,
     )
   ) {
-    return "Oscar is exploring full-time leadership and hands-on product roles with mission-driven teams that care about clarity, craft, and steady follow-through. If you’re hiring, he’s happy to share his full resume and walk through relevant work directly.";
+    return "Oscar is looking for a full-time senior or lead role with a team that cares about good work and ships cleanly. Ask and he’ll send over his resume and walk through real projects.";
   }
 
   if (
@@ -54,7 +54,7 @@ export function getMockReply(rawInput: string): string {
       input,
     )
   ) {
-    return "For founders and growing teams, Oscar takes on select consulting and advisory engagements—from focused clarity sprints and workflow simplification to ongoing product direction. Scope is flexible based on what your team actually needs.";
+    return "For founders and small teams, Oscar takes on short sprints or ongoing advisory around product direction, workflow cleanup, and practical AI tooling.";
   }
 
   if (
@@ -62,7 +62,7 @@ export function getMockReply(rawInput: string): string {
       input,
     )
   ) {
-    return "The simplest way to start a real conversation is a short note via the contact section at the bottom of the page. Oscar reads and replies to every message personally.";
+    return "Best way is a short email from the contact section at the bottom of the page.";
   }
 
   if (
@@ -70,8 +70,8 @@ export function getMockReply(rawInput: string): string {
       input,
     )
   ) {
-    return "Oscar starts by slowing down enough to understand the people on the other side of the work. He prefers plain language over jargon, cuts away unnecessary friction, and stays close to execution until the result works smoothly in the real world.";
+    return "Oscar keeps things simple: cut what doesn’t matter, build a working version early, and finish cleanly without drama.";
   }
 
-  return "Thanks for asking. This is a mock preview of Oscar’s guide while we refine the site’s look and feel—in the live version I’ll answer with details from his real stories and background. For now, feel free to explore the sections on the page or send him a note directly.";
+  return "Good question. This is a mock preview while we build out the site. Once live, I’ll pull from Oscar’s real projects. For now, take a look around or send him a quick email.";
 }

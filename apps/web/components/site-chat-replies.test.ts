@@ -4,17 +4,17 @@ import { getMockReply } from "./site-chat-replies";
 describe("getMockReply", () => {
   it("answers full-time role inquiries", () => {
     const reply = getMockReply("What full-time roles is Oscar open to?");
-    expect(reply).toContain("full-time leadership");
+    expect(reply).toContain("full-time senior");
   });
 
   it("answers consulting inquiries", () => {
     const reply = getMockReply("Are you available for consulting advisory?");
-    expect(reply).toContain("consulting and advisory");
+    expect(reply).toContain("short sprints");
   });
 
   it("answers work approach questions", () => {
     const reply = getMockReply("How does Oscar approach product work?");
-    expect(reply).toContain("plain language");
+    expect(reply).toContain("keeps things simple");
   });
 
   it("answers contact inquiries", () => {
