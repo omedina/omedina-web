@@ -203,6 +203,14 @@ export function CoastalCalmExperience({
       <main className={styles.main}>
         {/* HERO — Faithfully matching Oscar's approved BEFORE design */}
         <section className={styles.hero} aria-labelledby="coastal-hero-title">
+          <div className={styles.heroHeadlineWrap}>
+            <h1 id="coastal-hero-title" className={styles.heroHeadline}>
+              Clear direction,
+              <br />
+              unhurried craft.
+            </h1>
+          </div>
+
           <div className={styles.heroMediaWrap}>
             <Image
               src="/images/coastal-portrait.jpg"
@@ -214,14 +222,6 @@ export function CoastalCalmExperience({
             />
             <div className={styles.heroTopVeil} aria-hidden="true" />
             <div className={styles.heroMistFade} aria-hidden="true" />
-
-            <div className={styles.heroHeadlineWrap}>
-              <h1 id="coastal-hero-title" className={styles.heroHeadline}>
-                Clear direction,
-                <br />
-                unhurried craft.
-              </h1>
-            </div>
           </div>
 
           {/* Directly below the mist fade: floating frosted sea-glass cards + Ask Record of Truth bar */}

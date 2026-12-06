@@ -165,29 +165,28 @@
 .heroMediaWrap {
   position: relative;
   width: 100%;
-  height: 68svh;
-  min-height: 460px;
-  max-height: 760px;
+  height: 50svh;
+  min-height: 360px;
+  max-height: 620px;
   overflow: hidden;
   background-color: #dde8ee;
 }
 
 .heroImage {
   object-fit: cover;
-  object-position: 42% 24%;
-  filter: brightness(1.06) saturate(0.92);
+  object-position: 48% 12%;
+  filter: brightness(1.04) saturate(0.94);
 }
 
-/* Soft sunlit airy halo at top so centered Fraunces headline is luminous & legible */
+/* Subtle top feather so the upper ceiling/window melts seamlessly from #F6F9FB without touching his face */
 .heroTopVeil {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 52%;
+  height: 15%;
   background: linear-gradient(
     to bottom,
-    rgba(246, 249, 251, 0.88) 0%,
-    rgba(246, 249, 251, 0.68) 42%,
-    rgba(246, 249, 251, 0.18) 76%,
+    #f6f9fb 0%,
+    rgba(246, 249, 251, 0.55) 45%,
     rgba(246, 249, 251, 0) 100%
   );
   pointer-events: none;
@@ -197,12 +196,12 @@
 .heroMistFade {
   position: absolute;
   inset: auto 0 0 0;
-  height: 42%;
+  height: 30%;
   background: linear-gradient(
     to bottom,
     rgba(246, 249, 251, 0) 0%,
-    rgba(246, 249, 251, 0.45) 38%,
-    rgba(246, 249, 251, 0.88) 76%,
+    rgba(246, 249, 251, 0.45) 42%,
+    rgba(246, 249, 251, 0.9) 80%,
     #f6f9fb 100%
   );
   pointer-events: none;
@@ -214,7 +213,7 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: 5.4rem 1.5rem 0;
+  padding: 4.5rem 1.5rem 0.75rem;
   text-align: center;
 }
 
@@ -222,11 +221,10 @@
   margin: 0;
   font-family: var(--cc-serif);
   font-weight: 400;
-  font-size: clamp(2.3rem, 7.6vw, 4.15rem);
+  font-size: clamp(2.15rem, 8.2vw, 3.85rem);
   line-height: 1.09;
   letter-spacing: -0.025em;
   color: var(--cc-ink);
-  text-shadow: 0 1px 18px rgba(246, 249, 251, 0.85);
 }
 
 /* Floating sea-glass dock directly below the mist fade */
@@ -235,7 +233,7 @@
   z-index: 5;
   width: 100%;
   max-width: 540px;
-  margin: -2.2rem auto 0;
+  margin: -1.5rem auto 0;
   padding: 0 1.25rem;
 }
 
@@ -1332,17 +1330,19 @@
 
 @media (min-width: 720px) {
   .heroMediaWrap {
-    height: 72svh;
-    max-height: 820px;
+    height: 60svh;
+    max-height: 680px;
+    max-width: 960px;
+    border-radius: 24px;
   }
 
   .heroHeadlineWrap {
-    padding-top: 6.4rem;
+    padding: 5.5rem 1.5rem 1.25rem;
   }
 
   .heroDock {
     max-width: 760px;
-    margin-top: -3.2rem;
+    margin-top: -2.5rem;
   }
 
   .glassCardPrimary {
