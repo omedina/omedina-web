@@ -2201,3 +2201,245 @@
   font-size: 1.25rem;
   color: var(--ink);
 }
+
+/* =========================================================
+   3-Ring Diagram Controls, Quotes & Projects Menu Drawer
+   ========================================================= */
+
+.hubModeTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid #d5ccc0;
+}
+
+.hubModeBtn {
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.34rem 0.72rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.hubModeBtnActive {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.aiRingSpin {
+  transform-origin: 240px 240px;
+  animation: aiRingRotate 48s linear infinite;
+}
+
+@keyframes aiRingRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aiRingLabel {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 2.2px;
+  fill: #8d634f;
+  text-transform: uppercase;
+}
+
+.centerHub {
+  border: none;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.centerHub:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.centerHubSelected {
+  box-shadow:
+    0 18px 42px rgba(168, 90, 58, 0.32),
+    0 0 0 4px rgba(168, 90, 58, 0.28);
+}
+
+.hubLoopRowHighlight {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.hubDetailActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+}
+
+.hubQuote {
+  margin: 0.35rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--bg);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.hubQuoteCite {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.sectionQuote {
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.35rem;
+  border-left: 2px solid var(--accent);
+  background: var(--paper-bright);
+  border-radius: 0 14px 14px 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  line-height: 1.32;
+  color: var(--ink);
+  max-width: 720px;
+}
+
+.sectionQuoteCite {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* Header Menu Button & Slide-Out Projects Drawer */
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid #d5ccc0;
+  border-radius: 999px;
+  padding: 0.38rem 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.menuBtn:hover {
+  border-color: var(--accent);
+  background: var(--paper-bright);
+}
+
+.menuIcon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 12px;
+}
+
+.menuIcon span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.menuDrawer {
+  width: min(420px, 100vw);
+  height: 100dvh;
+  background: var(--bg);
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: -20px 0 60px rgba(31, 29, 26, 0.18);
+}
+
+.menuDrawerBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.25rem 1.35rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.menuGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.menuGroupLabel {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+
+.menuLink {
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.menuLink:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.menuProjectLink {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.68rem 0.65rem;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 150ms ease;
+}
+
+.menuProjectLink:hover {
+  background: var(--surface);
+}
+
+.menuProjectTitle {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiRingSpin {
+    animation: none;
+  }
+}

@@ -45,6 +45,7 @@ export function WarmEditorialExperience({
   const [selectedCapability, setSelectedCapability] =
     useState<CapabilityId | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [copiedPitch, setCopiedPitch] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [externalPrompt, setExternalPrompt] =
@@ -66,15 +67,16 @@ export function WarmEditorialExperience({
   }, []);
 
   useEffect(() => {
-    if (!isBriefOpen) return;
+    if (!isBriefOpen && !isMenuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsBriefOpen(false);
+        setIsMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isBriefOpen]);
+  }, [isBriefOpen, isMenuOpen]);
 
   const filteredProjects = useMemo(() => {
     if (!selectedCapability) return PROJECTS;
@@ -234,6 +236,19 @@ export function WarmEditorialExperience({
             <a href="#contact" className={styles.navLinkAccent}>
               Contact
             </a>
+            <button
+              type="button"
+              className={styles.menuBtn}
+              onClick={() => setIsMenuOpen(true)}
+              aria-label="Open projects and sections menu"
+              aria-expanded={isMenuOpen}
+            >
+              <span className={styles.menuIcon} aria-hidden="true">
+                <span />
+                <span />
+              </span>
+              <span>Menu</span>
+            </button>
           </div>
         </div>
       </header>
@@ -477,6 +492,12 @@ export function WarmEditorialExperience({
               </span>
             </div>
 
+            <blockquote className={styles.sectionQuote}>
+              “In a future where AI handles going deep, the humans who are best
+              equipped to go wide—the generalists—will win.”
+              <cite className={styles.sectionQuoteCite}>— Teddy Schoenfeld</cite>
+            </blockquote>
+
             <div className={styles.capGrid}>
               {CAPABILITIES.map((cap) => {
                 const isActive = selectedCapability === cap.id;
@@ -660,6 +681,83 @@ export function WarmEditorialExperience({
               </button>
             </footer>
           </section>
+        </div>
+      )}
+
+      {/* Slide-Out Projects & Sections Menu Drawer */}
+      {isMenuOpen && (
+        <div
+          className={styles.drawerBackdrop}
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <nav
+            className={styles.menuDrawer}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Projects and navigation"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className={styles.drawerHeader}>
+              <span className={styles.monoIndex}>INDEX · {PROJECTS.length} PROJECTS</span>
+              <button
+                type="button"
+                className={styles.drawerCloseBtn}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Close
+              </button>
+            </header>
+
+            <div className={styles.menuDrawerBody}>
+              <div className={styles.menuGroup}>
+                <span className={styles.menuGroupLabel}>Sections</span>
+                <a
+                  href="#system"
+                  className={styles.menuLink}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  01 · The System (Record of Truth)
+                </a>
+                <a
+                  href="#work"
+                  className={styles.menuLink}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  02 · Selected Work
+                </a>
+                <a
+                  href="#capabilities"
+                  className={styles.menuLink}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  04 · What I Do
+                </a>
+                <a
+                  href="#working-together"
+                  className={styles.menuLink}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  05 · Work With Me
+                </a>
+              </div>
+
+              <div className={styles.menuGroup}>
+                <span className={styles.menuGroupLabel}>All Project Pages</span>
+                {PROJECTS.map((project) => (
+                  <Link
+                    key={project.id}
+                    href={`/labs/01-warm-editorial/projects/${project.id}`}
+                    className={styles.menuProjectLink}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <span className={styles.monoIndex}>{project.index}</span>
+                    <span className={styles.menuProjectTitle}>{project.title}</span>
+                    <span className={styles.monoYear}>{project.year}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </nav>
         </div>
       )}
 
